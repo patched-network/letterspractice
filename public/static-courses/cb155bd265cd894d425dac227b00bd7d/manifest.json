@@ -139,7 +139,7 @@
     ],
     "qaUsernamePattern": "@patched\\.network$"
   },
-  "documentCount": 8925,
+  "documentCount": 9153,
   "chunks": [
     {
       "id": "COURSE_CONFIG-0000",
@@ -162,7 +162,7 @@
       "docType": "TAG",
       "startKey": "TAG-concept:blend:coda",
       "endKey": "TAG-ui:word-selection",
-      "documentCount": 344,
+      "documentCount": 370,
       "path": "chunks/TAG-0000.json"
     },
     {
@@ -185,24 +185,24 @@
       "id": "CARD-0002",
       "docType": "CARD",
       "startKey": "c-ml-talk-2",
-      "endKey": "c-spelling-song",
+      "endKey": "c-spelling-read",
       "documentCount": 1000,
       "path": "chunks/CARD-0002.json"
     },
     {
       "id": "CARD-0003",
       "docType": "CARD",
-      "startKey": "c-spelling-songs",
-      "endKey": "c-ws-such-coda",
+      "startKey": "c-spelling-real",
+      "endKey": "c-ws-sad-coda",
       "documentCount": 1000,
       "path": "chunks/CARD-0003.json"
     },
     {
       "id": "CARD-0004",
       "docType": "CARD",
-      "startKey": "c-ws-such-onset",
+      "startKey": "c-ws-sad-onset",
       "endKey": "c-wst-z-Z",
-      "documentCount": 284,
+      "documentCount": 385,
       "path": "chunks/CARD-0004.json"
     },
     {
@@ -225,24 +225,24 @@
       "id": "DISPLAYABLE_DATA-0002",
       "docType": "DISPLAYABLE_DATA",
       "startKey": "dd-ml-talk-2",
-      "endKey": "dd-spelling-song",
+      "endKey": "dd-spelling-read",
       "documentCount": 1000,
       "path": "chunks/DISPLAYABLE_DATA-0002.json"
     },
     {
       "id": "DISPLAYABLE_DATA-0003",
       "docType": "DISPLAYABLE_DATA",
-      "startKey": "dd-spelling-songs",
-      "endKey": "dd-ws-such-coda",
+      "startKey": "dd-spelling-real",
+      "endKey": "dd-ws-sad-coda",
       "documentCount": 1000,
       "path": "chunks/DISPLAYABLE_DATA-0003.json"
     },
     {
       "id": "DISPLAYABLE_DATA-0004",
       "docType": "DISPLAYABLE_DATA",
-      "startKey": "dd-ws-such-onset",
+      "startKey": "dd-ws-sad-onset",
       "endKey": "dd-wst-z-Z",
-      "documentCount": 284,
+      "documentCount": 385,
       "path": "chunks/DISPLAYABLE_DATA-0004.json"
     }
   ],

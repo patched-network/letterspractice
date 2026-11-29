@@ -1,7 +1,8 @@
 #!/usr/bin/env tsx
 /**
- * Verify all words in WORD_LIST have a corresponding audio file on the server.
- * Uses HEAD requests — no file content is downloaded.
+ * Verify that every word in WORD_LIST has its audio on the server, in every
+ * voice the app may play it in (scripts/prod-audio-urls.ts). HEAD requests
+ * only; no file content is downloaded.
  *
  * Usage:
  *   tsx scripts/check-words-prod.ts <base-url>
@@ -10,50 +11,14 @@
  */
 
 import { WORD_LIST } from '../src/audio/word-list.js';
+import { baseUrl, headCheck, prodUrls, report } from './prod-audio-urls.js';
 
-if (!process.argv[2]) {
-  console.error('Usage: tsx scripts/check-words-prod.ts <base-url>   (e.g. https://example.com)');
-  process.exit(2);
-}
-const BASE = process.argv[2].replace(/\/$/, '');
-const CONCURRENCY = 20;
-
-async function checkWord(word: string): Promise<string | null> {
-  const url = `${BASE}/audio/words/${word}.mp3`;
-  try {
-    const res = await fetch(url, { method: 'HEAD' });
-    if (!res.ok) return `${word}: HTTP ${res.status}`;
-    // Caddy's SPA fallback (`try_files {path} ... /index.html`) returns 200 + text/html
-    // for missing files. Status alone is unreliable — verify the response is actually audio.
-    const contentType = res.headers.get('content-type') ?? '';
-    if (!contentType.startsWith('audio/')) {
-      return `${word}: served as ${contentType || 'unknown'} (SPA fallback — file missing)`;
-    }
-    return null;
-  } catch (e) {
-    return `${word}: ${(e as Error).message}`;
-  }
-}
+const BASE = baseUrl('check-words-prod.ts');
 
 async function main() {
-  console.log(`Checking ${WORD_LIST.length} word audio files against ${BASE}...`);
-  const missing: string[] = [];
-
-  for (let i = 0; i < WORD_LIST.length; i += CONCURRENCY) {
-    const batch = Array.from(WORD_LIST).slice(i, i + CONCURRENCY);
-    const results = await Promise.all(batch.map(checkWord));
-    missing.push(...(results.filter(Boolean) as string[]));
-    process.stdout.write(`\r  ${Math.min(i + CONCURRENCY, WORD_LIST.length)}/${WORD_LIST.length}`);
-  }
-
-  console.log('');
-
-  if (missing.length) {
-    console.error(`\n${missing.length} missing or unreachable:\n${missing.join('\n')}`);
-    process.exit(1);
-  } else {
-    console.log(`All ${WORD_LIST.length} word audio files present.`);
-  }
+  const { urls, unplayable } = prodUrls(WORD_LIST.map((w) => `/audio/words/${w}.mp3`));
+  console.log(`Checking ${urls.length} word audio files (${WORD_LIST.length} words) against ${BASE}...`);
+  report('word', urls.length, await headCheck(BASE, urls), unplayable);
 }
 
 main();

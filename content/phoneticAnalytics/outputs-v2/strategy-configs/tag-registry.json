@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-02T09:16:37.119Z",
-  "totalTags": 628,
+  "generatedAt": "2026-11-29T05:00:46.012Z",
+  "totalTags": 638,
   "byNamespace": {
     "gpc": [
       "gpc:expose:s-S",
@@ -605,7 +605,17 @@
       "gpc:exercise:WORD-said",
       "gpc:expose:WORD-you",
       "gpc:intro:WORD-you",
-      "gpc:exercise:WORD-you"
+      "gpc:exercise:WORD-you",
+      "gpc:exercise:WORD-come",
+      "gpc:exercise:WORD-done",
+      "gpc:exercise:WORD-eight",
+      "gpc:exercise:WORD-from",
+      "gpc:exercise:WORD-give",
+      "gpc:exercise:WORD-love",
+      "gpc:exercise:WORD-none",
+      "gpc:exercise:WORD-some",
+      "gpc:exercise:WORD-they",
+      "gpc:exercise:WORD-were"
     ],
     "concept": [
       "concept:match:simple",
@@ -4978,6 +4988,56 @@
       "tag": "gpc:exercise:WORD-you",
       "namespace": "gpc",
       "description": "Referenced in hierarchy (auto-discovered)"
+    },
+    {
+      "tag": "gpc:exercise:WORD-come",
+      "namespace": "gpc",
+      "description": "Referenced in priority (auto-discovered)"
+    },
+    {
+      "tag": "gpc:exercise:WORD-done",
+      "namespace": "gpc",
+      "description": "Referenced in priority (auto-discovered)"
+    },
+    {
+      "tag": "gpc:exercise:WORD-eight",
+      "namespace": "gpc",
+      "description": "Referenced in priority (auto-discovered)"
+    },
+    {
+      "tag": "gpc:exercise:WORD-from",
+      "namespace": "gpc",
+      "description": "Referenced in priority (auto-discovered)"
+    },
+    {
+      "tag": "gpc:exercise:WORD-give",
+      "namespace": "gpc",
+      "description": "Referenced in priority (auto-discovered)"
+    },
+    {
+      "tag": "gpc:exercise:WORD-love",
+      "namespace": "gpc",
+      "description": "Referenced in priority (auto-discovered)"
+    },
+    {
+      "tag": "gpc:exercise:WORD-none",
+      "namespace": "gpc",
+      "description": "Referenced in priority (auto-discovered)"
+    },
+    {
+      "tag": "gpc:exercise:WORD-some",
+      "namespace": "gpc",
+      "description": "Referenced in priority (auto-discovered)"
+    },
+    {
+      "tag": "gpc:exercise:WORD-they",
+      "namespace": "gpc",
+      "description": "Referenced in priority (auto-discovered)"
+    },
+    {
+      "tag": "gpc:exercise:WORD-were",
+      "namespace": "gpc",
+      "description": "Referenced in priority (auto-discovered)"
     }
   ]
 }

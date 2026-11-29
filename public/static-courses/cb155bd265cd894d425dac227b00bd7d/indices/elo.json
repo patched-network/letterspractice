@@ -11990,6 +11990,10 @@
     },
     {
       "elo": 1424,
+      "cardId": "c-spelling-an"
+    },
+    {
+      "elo": 1424,
       "cardId": "c-spelling-did"
     },
     {
@@ -14913,6 +14917,14 @@
       "cardId": "c-spelling-year"
     },
     {
+      "elo": 1466,
+      "cardId": "c-spelling-hid"
+    },
+    {
+      "elo": 1466,
+      "cardId": "c-spelling-rip"
+    },
+    {
       "elo": 1467,
       "cardId": "c-spelling-rat"
     },
@@ -15186,6 +15198,10 @@
     },
     {
       "elo": 1482,
+      "cardId": "c-spelling-its"
+    },
+    {
+      "elo": 1482,
       "cardId": "c-spelling-pig"
     },
     {
@@ -15234,7 +15250,15 @@
     },
     {
       "elo": 1486,
+      "cardId": "c-spelling-beg"
+    },
+    {
+      "elo": 1486,
       "cardId": "c-spelling-bet"
+    },
+    {
+      "elo": 1486,
+      "cardId": "c-spelling-fat"
     },
     {
       "elo": 1486,
@@ -15469,6 +15493,14 @@
       "cardId": "c-spelling-hush"
     },
     {
+      "elo": 1512,
+      "cardId": "c-spelling-jug"
+    },
+    {
+      "elo": 1513,
+      "cardId": "c-spelling-bath"
+    },
+    {
       "elo": 1513,
       "cardId": "c-spelling-we"
     },
@@ -15487,6 +15519,10 @@
     {
       "elo": 1515,
       "cardId": "c-spelling-wing"
+    },
+    {
+      "elo": 1516,
+      "cardId": "c-spelling-bang"
     },
     {
       "elo": 1516,
@@ -15526,6 +15562,10 @@
     },
     {
       "elo": 1518,
+      "cardId": "c-spelling-fly"
+    },
+    {
+      "elo": 1518,
       "cardId": "c-spelling-them"
     },
     {
@@ -15561,6 +15601,10 @@
       "cardId": "c-spelling-must"
     },
     {
+      "elo": 1521,
+      "cardId": "c-spelling-trip"
+    },
+    {
       "elo": 1522,
       "cardId": "c-spelling-with"
     },
@@ -15574,7 +15618,19 @@
     },
     {
       "elo": 1525,
+      "cardId": "c-spelling-band"
+    },
+    {
+      "elo": 1525,
       "cardId": "c-spelling-rest"
+    },
+    {
+      "elo": 1525,
+      "cardId": "c-spelling-trust"
+    },
+    {
+      "elo": 1526,
+      "cardId": "c-spelling-my"
     },
     {
       "elo": 1527,
@@ -15586,11 +15642,19 @@
     },
     {
       "elo": 1528,
+      "cardId": "c-spelling-oh"
+    },
+    {
+      "elo": 1528,
       "cardId": "c-spelling-said"
     },
     {
       "elo": 1528,
       "cardId": "c-spelling-send"
+    },
+    {
+      "elo": 1528,
+      "cardId": "c-spelling-what"
     },
     {
       "elo": 1529,
@@ -15599,6 +15663,10 @@
     {
       "elo": 1529,
       "cardId": "c-spelling-friend"
+    },
+    {
+      "elo": 1529,
+      "cardId": "c-spelling-glad"
     },
     {
       "elo": 1529,
@@ -15626,11 +15694,31 @@
     },
     {
       "elo": 1530,
+      "cardId": "c-spelling-love"
+    },
+    {
+      "elo": 1530,
       "cardId": "c-spelling-shop"
+    },
+    {
+      "elo": 1530,
+      "cardId": "c-spelling-sure"
+    },
+    {
+      "elo": 1531,
+      "cardId": "c-spelling-none"
     },
     {
       "elo": 1532,
       "cardId": "c-spelling-chin"
+    },
+    {
+      "elo": 1532,
+      "cardId": "c-spelling-drug"
+    },
+    {
+      "elo": 1532,
+      "cardId": "c-spelling-half"
     },
     {
       "elo": 1532,
@@ -15669,6 +15757,10 @@
       "cardId": "c-spelling-have"
     },
     {
+      "elo": 1534,
+      "cardId": "c-spelling-were"
+    },
+    {
       "elo": 1535,
       "cardId": "c-spelling-chip"
     },
@@ -15678,7 +15770,19 @@
     },
     {
       "elo": 1536,
+      "cardId": "c-spelling-eyes"
+    },
+    {
+      "elo": 1536,
+      "cardId": "c-spelling-land"
+    },
+    {
+      "elo": 1536,
       "cardId": "c-spelling-west"
+    },
+    {
+      "elo": 1537,
+      "cardId": "c-spelling-come"
     },
     {
       "elo": 1537,
@@ -15697,6 +15801,10 @@
       "cardId": "c-spelling-went"
     },
     {
+      "elo": 1537,
+      "cardId": "c-spelling-your"
+    },
+    {
       "elo": 1538,
       "cardId": "c-spelling-does"
     },
@@ -15705,12 +15813,16 @@
       "cardId": "c-spelling-help"
     },
     {
+      "elo": 1538,
+      "cardId": "c-spelling-step"
+    },
+    {
       "elo": 1539,
       "cardId": "c-spelling-cold"
     },
     {
       "elo": 1539,
-      "cardId": "c-spelling-do"
+      "cardId": "c-spelling-felt"
     },
     {
       "elo": 1539,
@@ -15729,6 +15841,22 @@
       "cardId": "c-spelling-foot"
     },
     {
+      "elo": 1540,
+      "cardId": "c-spelling-says"
+    },
+    {
+      "elo": 1540,
+      "cardId": "c-spelling-they"
+    },
+    {
+      "elo": 1541,
+      "cardId": "c-spelling-eight"
+    },
+    {
+      "elo": 1541,
+      "cardId": "c-spelling-heart"
+    },
+    {
       "elo": 1542,
       "cardId": "c-spelling-chop"
     },
@@ -15738,7 +15866,23 @@
     },
     {
       "elo": 1542,
+      "cardId": "c-spelling-done"
+    },
+    {
+      "elo": 1542,
+      "cardId": "c-spelling-from"
+    },
+    {
+      "elo": 1542,
+      "cardId": "c-spelling-move"
+    },
+    {
+      "elo": 1542,
       "cardId": "c-spelling-ride"
+    },
+    {
+      "elo": 1542,
+      "cardId": "c-spelling-some"
     },
     {
       "elo": 1542,
@@ -15750,11 +15894,23 @@
     },
     {
       "elo": 1542,
+      "cardId": "c-spelling-tee"
+    },
+    {
+      "elo": 1542,
       "cardId": "c-spelling-would"
     },
     {
       "elo": 1543,
       "cardId": "c-spelling-eat"
+    },
+    {
+      "elo": 1543,
+      "cardId": "c-spelling-film"
+    },
+    {
+      "elo": 1543,
+      "cardId": "c-spelling-give"
     },
     {
       "elo": 1543,
@@ -15791,6 +15947,10 @@
     {
       "elo": 1545,
       "cardId": "c-spelling-kind"
+    },
+    {
+      "elo": 1545,
+      "cardId": "c-spelling-once"
     },
     {
       "elo": 1545,
@@ -15949,6 +16109,14 @@
       "cardId": "c-spelling-life"
     },
     {
+      "elo": 1560,
+      "cardId": "c-spelling-thinks"
+    },
+    {
+      "elo": 1560,
+      "cardId": "c-spelling-time"
+    },
+    {
       "elo": 1561,
       "cardId": "c-spelling-fine"
     },
@@ -15990,7 +16158,19 @@
     },
     {
       "elo": 1564,
+      "cardId": "c-spelling-golf"
+    },
+    {
+      "elo": 1564,
+      "cardId": "c-spelling-grand"
+    },
+    {
+      "elo": 1564,
       "cardId": "c-spelling-kit"
+    },
+    {
+      "elo": 1566,
+      "cardId": "c-spelling-bunch"
     },
     {
       "elo": 1566,
@@ -16011,6 +16191,10 @@
     {
       "elo": 1569,
       "cardId": "c-spelling-rode"
+    },
+    {
+      "elo": 1570,
+      "cardId": "c-spelling-cry"
     },
     {
       "elo": 1570,
@@ -16082,6 +16266,10 @@
     },
     {
       "elo": 1579,
+      "cardId": "c-spelling-deep"
+    },
+    {
+      "elo": 1579,
       "cardId": "c-spelling-name"
     },
     {
@@ -16118,6 +16306,10 @@
     },
     {
       "elo": 1584,
+      "cardId": "c-spelling-lice"
+    },
+    {
+      "elo": 1584,
       "cardId": "c-spelling-rice"
     },
     {
@@ -16125,8 +16317,16 @@
       "cardId": "c-spelling-rope"
     },
     {
+      "elo": 1584,
+      "cardId": "c-spelling-voice"
+    },
+    {
       "elo": 1585,
       "cardId": "c-spelling-hear"
+    },
+    {
+      "elo": 1585,
+      "cardId": "c-spelling-put"
     },
     {
       "elo": 1586,
@@ -16178,6 +16378,10 @@
     },
     {
       "elo": 1589,
+      "cardId": "c-spelling-lunch"
+    },
+    {
+      "elo": 1589,
       "cardId": "c-spelling-save"
     },
     {
@@ -16202,7 +16406,15 @@
     },
     {
       "elo": 1591,
+      "cardId": "c-spelling-wave"
+    },
+    {
+      "elo": 1591,
       "cardId": "c-spelling-zoo"
+    },
+    {
+      "elo": 1592,
+      "cardId": "c-spelling-clear"
     },
     {
       "elo": 1592,
@@ -16321,6 +16533,10 @@
       "cardId": "c-spelling-deal"
     },
     {
+      "elo": 1605,
+      "cardId": "c-spelling-paid"
+    },
+    {
       "elo": 1606,
       "cardId": "c-spelling-fact"
     },
@@ -16330,11 +16546,19 @@
     },
     {
       "elo": 1607,
+      "cardId": "c-spelling-club"
+    },
+    {
+      "elo": 1607,
       "cardId": "c-spelling-hurt"
     },
     {
       "elo": 1607,
       "cardId": "c-spelling-leave"
+    },
+    {
+      "elo": 1607,
+      "cardId": "c-spelling-main"
     },
     {
       "elo": 1607,
@@ -16351,6 +16575,10 @@
     {
       "elo": 1611,
       "cardId": "c-spelling-things"
+    },
+    {
+      "elo": 1612,
+      "cardId": "c-spelling-lace"
     },
     {
       "elo": 1614,
@@ -16382,11 +16610,23 @@
     },
     {
       "elo": 1618,
+      "cardId": "c-spelling-queen"
+    },
+    {
+      "elo": 1618,
       "cardId": "c-spelling-three"
     },
     {
       "elo": 1619,
+      "cardId": "c-spelling-judge"
+    },
+    {
+      "elo": 1619,
       "cardId": "c-spelling-pain"
+    },
+    {
+      "elo": 1619,
+      "cardId": "c-spelling-streets"
     },
     {
       "elo": 1619,
@@ -16397,8 +16637,24 @@
       "cardId": "c-spelling-wrote"
     },
     {
+      "elo": 1622,
+      "cardId": "c-spelling-cops"
+    },
+    {
       "elo": 1623,
       "cardId": "c-spelling-burn"
+    },
+    {
+      "elo": 1623,
+      "cardId": "c-spelling-died"
+    },
+    {
+      "elo": 1623,
+      "cardId": "c-spelling-rose"
+    },
+    {
+      "elo": 1624,
+      "cardId": "c-spelling-pie"
     },
     {
       "elo": 1625,
@@ -16406,7 +16662,15 @@
     },
     {
       "elo": 1625,
+      "cardId": "c-spelling-plane"
+    },
+    {
+      "elo": 1625,
       "cardId": "c-spelling-sage"
+    },
+    {
+      "elo": 1627,
+      "cardId": "c-spelling-choice"
     },
     {
       "elo": 1627,
@@ -16421,8 +16685,20 @@
       "cardId": "c-spelling-book"
     },
     {
+      "elo": 1630,
+      "cardId": "c-spelling-nose"
+    },
+    {
+      "elo": 1630,
+      "cardId": "c-spelling-shame"
+    },
+    {
       "elo": 1631,
       "cardId": "c-spelling-pay"
+    },
+    {
+      "elo": 1631,
+      "cardId": "c-spelling-push"
     },
     {
       "elo": 1632,
@@ -16502,6 +16778,10 @@
     },
     {
       "elo": 1642,
+      "cardId": "c-spelling-ground"
+    },
+    {
+      "elo": 1642,
       "cardId": "c-spelling-ray"
     },
     {
@@ -16527,6 +16807,10 @@
     {
       "elo": 1646,
       "cardId": "c-spelling-girl"
+    },
+    {
+      "elo": 1646,
+      "cardId": "c-spelling-grow"
     },
     {
       "elo": 1646,
@@ -16574,7 +16858,15 @@
     },
     {
       "elo": 1653,
+      "cardId": "c-spelling-brings"
+    },
+    {
+      "elo": 1653,
       "cardId": "c-spelling-know"
+    },
+    {
+      "elo": 1653,
+      "cardId": "c-spelling-raise"
     },
     {
       "elo": 1654,
@@ -16603,6 +16895,10 @@
     {
       "elo": 1657,
       "cardId": "c-spelling-sack"
+    },
+    {
+      "elo": 1658,
+      "cardId": "c-spelling-jail"
     },
     {
       "elo": 1658,
@@ -16645,6 +16941,10 @@
       "cardId": "c-spelling-luck"
     },
     {
+      "elo": 1663,
+      "cardId": "c-spelling-stands"
+    },
+    {
       "elo": 1664,
       "cardId": "c-spelling-why"
     },
@@ -16658,7 +16958,15 @@
     },
     {
       "elo": 1667,
+      "cardId": "c-spelling-books"
+    },
+    {
+      "elo": 1667,
       "cardId": "c-spelling-case"
+    },
+    {
+      "elo": 1667,
+      "cardId": "c-spelling-neck"
     },
     {
       "elo": 1667,
@@ -16706,6 +17014,10 @@
     },
     {
       "elo": 1678,
+      "cardId": "c-spelling-needs"
+    },
+    {
+      "elo": 1678,
       "cardId": "c-spelling-tune"
     },
     {
@@ -16737,12 +17049,20 @@
       "cardId": "c-spelling-quick"
     },
     {
+      "elo": 1686,
+      "cardId": "c-spelling-seems"
+    },
+    {
       "elo": 1690,
       "cardId": "c-spelling-first"
     },
     {
       "elo": 1690,
       "cardId": "c-spelling-tube"
+    },
+    {
+      "elo": 1691,
+      "cardId": "c-spelling-due"
     },
     {
       "elo": 1691,
@@ -16761,6 +17081,10 @@
       "cardId": "c-spelling-cage"
     },
     {
+      "elo": 1693,
+      "cardId": "c-spelling-joke"
+    },
+    {
       "elo": 1695,
       "cardId": "c-spelling-rule"
     },
@@ -16771,6 +17095,10 @@
     {
       "elo": 1697,
       "cardId": "c-spelling-stay"
+    },
+    {
+      "elo": 1699,
+      "cardId": "c-spelling-chuck"
     },
     {
       "elo": 1701,
@@ -16805,6 +17133,10 @@
       "cardId": "c-spelling-please"
     },
     {
+      "elo": 1706,
+      "cardId": "c-spelling-stick"
+    },
+    {
       "elo": 1709,
       "cardId": "c-spelling-black"
     },
@@ -16815,6 +17147,10 @@
     {
       "elo": 1711,
       "cardId": "c-spelling-shock"
+    },
+    {
+      "elo": 1712,
+      "cardId": "c-spelling-hill"
     },
     {
       "elo": 1714,
@@ -16834,11 +17170,23 @@
     },
     {
       "elo": 1716,
+      "cardId": "c-spelling-known"
+    },
+    {
+      "elo": 1716,
       "cardId": "c-spelling-sell"
+    },
+    {
+      "elo": 1717,
+      "cardId": "c-spelling-jerk"
     },
     {
       "elo": 1719,
       "cardId": "c-spelling-bell"
+    },
+    {
+      "elo": 1719,
+      "cardId": "c-spelling-stuck"
     },
     {
       "elo": 1719,
@@ -16857,6 +17205,10 @@
       "cardId": "c-spelling-tell"
     },
     {
+      "elo": 1724,
+      "cardId": "c-spelling-tried"
+    },
+    {
       "elo": 1725,
       "cardId": "c-spelling-earth"
     },
@@ -16867,6 +17219,10 @@
     {
       "elo": 1729,
       "cardId": "c-spelling-well"
+    },
+    {
+      "elo": 1730,
+      "cardId": "c-spelling-speak"
     },
     {
       "elo": 1731,
@@ -16989,6 +17345,10 @@
       "cardId": "c-spelling-miss"
     },
     {
+      "elo": 1765,
+      "cardId": "c-spelling-shall"
+    },
+    {
       "elo": 1766,
       "cardId": "c-spelling-mess"
     },
@@ -17049,6 +17409,10 @@
       "cardId": "c-spelling-group"
     },
     {
+      "elo": 1785,
+      "cardId": "c-spelling-worse"
+    },
+    {
       "elo": 1786,
       "cardId": "c-spelling-wheel"
     },
@@ -17069,6 +17433,10 @@
       "cardId": "c-spelling-worth"
     },
     {
+      "elo": 1809,
+      "cardId": "c-spelling-glass"
+    },
+    {
       "elo": 1811,
       "cardId": "c-spelling-buzz"
     },
@@ -17081,6 +17449,14 @@
       "cardId": "c-spelling-fought"
     },
     {
+      "elo": 1815,
+      "cardId": "c-spelling-soul"
+    },
+    {
+      "elo": 1818,
+      "cardId": "c-spelling-worst"
+    },
+    {
       "elo": 1819,
       "cardId": "c-spelling-work"
     },
@@ -17089,8 +17465,16 @@
       "cardId": "c-spelling-world"
     },
     {
+      "elo": 1823,
+      "cardId": "c-spelling-aunt"
+    },
+    {
       "elo": 1824,
       "cardId": "c-spelling-keys"
+    },
+    {
+      "elo": 1824,
+      "cardId": "c-spelling-pull"
     },
     {
       "elo": 1825,
@@ -17101,6 +17485,10 @@
       "cardId": "c-spelling-butt"
     },
     {
+      "elo": 1827,
+      "cardId": "c-spelling-full"
+    },
+    {
       "elo": 1828,
       "cardId": "c-spelling-kiss"
     },
@@ -17109,12 +17497,24 @@
       "cardId": "c-spelling-thought"
     },
     {
+      "elo": 1846,
+      "cardId": "c-spelling-brought"
+    },
+    {
       "elo": 1848,
       "cardId": "c-spelling-phone"
     },
     {
       "elo": 1851,
       "cardId": "c-spelling-guess"
+    },
+    {
+      "elo": 1851,
+      "cardId": "c-spelling-scene"
+    },
+    {
+      "elo": 1853,
+      "cardId": "c-spelling-doubt"
     },
     {
       "elo": 1855,
@@ -17131,6 +17531,10 @@
     {
       "elo": 1860,
       "cardId": "c-spelling-break"
+    },
+    {
+      "elo": 1860,
+      "cardId": "c-spelling-class"
     },
     {
       "elo": 1861,
@@ -20152,6 +20556,7 @@
       "c-ml-teach-4",
       "c-ml-tune-1,3",
       "c-ml-wish-2,3",
+      "c-spelling-an",
       "c-spelling-did",
       "c-spelling-up",
       "c-ml-cure-1,2,3",
@@ -20885,6 +21290,8 @@
       "c-spelling-ran",
       "c-spelling-walk",
       "c-spelling-year",
+      "c-spelling-hid",
+      "c-spelling-rip",
       "c-spelling-rat",
       "c-spelling-tall",
       "c-spelling-bat",
@@ -20953,6 +21360,7 @@
       "c-spelling-wild",
       "c-spelling-and",
       "c-spelling-bad",
+      "c-spelling-its",
       "c-spelling-pig",
       "c-spelling-sad",
       "c-spelling-tan",
@@ -20965,7 +21373,9 @@
       "c-spelling-he",
       "c-spelling-but",
       "c-spelling-hut",
+      "c-spelling-beg",
       "c-spelling-bet",
+      "c-spelling-fat",
       "c-spelling-top",
       "c-spelling-box",
       "c-spelling-bus",
@@ -21026,11 +21436,14 @@
       "c-ml-would-1,2,3",
       "c-spelling-fox",
       "c-spelling-hush",
+      "c-spelling-jug",
+      "c-spelling-bath",
       "c-spelling-we",
       "c-spelling-quit",
       "c-spelling-ring",
       "c-spelling-talks",
       "c-spelling-wing",
+      "c-spelling-bang",
       "c-spelling-chat",
       "c-spelling-dare",
       "c-spelling-dish",
@@ -21040,6 +21453,7 @@
       "c-spelling-sing",
       "c-spelling-his",
       "c-spelling-rush",
+      "c-spelling-fly",
       "c-spelling-them",
       "c-spelling-then",
       "c-spelling-bank",
@@ -21049,24 +21463,36 @@
       "c-spelling-that",
       "c-spelling-child",
       "c-spelling-must",
+      "c-spelling-trip",
       "c-spelling-with",
       "c-spelling-fish",
       "c-spelling-mush",
+      "c-spelling-band",
       "c-spelling-rest",
+      "c-spelling-trust",
+      "c-spelling-my",
       "c-spelling-sent",
       "c-spelling-of",
+      "c-spelling-oh",
       "c-spelling-said",
       "c-spelling-send",
+      "c-spelling-what",
       "c-spelling-fast",
       "c-spelling-friend",
+      "c-spelling-glad",
       "c-spelling-job",
       "c-spelling-next",
       "c-spelling-rich",
       "c-spelling-wish",
       "c-spelling-list",
       "c-spelling-live",
+      "c-spelling-love",
       "c-spelling-shop",
+      "c-spelling-sure",
+      "c-spelling-none",
       "c-spelling-chin",
+      "c-spelling-drug",
+      "c-spelling-half",
       "c-spelling-last",
       "c-spelling-much",
       "c-spelling-has",
@@ -21076,28 +21502,45 @@
       "c-spelling-best",
       "c-spelling-call",
       "c-spelling-have",
+      "c-spelling-were",
       "c-spelling-chip",
       "c-spelling-you",
+      "c-spelling-eyes",
+      "c-spelling-land",
       "c-spelling-west",
+      "c-spelling-come",
       "c-spelling-shot",
       "c-spelling-should",
       "c-spelling-was",
       "c-spelling-went",
+      "c-spelling-your",
       "c-spelling-does",
       "c-spelling-help",
+      "c-spelling-step",
       "c-spelling-cold",
-      "c-spelling-do",
+      "c-spelling-felt",
       "c-spelling-hi",
       "c-spelling-ripe",
       "c-spelling-she",
       "c-spelling-foot",
+      "c-spelling-says",
+      "c-spelling-they",
+      "c-spelling-eight",
+      "c-spelling-heart",
       "c-spelling-chop",
       "c-spelling-dine",
+      "c-spelling-done",
+      "c-spelling-from",
+      "c-spelling-move",
       "c-spelling-ride",
+      "c-spelling-some",
       "c-spelling-stop",
       "c-spelling-tea",
+      "c-spelling-tee",
       "c-spelling-would",
       "c-spelling-eat",
+      "c-spelling-film",
+      "c-spelling-give",
       "c-spelling-hide",
       "c-spelling-cap",
       "c-spelling-could",
@@ -21107,6 +21550,7 @@
       "c-spelling-who",
       "c-spelling-good",
       "c-spelling-kind",
+      "c-spelling-once",
       "c-spelling-pine",
       "c-spelling-left",
       "c-spelling-bow",
@@ -21148,6 +21592,8 @@
       "c-spelling-wow",
       "c-spelling-cut",
       "c-spelling-life",
+      "c-spelling-thinks",
+      "c-spelling-time",
       "c-spelling-fine",
       "c-spelling-house",
       "c-spelling-mile",
@@ -21158,12 +21604,16 @@
       "c-spelling-boy",
       "c-spelling-wife",
       "c-spelling-food",
+      "c-spelling-golf",
+      "c-spelling-grand",
       "c-spelling-kit",
+      "c-spelling-bunch",
       "c-spelling-five",
       "c-spelling-sting",
       "c-spelling-her",
       "c-spelling-robe",
       "c-spelling-rode",
+      "c-spelling-cry",
       "c-spelling-dome",
       "c-spelling-soon",
       "c-spelling-tree",
@@ -21181,6 +21631,7 @@
       "c-spelling-hate",
       "c-spelling-made",
       "c-spelling-fool",
+      "c-spelling-deep",
       "c-spelling-name",
       "c-spelling-hole",
       "c-spelling-need",
@@ -21190,9 +21641,12 @@
       "c-spelling-meet",
       "c-spelling-seen",
       "c-spelling-gave",
+      "c-spelling-lice",
       "c-spelling-rice",
       "c-spelling-rope",
+      "c-spelling-voice",
       "c-spelling-hear",
+      "c-spelling-put",
       "c-spelling-feet",
       "c-spelling-home",
       "c-spelling-mode",
@@ -21205,13 +21659,16 @@
       "c-spelling-long",
       "c-spelling-safe",
       "c-spelling-sale",
+      "c-spelling-lunch",
       "c-spelling-save",
       "c-spelling-feed",
       "c-spelling-heat",
       "c-spelling-round",
       "c-spelling-high",
       "c-spelling-shine",
+      "c-spelling-wave",
       "c-spelling-zoo",
+      "c-spelling-clear",
       "c-spelling-real",
       "c-spelling-write",
       "c-spelling-each",
@@ -21243,14 +21700,18 @@
       "c-spelling-sound",
       "c-spelling-wore",
       "c-spelling-deal",
+      "c-spelling-paid",
       "c-spelling-fact",
       "c-spelling-own",
+      "c-spelling-club",
       "c-spelling-hurt",
       "c-spelling-leave",
+      "c-spelling-main",
       "c-spelling-mean",
       "c-spelling-race",
       "c-spelling-hands",
       "c-spelling-things",
+      "c-spelling-lace",
       "c-spelling-shape",
       "c-spelling-took",
       "c-spelling-die",
@@ -21258,17 +21719,29 @@
       "c-spelling-found",
       "c-spelling-face",
       "c-spelling-cow",
+      "c-spelling-queen",
       "c-spelling-three",
+      "c-spelling-judge",
       "c-spelling-pain",
+      "c-spelling-streets",
       "c-spelling-wrong",
       "c-spelling-wrote",
+      "c-spelling-cops",
       "c-spelling-burn",
+      "c-spelling-died",
+      "c-spelling-rose",
+      "c-spelling-pie",
       "c-spelling-low",
+      "c-spelling-plane",
       "c-spelling-sage",
+      "c-spelling-choice",
       "c-spelling-wait",
       "c-spelling-bay",
       "c-spelling-book",
+      "c-spelling-nose",
+      "c-spelling-shame",
       "c-spelling-pay",
+      "c-spelling-push",
       "c-spelling-look",
       "c-spelling-night",
       "c-spelling-tie",
@@ -21288,6 +21761,7 @@
       "c-spelling-may",
       "c-spelling-beach",
       "c-spelling-dude",
+      "c-spelling-ground",
       "c-spelling-ray",
       "c-spelling-light",
       "c-spelling-say",
@@ -21295,6 +21769,7 @@
       "c-spelling-teach",
       "c-spelling-cape",
       "c-spelling-girl",
+      "c-spelling-grow",
       "c-spelling-kids",
       "c-spelling-least",
       "c-spelling-might",
@@ -21308,7 +21783,9 @@
       "c-spelling-code",
       "c-spelling-new",
       "c-spelling-bake",
+      "c-spelling-brings",
       "c-spelling-know",
+      "c-spelling-raise",
       "c-spelling-cone",
       "c-spelling-pack",
       "c-spelling-store",
@@ -21316,6 +21793,7 @@
       "c-spelling-boys",
       "c-spelling-rack",
       "c-spelling-sack",
+      "c-spelling-jail",
       "c-spelling-lack",
       "c-spelling-sake",
       "c-spelling-tack",
@@ -21326,10 +21804,13 @@
       "c-spelling-came",
       "c-spelling-zone",
       "c-spelling-luck",
+      "c-spelling-stands",
       "c-spelling-why",
       "c-spelling-buck",
       "c-spelling-lake",
+      "c-spelling-books",
       "c-spelling-case",
+      "c-spelling-neck",
       "c-spelling-tick",
       "c-spelling-keep",
       "c-spelling-wake",
@@ -21341,6 +21822,7 @@
       "c-spelling-fake",
       "c-spelling-rock",
       "c-spelling-knight",
+      "c-spelling-needs",
       "c-spelling-tune",
       "c-spelling-wick",
       "c-spelling-dead",
@@ -21349,15 +21831,19 @@
       "c-spelling-looks",
       "c-spelling-songs",
       "c-spelling-quick",
+      "c-spelling-seems",
       "c-spelling-first",
       "c-spelling-tube",
+      "c-spelling-due",
       "c-spelling-lock",
       "c-spelling-knew",
       "c-spelling-means",
       "c-spelling-cage",
+      "c-spelling-joke",
       "c-spelling-rule",
       "c-spelling-throw",
-      "c-spelling-stay"
+      "c-spelling-stay",
+      "c-spelling-chuck"
     ],
     "1700": [
       "c-spelling-play",
@@ -21368,22 +21854,29 @@
       "c-spelling-truck",
       "c-spelling-catch",
       "c-spelling-please",
+      "c-spelling-stick",
       "c-spelling-black",
       "c-spelling-stack",
       "c-spelling-shock",
+      "c-spelling-hill",
       "c-spelling-close",
       "c-spelling-chick",
       "c-spelling-eve",
       "c-spelling-knock",
+      "c-spelling-known",
       "c-spelling-sell",
+      "c-spelling-jerk",
       "c-spelling-bell",
+      "c-spelling-stuck",
       "c-spelling-till",
       "c-spelling-board",
       "c-spelling-fault",
       "c-spelling-tell",
+      "c-spelling-tried",
       "c-spelling-earth",
       "c-spelling-route",
       "c-spelling-well",
+      "c-spelling-speak",
       "c-spelling-cake",
       "c-spelling-learn",
       "c-spelling-straight",
@@ -21416,6 +21909,7 @@
       "c-spelling-hey",
       "c-spelling-ought",
       "c-spelling-miss",
+      "c-spelling-shall",
       "c-spelling-mess",
       "c-spelling-word",
       "c-spelling-boss",
@@ -21431,6 +21925,7 @@
       "c-spelling-key",
       "c-spelling-chief",
       "c-spelling-group",
+      "c-spelling-worse",
       "c-spelling-wheel",
       "c-spelling-field",
       "c-spelling-court",
@@ -21438,30 +21933,40 @@
     ],
     "1800": [
       "c-spelling-worth",
+      "c-spelling-glass",
       "c-spelling-buzz",
       "c-spelling-matt",
       "c-spelling-fought",
+      "c-spelling-soul",
+      "c-spelling-worst",
       "c-spelling-work",
       "c-spelling-world",
+      "c-spelling-aunt",
       "c-spelling-keys",
+      "c-spelling-pull",
       "c-spelling-floor",
       "c-spelling-butt",
+      "c-spelling-full",
       "c-spelling-kiss",
       "c-spelling-thought",
+      "c-spelling-brought",
       "c-spelling-phone"
     ],
     "1850": [
       "c-spelling-guess",
+      "c-spelling-scene",
+      "c-spelling-doubt",
       "c-spelling-touch",
       "c-spelling-young",
       "c-spelling-these",
       "c-spelling-break",
+      "c-spelling-class",
       "c-spelling-great"
     ]
   },
   "stats": {
     "min": 1000,
     "max": 1861,
-    "count": 4284
+    "count": 4385
   }
 }

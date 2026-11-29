@@ -187,22 +187,30 @@
         "c-spelling-stuff",
         "c-spelling-check",
         "c-spelling-pick",
+        "c-spelling-shall",
         "c-spelling-black",
+        "c-spelling-full",
         "c-spelling-till",
         "c-spelling-sick",
         "c-spelling-luck",
+        "c-spelling-pull",
         "c-spelling-boss",
         "c-spelling-kiss",
+        "c-spelling-class",
         "c-spelling-less",
         "c-spelling-quick",
         "c-spelling-pass",
+        "c-spelling-stick",
         "c-spelling-sell",
         "c-spelling-rock",
         "c-spelling-mess",
         "c-spelling-kick",
         "c-spelling-fell",
         "c-spelling-truck",
+        "c-spelling-stuck",
         "c-spelling-knock",
+        "c-spelling-glass",
+        "c-spelling-neck",
         "c-spelling-lock",
         "c-spelling-track",
         "c-spelling-cell",
@@ -211,12 +219,14 @@
         "c-spelling-pack",
         "c-spelling-bell",
         "c-spelling-butt",
+        "c-spelling-hill",
         "c-spelling-buck",
         "c-spelling-add",
         "c-spelling-staff",
         "c-spelling-matt",
         "c-spelling-shock",
         "c-spelling-chick",
+        "c-spelling-chuck",
         "c-spelling-lack",
         "c-spelling-buzz",
         "c-spelling-sack",
@@ -414,7 +424,7 @@
         "c-digraph-intro-ck-K"
       ],
       "snippet": "",
-      "count": 235
+      "count": 245
     },
     "concept:consonant:soft": {
       "cardIds": [
@@ -425,12 +435,16 @@
         "c-spelling-chance",
         "c-spelling-dance",
         "c-spelling-piece",
+        "c-spelling-choice",
+        "c-spelling-voice",
         "c-spelling-age",
         "c-spelling-peace",
         "c-spelling-race",
         "c-spelling-cell",
         "c-spelling-cage",
         "c-spelling-rice",
+        "c-spelling-lace",
+        "c-spelling-lice",
         "c-spelling-sage",
         "c-wst-c-S-soft",
         "c-wst-g-JH-soft",
@@ -456,7 +470,7 @@
         "c-ml-sage-2"
       ],
       "snippet": "",
-      "count": 36
+      "count": 40
     },
     "concept:interference:mirror-bd": {
       "cardIds": [
@@ -612,6 +626,7 @@
         "c-spelling-wish",
         "c-spelling-shot",
         "c-spelling-quite",
+        "c-spelling-shall",
         "c-spelling-shoot",
         "c-spelling-child",
         "c-spelling-hang",
@@ -620,9 +635,12 @@
         "c-spelling-throw",
         "c-spelling-worth",
         "c-spelling-quick",
+        "c-spelling-lunch",
+        "c-spelling-thinks",
         "c-spelling-earth",
         "c-spelling-ship",
         "c-spelling-sing",
+        "c-spelling-choice",
         "c-spelling-song",
         "c-spelling-ring",
         "c-spelling-quit",
@@ -632,20 +650,28 @@
         "c-spelling-chief",
         "c-spelling-teach",
         "c-spelling-cash",
+        "c-spelling-push",
         "c-spelling-share",
+        "c-spelling-bunch",
         "c-spelling-reach",
         "c-spelling-beach",
+        "c-spelling-queen",
         "c-spelling-shop",
+        "c-spelling-shame",
         "c-spelling-shake",
+        "c-spelling-brings",
         "c-spelling-rush",
+        "c-spelling-bath",
         "c-spelling-shape",
         "c-spelling-shock",
         "c-spelling-chick",
         "c-spelling-songs",
+        "c-spelling-chuck",
         "c-spelling-shine",
         "c-spelling-chip",
         "c-spelling-wing",
         "c-spelling-thin",
+        "c-spelling-bang",
         "c-spelling-launch",
         "c-spelling-chat",
         "c-spelling-chop",
@@ -992,7 +1018,7 @@
         "c-digraph-intro-ph-F"
       ],
       "snippet": "",
-      "count": 411
+      "count": 423
     },
     "concept:match:silent": {
       "cardIds": [
@@ -1008,9 +1034,12 @@
         "c-spelling-knows",
         "c-spelling-white",
         "c-spelling-write",
+        "c-spelling-known",
         "c-spelling-straight",
+        "c-spelling-scene",
         "c-spelling-wrote",
         "c-spelling-knock",
+        "c-spelling-doubt",
         "c-spelling-wheel",
         "c-spelling-knight",
         "c-spelling-knees",
@@ -1084,7 +1113,7 @@
         "c-digraph-intro-wh-W"
       ],
       "snippet": "",
-      "count": 86
+      "count": 89
     },
     "concept:match:simple": {
       "cardIds": [
@@ -1131,8 +1160,10 @@
         "c-spelling-when",
         "c-spelling-back",
         "c-spelling-yes",
+        "c-spelling-time",
         "c-spelling-look",
         "c-spelling-take",
+        "c-spelling-an",
         "c-spelling-man",
         "c-spelling-them",
         "c-spelling-hey",
@@ -1162,6 +1193,7 @@
         "c-spelling-first",
         "c-spelling-find",
         "c-spelling-wait",
+        "c-spelling-put",
         "c-spelling-great",
         "c-spelling-thought",
         "c-spelling-day",
@@ -1313,22 +1345,33 @@
         "c-spelling-dog",
         "c-spelling-met",
         "c-spelling-hot",
+        "c-spelling-speak",
         "c-spelling-bed",
+        "c-spelling-tried",
         "c-spelling-ma",
         "c-spelling-send",
+        "c-spelling-trust",
         "c-spelling-free",
         "c-spelling-book",
         "c-spelling-fact",
+        "c-spelling-brought",
         "c-spelling-bet",
+        "c-spelling-clear",
+        "c-spelling-its",
         "c-spelling-white",
+        "c-spelling-glad",
         "c-spelling-black",
+        "c-spelling-seems",
+        "c-spelling-full",
         "c-spelling-till",
         "c-spelling-sick",
         "c-spelling-light",
         "c-spelling-shoot",
         "c-spelling-news",
         "c-spelling-save",
+        "c-spelling-needs",
         "c-spelling-wow",
+        "c-spelling-died",
         "c-spelling-food",
         "c-spelling-luck",
         "c-spelling-red",
@@ -1336,6 +1379,7 @@
         "c-spelling-hang",
         "c-spelling-touch",
         "c-spelling-team",
+        "c-spelling-pull",
         "c-spelling-ten",
         "c-spelling-sound",
         "c-spelling-safe",
@@ -1355,13 +1399,17 @@
         "c-spelling-piece",
         "c-spelling-boss",
         "c-spelling-past",
+        "c-spelling-known",
         "c-spelling-ha",
         "c-spelling-straight",
         "c-spelling-kiss",
         "c-spelling-feet",
         "c-spelling-lie",
+        "c-spelling-felt",
+        "c-spelling-step",
         "c-spelling-learn",
         "c-spelling-fall",
+        "c-spelling-class",
         "c-spelling-law",
         "c-spelling-mad",
         "c-spelling-road",
@@ -1371,14 +1419,20 @@
         "c-spelling-wake",
         "c-spelling-ball",
         "c-spelling-fault",
+        "c-spelling-lunch",
+        "c-spelling-thinks",
         "c-spelling-court",
         "c-spelling-floor",
         "c-spelling-dude",
         "c-spelling-ship",
+        "c-spelling-club",
+        "c-spelling-worse",
         "c-spelling-pain",
         "c-spelling-sing",
         "c-spelling-ray",
+        "c-spelling-stick",
         "c-spelling-boat",
+        "c-spelling-plane",
         "c-spelling-bag",
         "c-spelling-song",
         "c-spelling-ring",
@@ -1386,44 +1440,64 @@
         "c-spelling-quit",
         "c-spelling-box",
         "c-spelling-fool",
+        "c-spelling-land",
         "c-spelling-key",
         "c-spelling-fix",
         "c-spelling-rock",
+        "c-spelling-voice",
         "c-spelling-cop",
+        "c-spelling-paid",
+        "c-spelling-fly",
         "c-spelling-bank",
         "c-spelling-ran",
+        "c-spelling-cops",
         "c-spelling-test",
         "c-spelling-fish",
         "c-spelling-lead",
         "c-spelling-near",
+        "c-spelling-trip",
         "c-spelling-store",
         "c-spelling-yo",
         "c-spelling-ought",
         "c-spelling-list",
         "c-spelling-rich",
+        "c-spelling-judge",
+        "c-spelling-fat",
         "c-spelling-gold",
         "c-spelling-seat",
         "c-spelling-mess",
         "c-spelling-chief",
+        "c-spelling-soul",
+        "c-spelling-deep",
+        "c-spelling-scene",
         "c-spelling-bus",
         "c-spelling-group",
         "c-spelling-kick",
+        "c-spelling-joke",
         "c-spelling-fell",
         "c-spelling-truck",
         "c-spelling-teach",
+        "c-spelling-ground",
         "c-spelling-cash",
         "c-spelling-wrote",
         "c-spelling-wall",
+        "c-spelling-jail",
+        "c-spelling-push",
         "c-spelling-field",
+        "c-spelling-nose",
         "c-spelling-hide",
         "c-spelling-sun",
         "c-spelling-peace",
         "c-spelling-fear",
         "c-spelling-tape",
+        "c-spelling-books",
         "c-spelling-nine",
         "c-spelling-pop",
+        "c-spelling-stuck",
         "c-spelling-round",
         "c-spelling-cat",
+        "c-spelling-cry",
+        "c-spelling-film",
         "c-spelling-tree",
         "c-spelling-foot",
         "c-spelling-hat",
@@ -1431,13 +1505,19 @@
         "c-spelling-sake",
         "c-spelling-sad",
         "c-spelling-roll",
+        "c-spelling-grand",
+        "c-spelling-doubt",
         "c-spelling-race",
+        "c-spelling-glass",
         "c-spelling-west",
         "c-spelling-wine",
         "c-spelling-rid",
         "c-spelling-sea",
+        "c-spelling-neck",
+        "c-spelling-grow",
         "c-spelling-wind",
         "c-spelling-low",
+        "c-spelling-bunch",
         "c-spelling-tea",
         "c-spelling-lay",
         "c-spelling-hole",
@@ -1448,18 +1528,25 @@
         "c-spelling-beach",
         "c-spelling-lock",
         "c-spelling-leg",
+        "c-spelling-worst",
         "c-spelling-track",
         "c-spelling-dare",
         "c-spelling-burn",
+        "c-spelling-aunt",
+        "c-spelling-raise",
+        "c-spelling-queen",
         "c-spelling-note",
         "c-spelling-shop",
+        "c-spelling-band",
         "c-spelling-code",
+        "c-spelling-rose",
         "c-spelling-sold",
         "c-spelling-hall",
         "c-spelling-van",
         "c-spelling-cup",
         "c-spelling-ways",
         "c-spelling-keys",
+        "c-spelling-beg",
         "c-spelling-yep",
         "c-spelling-tight",
         "c-spelling-moon",
@@ -1468,13 +1555,17 @@
         "c-spelling-trick",
         "c-spelling-dig",
         "c-spelling-sight",
+        "c-spelling-drug",
         "c-spelling-cake",
+        "c-spelling-due",
         "c-spelling-tie",
         "c-spelling-fill",
         "c-spelling-pack",
         "c-spelling-ted",
         "c-spelling-meat",
+        "c-spelling-main",
         "c-spelling-feed",
+        "c-spelling-shame",
         "c-spelling-bite",
         "c-spelling-heat",
         "c-spelling-shake",
@@ -1483,20 +1574,26 @@
         "c-spelling-pig",
         "c-spelling-butt",
         "c-spelling-pete",
+        "c-spelling-hill",
         "c-spelling-fake",
         "c-spelling-lake",
         "c-spelling-cab",
         "c-spelling-bud",
         "c-spelling-fan",
+        "c-spelling-brings",
         "c-spelling-buck",
         "c-spelling-lane",
+        "c-spelling-jerk",
         "c-spelling-rat",
         "c-spelling-tall",
         "c-spelling-staff",
         "c-spelling-map",
+        "c-spelling-streets",
         "c-spelling-matt",
         "c-spelling-rush",
+        "c-spelling-bath",
         "c-spelling-shape",
+        "c-spelling-pie",
         "c-spelling-sat",
         "c-spelling-eve",
         "c-spelling-witch",
@@ -1506,6 +1603,7 @@
         "c-spelling-fought",
         "c-spelling-bone",
         "c-spelling-knees",
+        "c-spelling-golf",
         "c-spelling-cow",
         "c-spelling-sale",
         "c-spelling-soup",
@@ -1520,7 +1618,9 @@
         "c-spelling-pot",
         "c-spelling-songs",
         "c-spelling-fox",
+        "c-spelling-stands",
         "c-spelling-route",
+        "c-spelling-wave",
         "c-spelling-wore",
         "c-spelling-mile",
         "c-spelling-bug",
@@ -1533,7 +1633,9 @@
         "c-spelling-wing",
         "c-spelling-pet",
         "c-spelling-thin",
+        "c-spelling-rip",
         "c-spelling-zone",
+        "c-spelling-bang",
         "c-spelling-launch",
         "c-spelling-hug",
         "c-spelling-hop",
@@ -1565,6 +1667,7 @@
         "c-spelling-pan",
         "c-spelling-dime",
         "c-spelling-log",
+        "c-spelling-hid",
         "c-spelling-dish",
         "c-spelling-lick",
         "c-spelling-rod",
@@ -1598,6 +1701,7 @@
         "c-spelling-gap",
         "c-spelling-ripe",
         "c-spelling-mop",
+        "c-spelling-lace",
         "c-spelling-mat",
         "c-spelling-fin",
         "c-spelling-lime",
@@ -1608,12 +1712,15 @@
         "c-spelling-bun",
         "c-spelling-mush",
         "c-spelling-tug",
+        "c-spelling-jug",
         "c-spelling-wick",
         "c-spelling-wed",
         "c-spelling-zap",
         "c-spelling-jog",
         "c-spelling-kite",
         "c-spelling-dire",
+        "c-spelling-tee",
+        "c-spelling-lice",
         "c-spelling-tack",
         "c-spelling-cub",
         "c-spelling-dome",
@@ -3178,12 +3285,13 @@
         "c-intro-z-Z"
       ],
       "snippet": "",
-      "count": 2088
+      "count": 2166
     },
     "concept:match:split_digraph": {
       "cardIds": [
         "c-spelling-here",
         "c-spelling-like",
+        "c-spelling-time",
         "c-spelling-take",
         "c-spelling-make",
         "c-spelling-these",
@@ -3221,8 +3329,12 @@
         "c-spelling-write",
         "c-spelling-wake",
         "c-spelling-dude",
+        "c-spelling-plane",
         "c-spelling-age",
+        "c-spelling-scene",
+        "c-spelling-joke",
         "c-spelling-wrote",
+        "c-spelling-nose",
         "c-spelling-hide",
         "c-spelling-tape",
         "c-spelling-nine",
@@ -3232,8 +3344,10 @@
         "c-spelling-hole",
         "c-spelling-note",
         "c-spelling-code",
+        "c-spelling-rose",
         "c-spelling-rule",
         "c-spelling-cake",
+        "c-spelling-shame",
         "c-spelling-bite",
         "c-spelling-shake",
         "c-spelling-pete",
@@ -3246,6 +3360,7 @@
         "c-spelling-sale",
         "c-spelling-wide",
         "c-spelling-rope",
+        "c-spelling-wave",
         "c-spelling-mile",
         "c-spelling-shine",
         "c-spelling-cage",
@@ -3266,11 +3381,13 @@
         "c-spelling-mode",
         "c-spelling-dine",
         "c-spelling-ripe",
+        "c-spelling-lace",
         "c-spelling-lime",
         "c-spelling-cope",
         "c-spelling-cone",
         "c-spelling-kite",
         "c-spelling-dire",
+        "c-spelling-lice",
         "c-spelling-dome",
         "c-spelling-sage",
         "c-spelling-mope",
@@ -3541,25 +3658,45 @@
         "c-split-intro-u_e-UW"
       ],
       "snippet": "",
-      "count": 357
+      "count": 367
     },
     "concept:match:whole_word": {
       "cardIds": [
         "c-spelling-you",
         "c-spelling-the",
         "c-spelling-of",
+        "c-spelling-what",
+        "c-spelling-my",
+        "c-spelling-your",
         "c-spelling-have",
-        "c-spelling-do",
         "c-spelling-was",
         "c-spelling-are",
+        "c-spelling-they",
+        "c-spelling-oh",
+        "c-spelling-come",
         "c-spelling-who",
+        "c-spelling-from",
         "c-spelling-would",
+        "c-spelling-some",
+        "c-spelling-were",
         "c-spelling-could",
+        "c-spelling-give",
+        "c-spelling-love",
         "c-spelling-said",
+        "c-spelling-sure",
         "c-spelling-should",
         "c-spelling-does",
+        "c-spelling-done",
         "c-spelling-friend",
+        "c-spelling-move",
+        "c-spelling-once",
         "c-spelling-live",
+        "c-spelling-says",
+        "c-spelling-heart",
+        "c-spelling-eyes",
+        "c-spelling-half",
+        "c-spelling-none",
+        "c-spelling-eight",
         "c-ml-you-0",
         "c-ml-you-1,2",
         "c-ml-the-0",
@@ -3649,7 +3786,7 @@
         "c-sight-intro-live"
       ],
       "snippet": "",
-      "count": 102
+      "count": 122
     },
     "concept:skill:blending": {
       "cardIds": [
@@ -3659,6 +3796,7 @@
         "c-spelling-that",
         "c-spelling-and",
         "c-spelling-of",
+        "c-spelling-what",
         "c-spelling-in",
         "c-spelling-me",
         "c-spelling-is",
@@ -3666,8 +3804,9 @@
         "c-spelling-this",
         "c-spelling-he",
         "c-spelling-on",
+        "c-spelling-my",
+        "c-spelling-your",
         "c-spelling-have",
-        "c-spelling-do",
         "c-spelling-no",
         "c-spelling-be",
         "c-spelling-know",
@@ -3682,6 +3821,7 @@
         "c-spelling-here",
         "c-spelling-but",
         "c-spelling-so",
+        "c-spelling-they",
         "c-spelling-right",
         "c-spelling-like",
         "c-spelling-out",
@@ -3691,8 +3831,10 @@
         "c-spelling-if",
         "c-spelling-him",
         "c-spelling-got",
+        "c-spelling-oh",
         "c-spelling-at",
         "c-spelling-now",
+        "c-spelling-come",
         "c-spelling-how",
         "c-spelling-well",
         "c-spelling-her",
@@ -3706,18 +3848,23 @@
         "c-spelling-who",
         "c-spelling-as",
         "c-spelling-his",
+        "c-spelling-from",
         "c-spelling-when",
         "c-spelling-back",
         "c-spelling-yes",
+        "c-spelling-time",
         "c-spelling-look",
         "c-spelling-take",
+        "c-spelling-an",
         "c-spelling-man",
         "c-spelling-them",
         "c-spelling-would",
+        "c-spelling-some",
         "c-spelling-hey",
         "c-spelling-tell",
         "c-spelling-us",
         "c-spelling-had",
+        "c-spelling-were",
         "c-spelling-say",
         "c-spelling-could",
         "c-spelling-down",
@@ -3730,11 +3877,14 @@
         "c-spelling-need",
         "c-spelling-mean",
         "c-spelling-off",
+        "c-spelling-give",
         "c-spelling-has",
         "c-spelling-thank",
+        "c-spelling-love",
         "c-spelling-said",
         "c-spelling-am",
         "c-spelling-please",
+        "c-spelling-sure",
         "c-spelling-thing",
         "c-spelling-should",
         "c-spelling-much",
@@ -3747,6 +3897,7 @@
         "c-spelling-first",
         "c-spelling-find",
         "c-spelling-wait",
+        "c-spelling-put",
         "c-spelling-great",
         "c-spelling-thought",
         "c-spelling-day",
@@ -3794,6 +3945,7 @@
         "c-spelling-show",
         "c-spelling-course",
         "c-spelling-care",
+        "c-spelling-done",
         "c-spelling-mind",
         "c-spelling-left",
         "c-spelling-ask",
@@ -3811,6 +3963,7 @@
         "c-spelling-hold",
         "c-spelling-mom",
         "c-spelling-friend",
+        "c-spelling-move",
         "c-spelling-same",
         "c-spelling-job",
         "c-spelling-went",
@@ -3827,12 +3980,14 @@
         "c-spelling-run",
         "c-spelling-while",
         "c-spelling-wife",
+        "c-spelling-once",
         "c-spelling-live",
         "c-spelling-took",
         "c-spelling-yet",
         "c-spelling-kid",
         "c-spelling-watch",
         "c-spelling-bring",
+        "c-spelling-says",
         "c-spelling-hope",
         "c-spelling-since",
         "c-spelling-looks",
@@ -3870,6 +4025,7 @@
         "c-spelling-drink",
         "c-spelling-hurt",
         "c-spelling-knows",
+        "c-spelling-heart",
         "c-spelling-gave",
         "c-spelling-young",
         "c-spelling-chance",
@@ -3890,6 +4046,7 @@
         "c-spelling-boys",
         "c-spelling-dear",
         "c-spelling-gets",
+        "c-spelling-eyes",
         "c-spelling-break",
         "c-spelling-um",
         "c-spelling-close",
@@ -3904,29 +4061,42 @@
         "c-spelling-fight",
         "c-spelling-side",
         "c-spelling-six",
+        "c-spelling-half",
         "c-spelling-pick",
         "c-spelling-cool",
         "c-spelling-high",
         "c-spelling-dog",
         "c-spelling-met",
         "c-spelling-hot",
+        "c-spelling-speak",
         "c-spelling-bed",
+        "c-spelling-tried",
         "c-spelling-ma",
+        "c-spelling-shall",
         "c-spelling-send",
+        "c-spelling-trust",
         "c-spelling-free",
         "c-spelling-book",
         "c-spelling-fact",
+        "c-spelling-brought",
         "c-spelling-bet",
+        "c-spelling-clear",
+        "c-spelling-its",
         "c-spelling-white",
+        "c-spelling-glad",
         "c-spelling-black",
+        "c-spelling-seems",
+        "c-spelling-full",
         "c-spelling-till",
         "c-spelling-sick",
         "c-spelling-light",
         "c-spelling-shoot",
         "c-spelling-news",
         "c-spelling-save",
+        "c-spelling-needs",
         "c-spelling-wow",
         "c-spelling-child",
+        "c-spelling-died",
         "c-spelling-food",
         "c-spelling-luck",
         "c-spelling-red",
@@ -3934,6 +4104,7 @@
         "c-spelling-hang",
         "c-spelling-touch",
         "c-spelling-team",
+        "c-spelling-pull",
         "c-spelling-ten",
         "c-spelling-sound",
         "c-spelling-safe",
@@ -3953,32 +4124,45 @@
         "c-spelling-piece",
         "c-spelling-boss",
         "c-spelling-past",
+        "c-spelling-known",
         "c-spelling-ha",
         "c-spelling-straight",
         "c-spelling-kiss",
         "c-spelling-feet",
         "c-spelling-lie",
+        "c-spelling-felt",
+        "c-spelling-step",
         "c-spelling-learn",
         "c-spelling-fall",
+        "c-spelling-class",
         "c-spelling-law",
         "c-spelling-mad",
         "c-spelling-road",
         "c-spelling-less",
+        "c-spelling-none",
         "c-spelling-worth",
         "c-spelling-quick",
         "c-spelling-pass",
         "c-spelling-wake",
         "c-spelling-ball",
         "c-spelling-fault",
+        "c-spelling-lunch",
+        "c-spelling-thinks",
         "c-spelling-court",
         "c-spelling-floor",
         "c-spelling-earth",
         "c-spelling-dude",
         "c-spelling-ship",
+        "c-spelling-club",
+        "c-spelling-eight",
+        "c-spelling-worse",
         "c-spelling-pain",
         "c-spelling-sing",
+        "c-spelling-choice",
         "c-spelling-ray",
+        "c-spelling-stick",
         "c-spelling-boat",
+        "c-spelling-plane",
         "c-spelling-bag",
         "c-spelling-song",
         "c-spelling-ring",
@@ -3986,46 +4170,66 @@
         "c-spelling-quit",
         "c-spelling-box",
         "c-spelling-fool",
+        "c-spelling-land",
         "c-spelling-key",
         "c-spelling-fix",
         "c-spelling-rock",
+        "c-spelling-voice",
         "c-spelling-cop",
+        "c-spelling-paid",
+        "c-spelling-fly",
         "c-spelling-bank",
         "c-spelling-ran",
+        "c-spelling-cops",
         "c-spelling-test",
         "c-spelling-fish",
         "c-spelling-lead",
         "c-spelling-near",
+        "c-spelling-trip",
         "c-spelling-store",
         "c-spelling-yo",
         "c-spelling-ought",
         "c-spelling-list",
         "c-spelling-rich",
+        "c-spelling-judge",
+        "c-spelling-fat",
         "c-spelling-age",
         "c-spelling-gold",
         "c-spelling-seat",
         "c-spelling-mess",
         "c-spelling-chief",
+        "c-spelling-soul",
+        "c-spelling-deep",
+        "c-spelling-scene",
         "c-spelling-bus",
         "c-spelling-group",
         "c-spelling-kick",
+        "c-spelling-joke",
         "c-spelling-fell",
         "c-spelling-truck",
         "c-spelling-teach",
+        "c-spelling-ground",
         "c-spelling-cash",
         "c-spelling-wrote",
         "c-spelling-wall",
+        "c-spelling-jail",
+        "c-spelling-push",
         "c-spelling-field",
+        "c-spelling-nose",
         "c-spelling-hide",
         "c-spelling-sun",
         "c-spelling-peace",
         "c-spelling-share",
         "c-spelling-fear",
         "c-spelling-tape",
+        "c-spelling-books",
         "c-spelling-nine",
         "c-spelling-pop",
+        "c-spelling-stuck",
         "c-spelling-round",
         "c-spelling-cat",
+        "c-spelling-cry",
+        "c-spelling-film",
         "c-spelling-tree",
         "c-spelling-foot",
         "c-spelling-knock",
@@ -4034,13 +4238,19 @@
         "c-spelling-sake",
         "c-spelling-sad",
         "c-spelling-roll",
+        "c-spelling-grand",
+        "c-spelling-doubt",
         "c-spelling-race",
+        "c-spelling-glass",
         "c-spelling-west",
         "c-spelling-wine",
         "c-spelling-rid",
         "c-spelling-sea",
+        "c-spelling-neck",
+        "c-spelling-grow",
         "c-spelling-wind",
         "c-spelling-low",
+        "c-spelling-bunch",
         "c-spelling-tea",
         "c-spelling-lay",
         "c-spelling-hole",
@@ -4051,19 +4261,26 @@
         "c-spelling-beach",
         "c-spelling-lock",
         "c-spelling-leg",
+        "c-spelling-worst",
         "c-spelling-track",
         "c-spelling-dare",
         "c-spelling-burn",
+        "c-spelling-aunt",
+        "c-spelling-raise",
+        "c-spelling-queen",
         "c-spelling-cell",
         "c-spelling-note",
         "c-spelling-shop",
+        "c-spelling-band",
         "c-spelling-code",
+        "c-spelling-rose",
         "c-spelling-sold",
         "c-spelling-hall",
         "c-spelling-van",
         "c-spelling-cup",
         "c-spelling-ways",
         "c-spelling-keys",
+        "c-spelling-beg",
         "c-spelling-yep",
         "c-spelling-tight",
         "c-spelling-moon",
@@ -4072,13 +4289,17 @@
         "c-spelling-trick",
         "c-spelling-dig",
         "c-spelling-sight",
+        "c-spelling-drug",
         "c-spelling-cake",
+        "c-spelling-due",
         "c-spelling-tie",
         "c-spelling-fill",
         "c-spelling-pack",
         "c-spelling-ted",
         "c-spelling-meat",
+        "c-spelling-main",
         "c-spelling-feed",
+        "c-spelling-shame",
         "c-spelling-bite",
         "c-spelling-heat",
         "c-spelling-shake",
@@ -4087,22 +4308,28 @@
         "c-spelling-pig",
         "c-spelling-butt",
         "c-spelling-pete",
+        "c-spelling-hill",
         "c-spelling-fake",
         "c-spelling-lake",
         "c-spelling-cab",
         "c-spelling-bud",
         "c-spelling-fan",
+        "c-spelling-brings",
         "c-spelling-buck",
         "c-spelling-lane",
+        "c-spelling-jerk",
         "c-spelling-add",
         "c-spelling-rat",
         "c-spelling-tall",
         "c-spelling-staff",
         "c-spelling-map",
+        "c-spelling-streets",
         "c-spelling-matt",
         "c-spelling-rush",
+        "c-spelling-bath",
         "c-spelling-shape",
         "c-spelling-shock",
+        "c-spelling-pie",
         "c-spelling-sat",
         "c-spelling-eve",
         "c-spelling-witch",
@@ -4113,6 +4340,7 @@
         "c-spelling-chick",
         "c-spelling-bone",
         "c-spelling-knees",
+        "c-spelling-golf",
         "c-spelling-cow",
         "c-spelling-sale",
         "c-spelling-soup",
@@ -4127,7 +4355,10 @@
         "c-spelling-pot",
         "c-spelling-songs",
         "c-spelling-fox",
+        "c-spelling-chuck",
+        "c-spelling-stands",
         "c-spelling-route",
+        "c-spelling-wave",
         "c-spelling-wore",
         "c-spelling-mile",
         "c-spelling-bug",
@@ -4140,7 +4371,9 @@
         "c-spelling-wing",
         "c-spelling-pet",
         "c-spelling-thin",
+        "c-spelling-rip",
         "c-spelling-zone",
+        "c-spelling-bang",
         "c-spelling-launch",
         "c-spelling-hug",
         "c-spelling-hop",
@@ -4172,6 +4405,7 @@
         "c-spelling-pan",
         "c-spelling-dime",
         "c-spelling-log",
+        "c-spelling-hid",
         "c-spelling-dish",
         "c-spelling-lick",
         "c-spelling-rod",
@@ -4205,6 +4439,7 @@
         "c-spelling-gap",
         "c-spelling-ripe",
         "c-spelling-mop",
+        "c-spelling-lace",
         "c-spelling-mat",
         "c-spelling-fin",
         "c-spelling-lime",
@@ -4215,12 +4450,15 @@
         "c-spelling-bun",
         "c-spelling-mush",
         "c-spelling-tug",
+        "c-spelling-jug",
         "c-spelling-wick",
         "c-spelling-wed",
         "c-spelling-zap",
         "c-spelling-jog",
         "c-spelling-kite",
         "c-spelling-dire",
+        "c-spelling-tee",
+        "c-spelling-lice",
         "c-spelling-tack",
         "c-spelling-cub",
         "c-spelling-dome",
@@ -4230,7 +4468,7 @@
         "c-spelling-mope"
       ],
       "snippet": "",
-      "count": 575
+      "count": 676
     },
     "concept:skill:final-phoneme-diff": {
       "cardIds": [
@@ -5342,6 +5580,7 @@
         "c-spelling-that",
         "c-spelling-and",
         "c-spelling-of",
+        "c-spelling-what",
         "c-spelling-in",
         "c-spelling-me",
         "c-spelling-is",
@@ -5349,8 +5588,9 @@
         "c-spelling-this",
         "c-spelling-he",
         "c-spelling-on",
+        "c-spelling-my",
+        "c-spelling-your",
         "c-spelling-have",
-        "c-spelling-do",
         "c-spelling-no",
         "c-spelling-be",
         "c-spelling-know",
@@ -5365,6 +5605,7 @@
         "c-spelling-here",
         "c-spelling-but",
         "c-spelling-so",
+        "c-spelling-they",
         "c-spelling-right",
         "c-spelling-like",
         "c-spelling-out",
@@ -5374,8 +5615,10 @@
         "c-spelling-if",
         "c-spelling-him",
         "c-spelling-got",
+        "c-spelling-oh",
         "c-spelling-at",
         "c-spelling-now",
+        "c-spelling-come",
         "c-spelling-how",
         "c-spelling-well",
         "c-spelling-her",
@@ -5389,18 +5632,23 @@
         "c-spelling-who",
         "c-spelling-as",
         "c-spelling-his",
+        "c-spelling-from",
         "c-spelling-when",
         "c-spelling-back",
         "c-spelling-yes",
+        "c-spelling-time",
         "c-spelling-look",
         "c-spelling-take",
+        "c-spelling-an",
         "c-spelling-man",
         "c-spelling-them",
         "c-spelling-would",
+        "c-spelling-some",
         "c-spelling-hey",
         "c-spelling-tell",
         "c-spelling-us",
         "c-spelling-had",
+        "c-spelling-were",
         "c-spelling-say",
         "c-spelling-could",
         "c-spelling-down",
@@ -5413,11 +5661,14 @@
         "c-spelling-need",
         "c-spelling-mean",
         "c-spelling-off",
+        "c-spelling-give",
         "c-spelling-has",
         "c-spelling-thank",
+        "c-spelling-love",
         "c-spelling-said",
         "c-spelling-am",
         "c-spelling-please",
+        "c-spelling-sure",
         "c-spelling-thing",
         "c-spelling-should",
         "c-spelling-much",
@@ -5430,6 +5681,7 @@
         "c-spelling-first",
         "c-spelling-find",
         "c-spelling-wait",
+        "c-spelling-put",
         "c-spelling-great",
         "c-spelling-thought",
         "c-spelling-day",
@@ -5477,6 +5729,7 @@
         "c-spelling-show",
         "c-spelling-course",
         "c-spelling-care",
+        "c-spelling-done",
         "c-spelling-mind",
         "c-spelling-left",
         "c-spelling-ask",
@@ -5494,6 +5747,7 @@
         "c-spelling-hold",
         "c-spelling-mom",
         "c-spelling-friend",
+        "c-spelling-move",
         "c-spelling-same",
         "c-spelling-job",
         "c-spelling-went",
@@ -5510,12 +5764,14 @@
         "c-spelling-run",
         "c-spelling-while",
         "c-spelling-wife",
+        "c-spelling-once",
         "c-spelling-live",
         "c-spelling-took",
         "c-spelling-yet",
         "c-spelling-kid",
         "c-spelling-watch",
         "c-spelling-bring",
+        "c-spelling-says",
         "c-spelling-hope",
         "c-spelling-since",
         "c-spelling-looks",
@@ -5553,6 +5809,7 @@
         "c-spelling-drink",
         "c-spelling-hurt",
         "c-spelling-knows",
+        "c-spelling-heart",
         "c-spelling-gave",
         "c-spelling-young",
         "c-spelling-chance",
@@ -5573,6 +5830,7 @@
         "c-spelling-boys",
         "c-spelling-dear",
         "c-spelling-gets",
+        "c-spelling-eyes",
         "c-spelling-break",
         "c-spelling-um",
         "c-spelling-close",
@@ -5587,29 +5845,42 @@
         "c-spelling-fight",
         "c-spelling-side",
         "c-spelling-six",
+        "c-spelling-half",
         "c-spelling-pick",
         "c-spelling-cool",
         "c-spelling-high",
         "c-spelling-dog",
         "c-spelling-met",
         "c-spelling-hot",
+        "c-spelling-speak",
         "c-spelling-bed",
+        "c-spelling-tried",
         "c-spelling-ma",
+        "c-spelling-shall",
         "c-spelling-send",
+        "c-spelling-trust",
         "c-spelling-free",
         "c-spelling-book",
         "c-spelling-fact",
+        "c-spelling-brought",
         "c-spelling-bet",
+        "c-spelling-clear",
+        "c-spelling-its",
         "c-spelling-white",
+        "c-spelling-glad",
         "c-spelling-black",
+        "c-spelling-seems",
+        "c-spelling-full",
         "c-spelling-till",
         "c-spelling-sick",
         "c-spelling-light",
         "c-spelling-shoot",
         "c-spelling-news",
         "c-spelling-save",
+        "c-spelling-needs",
         "c-spelling-wow",
         "c-spelling-child",
+        "c-spelling-died",
         "c-spelling-food",
         "c-spelling-luck",
         "c-spelling-red",
@@ -5617,6 +5888,7 @@
         "c-spelling-hang",
         "c-spelling-touch",
         "c-spelling-team",
+        "c-spelling-pull",
         "c-spelling-ten",
         "c-spelling-sound",
         "c-spelling-safe",
@@ -5636,32 +5908,45 @@
         "c-spelling-piece",
         "c-spelling-boss",
         "c-spelling-past",
+        "c-spelling-known",
         "c-spelling-ha",
         "c-spelling-straight",
         "c-spelling-kiss",
         "c-spelling-feet",
         "c-spelling-lie",
+        "c-spelling-felt",
+        "c-spelling-step",
         "c-spelling-learn",
         "c-spelling-fall",
+        "c-spelling-class",
         "c-spelling-law",
         "c-spelling-mad",
         "c-spelling-road",
         "c-spelling-less",
+        "c-spelling-none",
         "c-spelling-worth",
         "c-spelling-quick",
         "c-spelling-pass",
         "c-spelling-wake",
         "c-spelling-ball",
         "c-spelling-fault",
+        "c-spelling-lunch",
+        "c-spelling-thinks",
         "c-spelling-court",
         "c-spelling-floor",
         "c-spelling-earth",
         "c-spelling-dude",
         "c-spelling-ship",
+        "c-spelling-club",
+        "c-spelling-eight",
+        "c-spelling-worse",
         "c-spelling-pain",
         "c-spelling-sing",
+        "c-spelling-choice",
         "c-spelling-ray",
+        "c-spelling-stick",
         "c-spelling-boat",
+        "c-spelling-plane",
         "c-spelling-bag",
         "c-spelling-song",
         "c-spelling-ring",
@@ -5669,46 +5954,66 @@
         "c-spelling-quit",
         "c-spelling-box",
         "c-spelling-fool",
+        "c-spelling-land",
         "c-spelling-key",
         "c-spelling-fix",
         "c-spelling-rock",
+        "c-spelling-voice",
         "c-spelling-cop",
+        "c-spelling-paid",
+        "c-spelling-fly",
         "c-spelling-bank",
         "c-spelling-ran",
+        "c-spelling-cops",
         "c-spelling-test",
         "c-spelling-fish",
         "c-spelling-lead",
         "c-spelling-near",
+        "c-spelling-trip",
         "c-spelling-store",
         "c-spelling-yo",
         "c-spelling-ought",
         "c-spelling-list",
         "c-spelling-rich",
+        "c-spelling-judge",
+        "c-spelling-fat",
         "c-spelling-age",
         "c-spelling-gold",
         "c-spelling-seat",
         "c-spelling-mess",
         "c-spelling-chief",
+        "c-spelling-soul",
+        "c-spelling-deep",
+        "c-spelling-scene",
         "c-spelling-bus",
         "c-spelling-group",
         "c-spelling-kick",
+        "c-spelling-joke",
         "c-spelling-fell",
         "c-spelling-truck",
         "c-spelling-teach",
+        "c-spelling-ground",
         "c-spelling-cash",
         "c-spelling-wrote",
         "c-spelling-wall",
+        "c-spelling-jail",
+        "c-spelling-push",
         "c-spelling-field",
+        "c-spelling-nose",
         "c-spelling-hide",
         "c-spelling-sun",
         "c-spelling-peace",
         "c-spelling-share",
         "c-spelling-fear",
         "c-spelling-tape",
+        "c-spelling-books",
         "c-spelling-nine",
         "c-spelling-pop",
+        "c-spelling-stuck",
         "c-spelling-round",
         "c-spelling-cat",
+        "c-spelling-cry",
+        "c-spelling-film",
         "c-spelling-tree",
         "c-spelling-foot",
         "c-spelling-knock",
@@ -5717,13 +6022,19 @@
         "c-spelling-sake",
         "c-spelling-sad",
         "c-spelling-roll",
+        "c-spelling-grand",
+        "c-spelling-doubt",
         "c-spelling-race",
+        "c-spelling-glass",
         "c-spelling-west",
         "c-spelling-wine",
         "c-spelling-rid",
         "c-spelling-sea",
+        "c-spelling-neck",
+        "c-spelling-grow",
         "c-spelling-wind",
         "c-spelling-low",
+        "c-spelling-bunch",
         "c-spelling-tea",
         "c-spelling-lay",
         "c-spelling-hole",
@@ -5734,19 +6045,26 @@
         "c-spelling-beach",
         "c-spelling-lock",
         "c-spelling-leg",
+        "c-spelling-worst",
         "c-spelling-track",
         "c-spelling-dare",
         "c-spelling-burn",
+        "c-spelling-aunt",
+        "c-spelling-raise",
+        "c-spelling-queen",
         "c-spelling-cell",
         "c-spelling-note",
         "c-spelling-shop",
+        "c-spelling-band",
         "c-spelling-code",
+        "c-spelling-rose",
         "c-spelling-sold",
         "c-spelling-hall",
         "c-spelling-van",
         "c-spelling-cup",
         "c-spelling-ways",
         "c-spelling-keys",
+        "c-spelling-beg",
         "c-spelling-yep",
         "c-spelling-tight",
         "c-spelling-moon",
@@ -5755,13 +6073,17 @@
         "c-spelling-trick",
         "c-spelling-dig",
         "c-spelling-sight",
+        "c-spelling-drug",
         "c-spelling-cake",
+        "c-spelling-due",
         "c-spelling-tie",
         "c-spelling-fill",
         "c-spelling-pack",
         "c-spelling-ted",
         "c-spelling-meat",
+        "c-spelling-main",
         "c-spelling-feed",
+        "c-spelling-shame",
         "c-spelling-bite",
         "c-spelling-heat",
         "c-spelling-shake",
@@ -5770,22 +6092,28 @@
         "c-spelling-pig",
         "c-spelling-butt",
         "c-spelling-pete",
+        "c-spelling-hill",
         "c-spelling-fake",
         "c-spelling-lake",
         "c-spelling-cab",
         "c-spelling-bud",
         "c-spelling-fan",
+        "c-spelling-brings",
         "c-spelling-buck",
         "c-spelling-lane",
+        "c-spelling-jerk",
         "c-spelling-add",
         "c-spelling-rat",
         "c-spelling-tall",
         "c-spelling-staff",
         "c-spelling-map",
+        "c-spelling-streets",
         "c-spelling-matt",
         "c-spelling-rush",
+        "c-spelling-bath",
         "c-spelling-shape",
         "c-spelling-shock",
+        "c-spelling-pie",
         "c-spelling-sat",
         "c-spelling-eve",
         "c-spelling-witch",
@@ -5796,6 +6124,7 @@
         "c-spelling-chick",
         "c-spelling-bone",
         "c-spelling-knees",
+        "c-spelling-golf",
         "c-spelling-cow",
         "c-spelling-sale",
         "c-spelling-soup",
@@ -5810,7 +6139,10 @@
         "c-spelling-pot",
         "c-spelling-songs",
         "c-spelling-fox",
+        "c-spelling-chuck",
+        "c-spelling-stands",
         "c-spelling-route",
+        "c-spelling-wave",
         "c-spelling-wore",
         "c-spelling-mile",
         "c-spelling-bug",
@@ -5823,7 +6155,9 @@
         "c-spelling-wing",
         "c-spelling-pet",
         "c-spelling-thin",
+        "c-spelling-rip",
         "c-spelling-zone",
+        "c-spelling-bang",
         "c-spelling-launch",
         "c-spelling-hug",
         "c-spelling-hop",
@@ -5855,6 +6189,7 @@
         "c-spelling-pan",
         "c-spelling-dime",
         "c-spelling-log",
+        "c-spelling-hid",
         "c-spelling-dish",
         "c-spelling-lick",
         "c-spelling-rod",
@@ -5888,6 +6223,7 @@
         "c-spelling-gap",
         "c-spelling-ripe",
         "c-spelling-mop",
+        "c-spelling-lace",
         "c-spelling-mat",
         "c-spelling-fin",
         "c-spelling-lime",
@@ -5898,12 +6234,15 @@
         "c-spelling-bun",
         "c-spelling-mush",
         "c-spelling-tug",
+        "c-spelling-jug",
         "c-spelling-wick",
         "c-spelling-wed",
         "c-spelling-zap",
         "c-spelling-jog",
         "c-spelling-kite",
         "c-spelling-dire",
+        "c-spelling-tee",
+        "c-spelling-lice",
         "c-spelling-tack",
         "c-spelling-cub",
         "c-spelling-dome",
@@ -8423,7 +8762,7 @@
         "c-ml-live-2"
       ],
       "snippet": "",
-      "count": 3085
+      "count": 3186
     },
     "concept:unassigned": {
       "cardIds": [
@@ -8432,6 +8771,7 @@
         "c-spelling-why",
         "c-spelling-by",
         "c-spelling-night",
+        "c-spelling-put",
         "c-spelling-guy",
         "c-spelling-might",
         "c-spelling-try",
@@ -8440,9 +8780,15 @@
         "c-spelling-fight",
         "c-spelling-high",
         "c-spelling-ma",
+        "c-spelling-full",
         "c-spelling-light",
+        "c-spelling-pull",
         "c-spelling-catch",
         "c-spelling-ha",
+        "c-spelling-fly",
+        "c-spelling-judge",
+        "c-spelling-push",
+        "c-spelling-cry",
         "c-spelling-tight",
         "c-spelling-match",
         "c-spelling-sight",
@@ -8532,7 +8878,7 @@
         "c-ml-puts-1"
       ],
       "snippet": "",
-      "count": 103
+      "count": 110
     },
     "concept:vowel:final_open": {
       "cardIds": [
@@ -8733,18 +9079,22 @@
         "c-spelling-word",
         "c-spelling-dear",
         "c-spelling-girls",
+        "c-spelling-clear",
         "c-spelling-learn",
         "c-spelling-worth",
         "c-spelling-court",
         "c-spelling-floor",
         "c-spelling-earth",
+        "c-spelling-worse",
         "c-spelling-near",
         "c-spelling-store",
         "c-spelling-share",
         "c-spelling-fear",
         "c-spelling-board",
+        "c-spelling-worst",
         "c-spelling-dare",
         "c-spelling-burn",
+        "c-spelling-jerk",
         "c-spelling-wore",
         "c-spelling-cure",
         "c-spelling-core",
@@ -8899,7 +9249,7 @@
         "c-ml-core-1,2,3"
       ],
       "snippet": "",
-      "count": 182
+      "count": 186
     },
     "concept:vowel:short": {
       "cardIds": [
@@ -8930,6 +9280,7 @@
         "c-spelling-when",
         "c-spelling-back",
         "c-spelling-yes",
+        "c-spelling-an",
         "c-spelling-man",
         "c-spelling-them",
         "c-spelling-tell",
@@ -9002,9 +9353,13 @@
         "c-spelling-met",
         "c-spelling-hot",
         "c-spelling-bed",
+        "c-spelling-shall",
         "c-spelling-send",
+        "c-spelling-trust",
         "c-spelling-fact",
         "c-spelling-bet",
+        "c-spelling-its",
+        "c-spelling-glad",
         "c-spelling-black",
         "c-spelling-till",
         "c-spelling-sick",
@@ -9022,27 +9377,39 @@
         "c-spelling-boss",
         "c-spelling-past",
         "c-spelling-kiss",
+        "c-spelling-felt",
+        "c-spelling-step",
+        "c-spelling-class",
         "c-spelling-mad",
         "c-spelling-less",
         "c-spelling-quick",
         "c-spelling-pass",
+        "c-spelling-lunch",
+        "c-spelling-thinks",
         "c-spelling-ship",
+        "c-spelling-club",
         "c-spelling-sing",
+        "c-spelling-stick",
         "c-spelling-bag",
         "c-spelling-song",
         "c-spelling-ring",
         "c-spelling-sell",
         "c-spelling-quit",
         "c-spelling-box",
+        "c-spelling-land",
         "c-spelling-fix",
         "c-spelling-rock",
         "c-spelling-cop",
         "c-spelling-bank",
         "c-spelling-ran",
+        "c-spelling-cops",
         "c-spelling-test",
         "c-spelling-fish",
+        "c-spelling-trip",
         "c-spelling-list",
         "c-spelling-rich",
+        "c-spelling-judge",
+        "c-spelling-fat",
         "c-spelling-mess",
         "c-spelling-bus",
         "c-spelling-kick",
@@ -9051,12 +9418,18 @@
         "c-spelling-cash",
         "c-spelling-sun",
         "c-spelling-pop",
+        "c-spelling-stuck",
         "c-spelling-cat",
+        "c-spelling-film",
         "c-spelling-knock",
         "c-spelling-hat",
         "c-spelling-sad",
+        "c-spelling-grand",
+        "c-spelling-glass",
         "c-spelling-west",
         "c-spelling-rid",
+        "c-spelling-neck",
+        "c-spelling-bunch",
         "c-spelling-fit",
         "c-spelling-pal",
         "c-spelling-lock",
@@ -9064,12 +9437,15 @@
         "c-spelling-track",
         "c-spelling-cell",
         "c-spelling-shop",
+        "c-spelling-band",
         "c-spelling-van",
         "c-spelling-cup",
+        "c-spelling-beg",
         "c-spelling-yep",
         "c-spelling-match",
         "c-spelling-trick",
         "c-spelling-dig",
+        "c-spelling-drug",
         "c-spelling-fill",
         "c-spelling-pack",
         "c-spelling-ted",
@@ -9077,9 +9453,11 @@
         "c-spelling-wet",
         "c-spelling-pig",
         "c-spelling-butt",
+        "c-spelling-hill",
         "c-spelling-cab",
         "c-spelling-bud",
         "c-spelling-fan",
+        "c-spelling-brings",
         "c-spelling-buck",
         "c-spelling-add",
         "c-spelling-rat",
@@ -9087,23 +9465,29 @@
         "c-spelling-map",
         "c-spelling-matt",
         "c-spelling-rush",
+        "c-spelling-bath",
         "c-spelling-shock",
         "c-spelling-sat",
         "c-spelling-witch",
         "c-spelling-tip",
         "c-spelling-chick",
+        "c-spelling-golf",
         "c-spelling-pen",
         "c-spelling-led",
         "c-spelling-rob",
         "c-spelling-pot",
         "c-spelling-songs",
         "c-spelling-fox",
+        "c-spelling-chuck",
+        "c-spelling-stands",
         "c-spelling-bug",
         "c-spelling-bat",
         "c-spelling-chip",
         "c-spelling-wing",
         "c-spelling-pet",
         "c-spelling-thin",
+        "c-spelling-rip",
+        "c-spelling-bang",
         "c-spelling-hug",
         "c-spelling-hop",
         "c-spelling-cap",
@@ -9127,6 +9511,7 @@
         "c-spelling-nap",
         "c-spelling-pan",
         "c-spelling-log",
+        "c-spelling-hid",
         "c-spelling-dish",
         "c-spelling-lick",
         "c-spelling-rod",
@@ -9156,6 +9541,7 @@
         "c-spelling-bun",
         "c-spelling-mush",
         "c-spelling-tug",
+        "c-spelling-jug",
         "c-spelling-wick",
         "c-spelling-wed",
         "c-spelling-zap",
@@ -9630,7 +10016,7 @@
         "c-intro-u-AH"
       ],
       "snippet": "",
-      "count": 725
+      "count": 761
     },
     "concept:vowel:teams": {
       "cardIds": [
@@ -9698,11 +10084,17 @@
         "c-spelling-means",
         "c-spelling-least",
         "c-spelling-cool",
+        "c-spelling-speak",
+        "c-spelling-tried",
         "c-spelling-free",
         "c-spelling-book",
+        "c-spelling-brought",
+        "c-spelling-seems",
         "c-spelling-shoot",
         "c-spelling-news",
+        "c-spelling-needs",
         "c-spelling-wow",
+        "c-spelling-died",
         "c-spelling-food",
         "c-spelling-touch",
         "c-spelling-team",
@@ -9711,6 +10103,7 @@
         "c-spelling-beat",
         "c-spelling-throw",
         "c-spelling-piece",
+        "c-spelling-known",
         "c-spelling-straight",
         "c-spelling-feet",
         "c-spelling-lie",
@@ -9718,34 +10111,51 @@
         "c-spelling-road",
         "c-spelling-fault",
         "c-spelling-pain",
+        "c-spelling-choice",
         "c-spelling-ray",
         "c-spelling-boat",
         "c-spelling-fool",
         "c-spelling-key",
+        "c-spelling-voice",
+        "c-spelling-paid",
         "c-spelling-lead",
         "c-spelling-ought",
         "c-spelling-seat",
         "c-spelling-chief",
+        "c-spelling-soul",
+        "c-spelling-deep",
         "c-spelling-group",
         "c-spelling-teach",
+        "c-spelling-ground",
+        "c-spelling-jail",
         "c-spelling-field",
         "c-spelling-peace",
+        "c-spelling-books",
         "c-spelling-round",
         "c-spelling-tree",
         "c-spelling-foot",
+        "c-spelling-doubt",
         "c-spelling-sea",
+        "c-spelling-grow",
         "c-spelling-low",
         "c-spelling-tea",
         "c-spelling-lay",
         "c-spelling-reach",
         "c-spelling-beach",
+        "c-spelling-aunt",
+        "c-spelling-raise",
+        "c-spelling-queen",
         "c-spelling-ways",
         "c-spelling-keys",
         "c-spelling-moon",
+        "c-spelling-due",
         "c-spelling-tie",
         "c-spelling-meat",
+        "c-spelling-main",
         "c-spelling-feed",
         "c-spelling-heat",
+        "c-spelling-streets",
+        "c-spelling-pie",
         "c-spelling-wheel",
         "c-spelling-fought",
         "c-spelling-knees",
@@ -9756,6 +10166,7 @@
         "c-spelling-bow",
         "c-spelling-launch",
         "c-spelling-zoo",
+        "c-spelling-tee",
         "c-ws-he-coda-vs-ey-EY",
         "c-ws-on-onset-vs-ow-OW",
         "c-ws-no-coda-vs-ow-AW",
@@ -10229,7 +10640,7 @@
         "c-ml-zoo-1,2"
       ],
       "snippet": "",
-      "count": 593
+      "count": 618
     },
     "gpc:exercise:a_e-EY": {
       "cardIds": [
@@ -10250,22 +10661,26 @@
         "c-spelling-safe",
         "c-spelling-date",
         "c-spelling-wake",
+        "c-spelling-plane",
         "c-spelling-age",
         "c-spelling-tape",
         "c-spelling-sake",
         "c-spelling-race",
         "c-spelling-cake",
+        "c-spelling-shame",
         "c-spelling-shake",
         "c-spelling-fake",
         "c-spelling-lake",
         "c-spelling-lane",
         "c-spelling-shape",
         "c-spelling-sale",
+        "c-spelling-wave",
         "c-spelling-cage",
         "c-spelling-wade",
         "c-spelling-cape",
         "c-spelling-bake",
         "c-spelling-fade",
+        "c-spelling-lace",
         "c-spelling-sage",
         "c-wst-a_e-EY",
         "c-ws-made-core-a_e-EY",
@@ -10350,7 +10765,7 @@
         "c-ml-sage-1,3"
       ],
       "snippet": "",
-      "count": 115
+      "count": 119
     },
     "gpc:exercise:a-AA": {
       "cardIds": [
@@ -10381,6 +10796,7 @@
         "c-spelling-at",
         "c-spelling-as",
         "c-spelling-back",
+        "c-spelling-an",
         "c-spelling-man",
         "c-spelling-had",
         "c-spelling-has",
@@ -10396,24 +10812,32 @@
         "c-spelling-chance",
         "c-spelling-hands",
         "c-spelling-stand",
+        "c-spelling-shall",
         "c-spelling-fact",
+        "c-spelling-glad",
         "c-spelling-black",
         "c-spelling-dance",
         "c-spelling-hang",
         "c-spelling-fast",
         "c-spelling-catch",
         "c-spelling-past",
+        "c-spelling-class",
         "c-spelling-mad",
         "c-spelling-pass",
         "c-spelling-bag",
+        "c-spelling-land",
         "c-spelling-bank",
         "c-spelling-ran",
+        "c-spelling-fat",
         "c-spelling-cash",
         "c-spelling-cat",
         "c-spelling-hat",
         "c-spelling-sad",
+        "c-spelling-grand",
+        "c-spelling-glass",
         "c-spelling-pal",
         "c-spelling-track",
+        "c-spelling-band",
         "c-spelling-van",
         "c-spelling-match",
         "c-spelling-pack",
@@ -10424,8 +10848,11 @@
         "c-spelling-staff",
         "c-spelling-map",
         "c-spelling-matt",
+        "c-spelling-bath",
         "c-spelling-sat",
+        "c-spelling-stands",
         "c-spelling-bat",
+        "c-spelling-bang",
         "c-spelling-cap",
         "c-spelling-pat",
         "c-spelling-lack",
@@ -10570,13 +10997,17 @@
         "c-ml-have-1"
       ],
       "snippet": "",
-      "count": 193
+      "count": 205
     },
     "gpc:exercise:ai-EY": {
       "cardIds": [
         "c-spelling-wait",
         "c-spelling-straight",
         "c-spelling-pain",
+        "c-spelling-paid",
+        "c-spelling-jail",
+        "c-spelling-raise",
+        "c-spelling-main",
         "c-ws-wait-core",
         "c-ws-pain-core",
         "c-ws-pin-core-vs-ai-EY",
@@ -10592,7 +11023,7 @@
         "c-ml-pain-1,2"
       ],
       "snippet": "",
-      "count": 16
+      "count": 20
     },
     "gpc:exercise:alk-AO_K": {
       "cardIds": [
@@ -10687,6 +11118,13 @@
       ],
       "snippet": "",
       "count": 18
+    },
+    "gpc:exercise:au-AE": {
+      "cardIds": [
+        "c-spelling-aunt"
+      ],
+      "snippet": "",
+      "count": 1
     },
     "gpc:exercise:au-AO": {
       "cardIds": [
@@ -10799,31 +11237,40 @@
         "c-spelling-break",
         "c-spelling-bed",
         "c-spelling-book",
+        "c-spelling-brought",
         "c-spelling-bet",
         "c-spelling-black",
         "c-spelling-beat",
         "c-spelling-boss",
         "c-spelling-ball",
+        "c-spelling-club",
         "c-spelling-boat",
         "c-spelling-bag",
         "c-spelling-box",
         "c-spelling-bank",
         "c-spelling-bus",
+        "c-spelling-books",
         "c-spelling-board",
+        "c-spelling-bunch",
         "c-spelling-beach",
         "c-spelling-burn",
+        "c-spelling-band",
+        "c-spelling-beg",
         "c-spelling-bite",
         "c-spelling-bell",
         "c-spelling-butt",
         "c-spelling-cab",
         "c-spelling-bud",
+        "c-spelling-brings",
         "c-spelling-buck",
+        "c-spelling-bath",
         "c-spelling-bone",
         "c-spelling-bay",
         "c-spelling-rob",
         "c-spelling-bug",
         "c-spelling-bat",
         "c-spelling-bow",
+        "c-spelling-bang",
         "c-spelling-tube",
         "c-spelling-buzz",
         "c-spelling-tub",
@@ -10921,7 +11368,14 @@
         "c-ml-cub-2"
       ],
       "snippet": "",
-      "count": 135
+      "count": 144
+    },
+    "gpc:exercise:bt-T": {
+      "cardIds": [
+        "c-spelling-doubt"
+      ],
+      "snippet": "",
+      "count": 1
     },
     "gpc:exercise:c-K": {
       "cardIds": [
@@ -10935,12 +11389,17 @@
         "c-spelling-close",
         "c-spelling-cool",
         "c-spelling-fact",
+        "c-spelling-clear",
         "c-spelling-catch",
         "c-spelling-cold",
+        "c-spelling-class",
         "c-spelling-court",
+        "c-spelling-club",
         "c-spelling-cop",
+        "c-spelling-cops",
         "c-spelling-cash",
         "c-spelling-cat",
+        "c-spelling-cry",
         "c-spelling-code",
         "c-spelling-cup",
         "c-spelling-cake",
@@ -11013,7 +11472,7 @@
         "c-ws-could-onset"
       ],
       "snippet": "",
-      "count": 86
+      "count": 91
     },
     "gpc:exercise:c-S-soft": {
       "cardIds": [
@@ -11024,10 +11483,14 @@
         "c-spelling-chance",
         "c-spelling-dance",
         "c-spelling-piece",
+        "c-spelling-choice",
+        "c-spelling-voice",
         "c-spelling-peace",
         "c-spelling-race",
         "c-spelling-cell",
         "c-spelling-rice",
+        "c-spelling-lace",
+        "c-spelling-lice",
         "c-wst-c-S-soft",
         "c-ws-nice-core",
         "c-ws-face-core",
@@ -11046,7 +11509,7 @@
         "c-ml-rice-2"
       ],
       "snippet": "",
-      "count": 27
+      "count": 31
     },
     "gpc:exercise:ch-CH": {
       "cardIds": [
@@ -11058,12 +11521,16 @@
         "c-spelling-chance",
         "c-spelling-child",
         "c-spelling-touch",
+        "c-spelling-lunch",
+        "c-spelling-choice",
         "c-spelling-rich",
         "c-spelling-chief",
         "c-spelling-teach",
+        "c-spelling-bunch",
         "c-spelling-reach",
         "c-spelling-beach",
         "c-spelling-chick",
+        "c-spelling-chuck",
         "c-spelling-chip",
         "c-spelling-launch",
         "c-spelling-chat",
@@ -11147,7 +11614,7 @@
         "c-ml-chin-0,1"
       ],
       "snippet": "",
-      "count": 95
+      "count": 99
     },
     "gpc:exercise:ck-K": {
       "cardIds": [
@@ -11158,10 +11625,13 @@
         "c-spelling-sick",
         "c-spelling-luck",
         "c-spelling-quick",
+        "c-spelling-stick",
         "c-spelling-rock",
         "c-spelling-kick",
         "c-spelling-truck",
+        "c-spelling-stuck",
         "c-spelling-knock",
+        "c-spelling-neck",
         "c-spelling-lock",
         "c-spelling-track",
         "c-spelling-trick",
@@ -11169,6 +11639,7 @@
         "c-spelling-buck",
         "c-spelling-shock",
         "c-spelling-chick",
+        "c-spelling-chuck",
         "c-spelling-lack",
         "c-spelling-sack",
         "c-spelling-lick",
@@ -11276,7 +11747,7 @@
         "c-ml-tack-2,3"
       ],
       "snippet": "",
-      "count": 123
+      "count": 127
     },
     "gpc:exercise:d-D": {
       "cardIds": [
@@ -11312,7 +11783,11 @@
         "c-spelling-side",
         "c-spelling-dog",
         "c-spelling-bed",
+        "c-spelling-tried",
         "c-spelling-send",
+        "c-spelling-glad",
+        "c-spelling-needs",
+        "c-spelling-died",
         "c-spelling-food",
         "c-spelling-red",
         "c-spelling-dance",
@@ -11322,24 +11797,35 @@
         "c-spelling-mad",
         "c-spelling-road",
         "c-spelling-dude",
+        "c-spelling-land",
+        "c-spelling-paid",
         "c-spelling-lead",
+        "c-spelling-deep",
+        "c-spelling-ground",
         "c-spelling-field",
         "c-spelling-hide",
         "c-spelling-round",
         "c-spelling-board",
         "c-spelling-sad",
+        "c-spelling-grand",
+        "c-spelling-doubt",
         "c-spelling-rid",
         "c-spelling-dare",
+        "c-spelling-band",
         "c-spelling-code",
         "c-spelling-dig",
+        "c-spelling-drug",
+        "c-spelling-due",
         "c-spelling-ted",
         "c-spelling-feed",
         "c-spelling-bud",
         "c-spelling-led",
         "c-spelling-wide",
+        "c-spelling-stands",
         "c-spelling-wade",
         "c-spelling-fed",
         "c-spelling-dime",
+        "c-spelling-hid",
         "c-spelling-dish",
         "c-spelling-rod",
         "c-spelling-rode",
@@ -11493,7 +11979,7 @@
         "c-ws-does-onset"
       ],
       "snippet": "",
-      "count": 211
+      "count": 226
     },
     "gpc:exercise:dd-D": {
       "cardIds": [
@@ -11506,10 +11992,18 @@
       "snippet": "",
       "count": 5
     },
+    "gpc:exercise:dge-JH": {
+      "cardIds": [
+        "c-spelling-judge"
+      ],
+      "snippet": "",
+      "count": 1
+    },
     "gpc:exercise:e_e-IY": {
       "cardIds": [
         "c-spelling-here",
         "c-spelling-these",
+        "c-spelling-scene",
         "c-spelling-pete",
         "c-spelling-eve",
         "c-wst-e_e-IY",
@@ -11526,7 +12020,7 @@
         "c-ml-eve-0,2"
       ],
       "snippet": "",
-      "count": 16
+      "count": 17
     },
     "gpc:exercise:e-EH": {
       "cardIds": [
@@ -11558,14 +12052,18 @@
         "c-spelling-red",
         "c-spelling-ten",
         "c-spelling-sent",
+        "c-spelling-felt",
+        "c-spelling-step",
         "c-spelling-less",
         "c-spelling-sell",
         "c-spelling-test",
         "c-spelling-mess",
         "c-spelling-fell",
         "c-spelling-west",
+        "c-spelling-neck",
         "c-spelling-leg",
         "c-spelling-cell",
+        "c-spelling-beg",
         "c-spelling-yep",
         "c-spelling-ted",
         "c-spelling-bell",
@@ -11658,7 +12156,7 @@
         "c-ml-wed-1"
       ],
       "snippet": "",
-      "count": 126
+      "count": 130
     },
     "gpc:exercise:e-IY-final": {
       "cardIds": [
@@ -11736,6 +12234,7 @@
         "c-spelling-eat",
         "c-spelling-means",
         "c-spelling-least",
+        "c-spelling-speak",
         "c-spelling-team",
         "c-spelling-beat",
         "c-spelling-seat",
@@ -11834,7 +12333,7 @@
         "c-ml-heat-1,2"
       ],
       "snippet": "",
-      "count": 106
+      "count": 107
     },
     "gpc:exercise:ear-ER": {
       "cardIds": [
@@ -11863,6 +12362,7 @@
         "c-spelling-years",
         "c-spelling-year",
         "c-spelling-dear",
+        "c-spelling-clear",
         "c-spelling-near",
         "c-spelling-fear",
         "c-ws-year-coda",
@@ -11891,7 +12391,7 @@
         "c-ml-fear-1,2,3"
       ],
       "snippet": "",
-      "count": 29
+      "count": 30
     },
     "gpc:exercise:ee-IY": {
       "cardIds": [
@@ -11905,12 +12405,18 @@
         "c-spelling-week",
         "c-spelling-sleep",
         "c-spelling-free",
+        "c-spelling-seems",
+        "c-spelling-needs",
         "c-spelling-seem",
         "c-spelling-feet",
+        "c-spelling-deep",
         "c-spelling-tree",
+        "c-spelling-queen",
         "c-spelling-feed",
+        "c-spelling-streets",
         "c-spelling-wheel",
         "c-spelling-knees",
+        "c-spelling-tee",
         "c-ws-see-coda",
         "c-ws-feel-core",
         "c-ws-three-coda",
@@ -11973,11 +12479,12 @@
         "c-ml-knees-2,3"
       ],
       "snippet": "",
-      "count": 76
+      "count": 82
     },
     "gpc:exercise:er-ER": {
       "cardIds": [
         "c-spelling-her",
+        "c-spelling-jerk",
         "c-ws-he-coda-vs-er-ER",
         "c-ws-her-coda",
         "c-ws-her-manual-er-ER",
@@ -11986,7 +12493,7 @@
         "c-ml-her-1,2"
       ],
       "snippet": "",
-      "count": 7
+      "count": 8
     },
     "gpc:exercise:ew-UW": {
       "cardIds": [
@@ -12064,20 +12571,25 @@
         "c-spelling-fight",
         "c-spelling-free",
         "c-spelling-fact",
+        "c-spelling-full",
         "c-spelling-food",
         "c-spelling-safe",
         "c-spelling-fast",
         "c-spelling-feet",
+        "c-spelling-felt",
         "c-spelling-fall",
         "c-spelling-fault",
         "c-spelling-floor",
         "c-spelling-fool",
         "c-spelling-fix",
+        "c-spelling-fly",
         "c-spelling-fish",
+        "c-spelling-fat",
         "c-spelling-chief",
         "c-spelling-fell",
         "c-spelling-field",
         "c-spelling-fear",
+        "c-spelling-film",
         "c-spelling-foot",
         "c-spelling-fit",
         "c-spelling-fill",
@@ -12085,6 +12597,7 @@
         "c-spelling-fake",
         "c-spelling-fan",
         "c-spelling-fought",
+        "c-spelling-golf",
         "c-spelling-fox",
         "c-spelling-fed",
         "c-spelling-fog",
@@ -12171,7 +12684,7 @@
         "c-ml-friend-0"
       ],
       "snippet": "",
-      "count": 121
+      "count": 127
     },
     "gpc:exercise:ff-F": {
       "cardIds": [
@@ -12207,12 +12720,20 @@
         "c-spelling-gets",
         "c-spelling-girls",
         "c-spelling-dog",
+        "c-spelling-glad",
         "c-spelling-bag",
         "c-spelling-gold",
         "c-spelling-group",
+        "c-spelling-ground",
+        "c-spelling-grand",
+        "c-spelling-glass",
+        "c-spelling-grow",
         "c-spelling-leg",
+        "c-spelling-beg",
         "c-spelling-dig",
+        "c-spelling-drug",
         "c-spelling-pig",
+        "c-spelling-golf",
         "c-spelling-bug",
         "c-spelling-hug",
         "c-spelling-log",
@@ -12224,6 +12745,7 @@
         "c-spelling-hog",
         "c-spelling-gap",
         "c-spelling-tug",
+        "c-spelling-jug",
         "c-spelling-jog",
         "c-wst-g-G",
         "c-wst-fg-voicing-kg-g",
@@ -12285,7 +12807,7 @@
         "c-ml-jog-2"
       ],
       "snippet": "",
-      "count": 89
+      "count": 98
     },
     "gpc:exercise:g-JH-soft": {
       "cardIds": [
@@ -12359,9 +12881,11 @@
         "c-spelling-hole",
         "c-spelling-hall",
         "c-spelling-heat",
+        "c-spelling-hill",
         "c-spelling-hug",
         "c-spelling-hop",
         "c-spelling-hut",
+        "c-spelling-hid",
         "c-spelling-hush",
         "c-spelling-hog",
         "c-spelling-hen",
@@ -12438,11 +12962,12 @@
         "c-ml-have-0"
       ],
       "snippet": "",
-      "count": 109
+      "count": 111
     },
     "gpc:exercise:i_e-AY": {
       "cardIds": [
         "c-spelling-like",
+        "c-spelling-time",
         "c-spelling-life",
         "c-spelling-nice",
         "c-spelling-fine",
@@ -12471,6 +12996,7 @@
         "c-spelling-lime",
         "c-spelling-kite",
         "c-spelling-dire",
+        "c-spelling-lice",
         "c-wst-i_e-AY",
         "c-ws-like-core-i_e-AY",
         "c-ws-line-core-i_e-AY",
@@ -12548,7 +13074,7 @@
         "c-ml-dire-1,3"
       ],
       "snippet": "",
-      "count": 104
+      "count": 106
     },
     "gpc:exercise:i-AY-final": {
       "cardIds": [
@@ -12588,38 +13114,47 @@
         "c-spelling-bit",
         "c-spelling-six",
         "c-spelling-pick",
+        "c-spelling-its",
         "c-spelling-till",
         "c-spelling-sick",
         "c-spelling-win",
         "c-spelling-king",
         "c-spelling-kiss",
         "c-spelling-quick",
+        "c-spelling-thinks",
         "c-spelling-ship",
         "c-spelling-sing",
+        "c-spelling-stick",
         "c-spelling-ring",
         "c-spelling-quit",
         "c-spelling-fix",
         "c-spelling-fish",
+        "c-spelling-trip",
         "c-spelling-list",
         "c-spelling-rich",
         "c-spelling-kick",
+        "c-spelling-film",
         "c-spelling-rid",
         "c-spelling-fit",
         "c-spelling-trick",
         "c-spelling-dig",
         "c-spelling-fill",
         "c-spelling-pig",
+        "c-spelling-hill",
+        "c-spelling-brings",
         "c-spelling-witch",
         "c-spelling-tip",
         "c-spelling-chick",
         "c-spelling-chip",
         "c-spelling-wing",
         "c-spelling-thin",
+        "c-spelling-rip",
         "c-spelling-kit",
         "c-spelling-pin",
         "c-spelling-mix",
         "c-spelling-pit",
         "c-spelling-chin",
+        "c-spelling-hid",
         "c-spelling-dish",
         "c-spelling-lick",
         "c-spelling-tin",
@@ -12749,13 +13284,16 @@
         "c-ws-live-core"
       ],
       "snippet": "",
-      "count": 186
+      "count": 195
     },
     "gpc:exercise:ie-AY": {
       "cardIds": [
         "c-spelling-die",
+        "c-spelling-tried",
+        "c-spelling-died",
         "c-spelling-lie",
         "c-spelling-tie",
+        "c-spelling-pie",
         "c-ws-die-coda",
         "c-ws-lie-coda",
         "c-ws-tie-coda",
@@ -12770,7 +13308,7 @@
         "c-ml-tie-1,2"
       ],
       "snippet": "",
-      "count": 15
+      "count": 18
     },
     "gpc:exercise:ie-IY": {
       "cardIds": [
@@ -12923,6 +13461,11 @@
       "cardIds": [
         "c-spelling-just",
         "c-spelling-job",
+        "c-spelling-judge",
+        "c-spelling-joke",
+        "c-spelling-jail",
+        "c-spelling-jerk",
+        "c-spelling-jug",
         "c-spelling-jog",
         "c-wst-j-JH",
         "c-ws-just-onset",
@@ -12933,7 +13476,7 @@
         "c-ml-jog-0"
       ],
       "snippet": "",
-      "count": 10
+      "count": 15
     },
     "gpc:exercise:k-K": {
       "cardIds": [
@@ -12951,18 +13494,22 @@
         "c-spelling-kids",
         "c-spelling-week",
         "c-spelling-break",
+        "c-spelling-speak",
         "c-spelling-book",
         "c-spelling-king",
         "c-spelling-kiss",
         "c-spelling-wake",
         "c-spelling-key",
         "c-spelling-kick",
+        "c-spelling-joke",
+        "c-spelling-books",
         "c-spelling-sake",
         "c-spelling-keys",
         "c-spelling-cake",
         "c-spelling-shake",
         "c-spelling-fake",
         "c-spelling-lake",
+        "c-spelling-jerk",
         "c-spelling-kit",
         "c-spelling-bake",
         "c-spelling-kite",
@@ -13016,13 +13563,14 @@
         "c-ml-kite-0"
       ],
       "snippet": "",
-      "count": 77
+      "count": 81
     },
     "gpc:exercise:kn-N-initial": {
       "cardIds": [
         "c-spelling-know",
         "c-spelling-knew",
         "c-spelling-knows",
+        "c-spelling-known",
         "c-spelling-knock",
         "c-spelling-knight",
         "c-spelling-knees",
@@ -13049,7 +13597,7 @@
         "c-ml-knees-0,1"
       ],
       "snippet": "",
-      "count": 27
+      "count": 28
     },
     "gpc:exercise:l-L": {
       "cardIds": [
@@ -13081,19 +13629,32 @@
         "c-spelling-least",
         "c-spelling-line",
         "c-spelling-cool",
+        "c-spelling-clear",
+        "c-spelling-glad",
         "c-spelling-black",
         "c-spelling-light",
         "c-spelling-luck",
         "c-spelling-lie",
+        "c-spelling-felt",
         "c-spelling-learn",
+        "c-spelling-class",
         "c-spelling-law",
         "c-spelling-less",
         "c-spelling-fault",
+        "c-spelling-lunch",
         "c-spelling-floor",
+        "c-spelling-club",
+        "c-spelling-plane",
         "c-spelling-fool",
+        "c-spelling-land",
+        "c-spelling-fly",
         "c-spelling-lead",
         "c-spelling-list",
+        "c-spelling-soul",
+        "c-spelling-jail",
         "c-spelling-field",
+        "c-spelling-film",
+        "c-spelling-glass",
         "c-spelling-low",
         "c-spelling-lay",
         "c-spelling-hole",
@@ -13104,6 +13665,7 @@
         "c-spelling-lake",
         "c-spelling-lane",
         "c-spelling-wheel",
+        "c-spelling-golf",
         "c-spelling-sale",
         "c-spelling-led",
         "c-spelling-mile",
@@ -13113,7 +13675,9 @@
         "c-spelling-log",
         "c-spelling-lick",
         "c-spelling-mole",
+        "c-spelling-lace",
         "c-spelling-lime",
+        "c-spelling-lice",
         "c-wst-l-L",
         "c-ws-let-onset",
         "c-ws-look-onset",
@@ -13212,19 +13776,23 @@
         "c-ml-live-0"
       ],
       "snippet": "",
-      "count": 157
+      "count": 173
     },
     "gpc:exercise:ll-L": {
       "cardIds": [
         "c-spelling-well",
         "c-spelling-tell",
         "c-spelling-still",
+        "c-spelling-shall",
+        "c-spelling-full",
         "c-spelling-till",
+        "c-spelling-pull",
         "c-spelling-sell",
         "c-spelling-fell",
         "c-spelling-cell",
         "c-spelling-fill",
         "c-spelling-bell",
+        "c-spelling-hill",
         "c-ws-well-coda",
         "c-ws-tell-coda",
         "c-ws-still-coda",
@@ -13262,12 +13830,13 @@
         "c-ml-bell-2,3"
       ],
       "snippet": "",
-      "count": 44
+      "count": 48
     },
     "gpc:exercise:m-M": {
       "cardIds": [
         "c-spelling-me",
         "c-spelling-him",
+        "c-spelling-time",
         "c-spelling-man",
         "c-spelling-them",
         "c-spelling-make",
@@ -13295,13 +13864,17 @@
         "c-spelling-means",
         "c-spelling-met",
         "c-spelling-ma",
+        "c-spelling-seems",
         "c-spelling-team",
         "c-spelling-seem",
         "c-spelling-mad",
         "c-spelling-mess",
+        "c-spelling-film",
         "c-spelling-moon",
         "c-spelling-match",
         "c-spelling-meat",
+        "c-spelling-main",
+        "c-spelling-shame",
         "c-spelling-map",
         "c-spelling-matt",
         "c-spelling-mile",
@@ -13415,7 +13988,7 @@
         "c-ml-mope-0"
       ],
       "snippet": "",
-      "count": 147
+      "count": 152
     },
     "gpc:exercise:n-N": {
       "cardIds": [
@@ -13428,6 +14001,7 @@
         "c-spelling-now",
         "c-spelling-want",
         "c-spelling-when",
+        "c-spelling-an",
         "c-spelling-man",
         "c-spelling-down",
         "c-spelling-then",
@@ -13465,27 +14039,43 @@
         "c-spelling-line",
         "c-spelling-send",
         "c-spelling-news",
+        "c-spelling-needs",
         "c-spelling-dance",
         "c-spelling-ten",
         "c-spelling-sound",
         "c-spelling-sent",
         "c-spelling-win",
+        "c-spelling-known",
         "c-spelling-learn",
+        "c-spelling-lunch",
         "c-spelling-pain",
+        "c-spelling-plane",
+        "c-spelling-land",
         "c-spelling-ran",
         "c-spelling-near",
+        "c-spelling-scene",
+        "c-spelling-ground",
+        "c-spelling-nose",
         "c-spelling-sun",
         "c-spelling-nine",
         "c-spelling-round",
+        "c-spelling-grand",
         "c-spelling-wine",
+        "c-spelling-neck",
+        "c-spelling-bunch",
         "c-spelling-burn",
+        "c-spelling-aunt",
+        "c-spelling-queen",
         "c-spelling-note",
+        "c-spelling-band",
         "c-spelling-van",
         "c-spelling-moon",
+        "c-spelling-main",
         "c-spelling-fan",
         "c-spelling-lane",
         "c-spelling-bone",
         "c-spelling-pen",
+        "c-spelling-stands",
         "c-spelling-shine",
         "c-spelling-thin",
         "c-spelling-zone",
@@ -13647,7 +14237,7 @@
         "c-ml-bun-2"
       ],
       "snippet": "",
-      "count": 226
+      "count": 243
     },
     "gpc:exercise:ng-NG": {
       "cardIds": [
@@ -13662,8 +14252,10 @@
         "c-spelling-sing",
         "c-spelling-song",
         "c-spelling-ring",
+        "c-spelling-brings",
         "c-spelling-songs",
         "c-spelling-wing",
+        "c-spelling-bang",
         "c-spelling-sting",
         "c-wst-ng-NG",
         "c-ws-thing-coda",
@@ -13722,7 +14314,7 @@
         "c-ml-sting-3,4"
       ],
       "snippet": "",
-      "count": 69
+      "count": 71
     },
     "gpc:exercise:nk-NG_K": {
       "cardIds": [
@@ -13730,6 +14322,7 @@
         "c-spelling-thank",
         "c-spelling-thanks",
         "c-spelling-drink",
+        "c-spelling-thinks",
         "c-spelling-bank",
         "c-ws-think-coda",
         "c-ws-bank-coda",
@@ -13751,7 +14344,7 @@
         "c-ml-bank-2,3"
       ],
       "snippet": "",
-      "count": 23
+      "count": 24
     },
     "gpc:exercise:o_e-OW": {
       "cardIds": [
@@ -13760,10 +14353,13 @@
         "c-spelling-hope",
         "c-spelling-phone",
         "c-spelling-close",
+        "c-spelling-joke",
         "c-spelling-wrote",
+        "c-spelling-nose",
         "c-spelling-hole",
         "c-spelling-note",
         "c-spelling-code",
+        "c-spelling-rose",
         "c-spelling-bone",
         "c-spelling-rope",
         "c-spelling-zone",
@@ -13836,7 +14432,7 @@
         "c-ml-mope-1,3"
       ],
       "snippet": "",
-      "count": 79
+      "count": 82
     },
     "gpc:exercise:o-AA": {
       "cardIds": [
@@ -13854,11 +14450,13 @@
         "c-spelling-box",
         "c-spelling-rock",
         "c-spelling-cop",
+        "c-spelling-cops",
         "c-spelling-pop",
         "c-spelling-knock",
         "c-spelling-lock",
         "c-spelling-shop",
         "c-spelling-shock",
+        "c-spelling-golf",
         "c-spelling-rob",
         "c-spelling-pot",
         "c-spelling-fox",
@@ -13930,7 +14528,7 @@
         "c-ml-jog-1"
       ],
       "snippet": "",
-      "count": 88
+      "count": 90
     },
     "gpc:exercise:o-AO": {
       "cardIds": [
@@ -14012,12 +14610,14 @@
     "gpc:exercise:oi-OY": {
       "cardIds": [
         "c-spelling-point",
+        "c-spelling-choice",
+        "c-spelling-voice",
         "c-ml-point-1",
         "c-ml-point-2",
         "c-ml-point-1,2"
       ],
       "snippet": "",
-      "count": 4
+      "count": 6
     },
     "gpc:exercise:old-OW_L_D": {
       "cardIds": [
@@ -14079,6 +14679,7 @@
         "c-spelling-took",
         "c-spelling-looks",
         "c-spelling-book",
+        "c-spelling-books",
         "c-spelling-foot",
         "c-ws-foot-core",
         "c-ml-good-1",
@@ -14101,7 +14702,7 @@
         "c-ml-foot-1,2"
       ],
       "snippet": "",
-      "count": 25
+      "count": 26
     },
     "gpc:exercise:oo-UW": {
       "cardIds": [
@@ -14175,6 +14776,8 @@
         "c-spelling-world",
         "c-spelling-word",
         "c-spelling-worth",
+        "c-spelling-worse",
+        "c-spelling-worst",
         "c-ws-work-core",
         "c-ws-word-core",
         "c-ws-worth-core",
@@ -14192,7 +14795,7 @@
         "c-ml-worth-1,2"
       ],
       "snippet": "",
-      "count": 19
+      "count": 21
     },
     "gpc:exercise:ore-AO_R": {
       "cardIds": [
@@ -14245,7 +14848,9 @@
         "c-spelling-house",
         "c-spelling-found",
         "c-spelling-sound",
+        "c-spelling-ground",
         "c-spelling-round",
+        "c-spelling-doubt",
         "c-ws-out-onset",
         "c-ws-sound-core",
         "c-ml-out-0",
@@ -14265,7 +14870,14 @@
         "c-ml-round-1,2"
       ],
       "snippet": "",
-      "count": 22
+      "count": 24
+    },
+    "gpc:exercise:ou-OW": {
+      "cardIds": [
+        "c-spelling-soul"
+      ],
+      "snippet": "",
+      "count": 1
     },
     "gpc:exercise:ou-UW": {
       "cardIds": [
@@ -14288,6 +14900,7 @@
     "gpc:exercise:ough-AO": {
       "cardIds": [
         "c-spelling-thought",
+        "c-spelling-brought",
         "c-spelling-ought",
         "c-spelling-fought",
         "c-ws-ought-onset",
@@ -14309,7 +14922,7 @@
         "c-ml-fought-1,2,3,4"
       ],
       "snippet": "",
-      "count": 20
+      "count": 21
     },
     "gpc:exercise:our-AO_R": {
       "cardIds": [
@@ -14378,6 +14991,8 @@
         "c-spelling-own",
         "c-spelling-knows",
         "c-spelling-throw",
+        "c-spelling-known",
+        "c-spelling-grow",
         "c-spelling-low",
         "c-ws-on-onset-vs-ow-OW",
         "c-ws-know-coda",
@@ -14406,7 +15021,7 @@
         "c-ml-low-1,2"
       ],
       "snippet": "",
-      "count": 31
+      "count": 33
     },
     "gpc:exercise:oy-OY": {
       "cardIds": [
@@ -14429,6 +15044,7 @@
         "c-spelling-up",
         "c-spelling-please",
         "c-spelling-help",
+        "c-spelling-put",
         "c-spelling-stop",
         "c-spelling-keep",
         "c-spelling-place",
@@ -14438,14 +15054,23 @@
         "c-spelling-point",
         "c-spelling-sleep",
         "c-spelling-pick",
+        "c-spelling-speak",
+        "c-spelling-pull",
         "c-spelling-top",
         "c-spelling-piece",
         "c-spelling-past",
+        "c-spelling-step",
         "c-spelling-pass",
         "c-spelling-ship",
         "c-spelling-pain",
+        "c-spelling-plane",
         "c-spelling-cop",
+        "c-spelling-paid",
+        "c-spelling-cops",
+        "c-spelling-trip",
+        "c-spelling-deep",
         "c-spelling-group",
+        "c-spelling-push",
         "c-spelling-peace",
         "c-spelling-tape",
         "c-spelling-pop",
@@ -14458,6 +15083,7 @@
         "c-spelling-pete",
         "c-spelling-map",
         "c-spelling-shape",
+        "c-spelling-pie",
         "c-spelling-tip",
         "c-spelling-soup",
         "c-spelling-pen",
@@ -14466,6 +15092,7 @@
         "c-spelling-pot",
         "c-spelling-chip",
         "c-spelling-pet",
+        "c-spelling-rip",
         "c-spelling-hop",
         "c-spelling-cap",
         "c-spelling-pat",
@@ -14588,7 +15215,7 @@
         "c-ml-mope-2"
       ],
       "snippet": "",
-      "count": 160
+      "count": 172
     },
     "gpc:exercise:ph-F": {
       "cardIds": [
@@ -14607,6 +15234,7 @@
         "c-spelling-quite",
         "c-spelling-quick",
         "c-spelling-quit",
+        "c-spelling-queen",
         "c-wst-qu-K_W",
         "c-ws-quite-onset",
         "c-ws-quick-onset",
@@ -14622,7 +15250,7 @@
         "c-ml-quit-0,1"
       ],
       "snippet": "",
-      "count": 16
+      "count": 17
     },
     "gpc:exercise:r-R": {
       "cardIds": [
@@ -14641,7 +15269,10 @@
         "c-spelling-read",
         "c-spelling-break",
         "c-spelling-rest",
+        "c-spelling-tried",
+        "c-spelling-trust",
         "c-spelling-free",
+        "c-spelling-brought",
         "c-spelling-red",
         "c-spelling-ride",
         "c-spelling-throw",
@@ -14651,23 +15282,34 @@
         "c-spelling-ring",
         "c-spelling-rock",
         "c-spelling-ran",
+        "c-spelling-trip",
         "c-spelling-rich",
         "c-spelling-group",
         "c-spelling-truck",
+        "c-spelling-ground",
         "c-spelling-round",
+        "c-spelling-cry",
         "c-spelling-tree",
         "c-spelling-roll",
+        "c-spelling-grand",
         "c-spelling-race",
         "c-spelling-rid",
+        "c-spelling-grow",
         "c-spelling-reach",
         "c-spelling-track",
+        "c-spelling-raise",
+        "c-spelling-rose",
         "c-spelling-rule",
         "c-spelling-trick",
+        "c-spelling-drug",
+        "c-spelling-brings",
         "c-spelling-rat",
+        "c-spelling-streets",
         "c-spelling-rush",
         "c-spelling-rob",
         "c-spelling-rope",
         "c-spelling-route",
+        "c-spelling-rip",
         "c-spelling-rice",
         "c-spelling-rod",
         "c-spelling-rug",
@@ -14756,7 +15398,7 @@
         "c-ml-friend-1"
       ],
       "snippet": "",
-      "count": 128
+      "count": 142
     },
     "gpc:exercise:s-S": {
       "cardIds": [
@@ -14800,7 +15442,11 @@
         "c-spelling-least",
         "c-spelling-side",
         "c-spelling-six",
+        "c-spelling-speak",
         "c-spelling-send",
+        "c-spelling-trust",
+        "c-spelling-its",
+        "c-spelling-seems",
         "c-spelling-sick",
         "c-spelling-save",
         "c-spelling-sound",
@@ -14810,28 +15456,39 @@
         "c-spelling-fast",
         "c-spelling-past",
         "c-spelling-straight",
+        "c-spelling-step",
+        "c-spelling-thinks",
+        "c-spelling-worse",
         "c-spelling-sing",
+        "c-spelling-stick",
         "c-spelling-song",
         "c-spelling-sell",
+        "c-spelling-cops",
         "c-spelling-test",
         "c-spelling-store",
         "c-spelling-list",
         "c-spelling-seat",
+        "c-spelling-soul",
         "c-spelling-bus",
         "c-spelling-sun",
+        "c-spelling-books",
+        "c-spelling-stuck",
         "c-spelling-sake",
         "c-spelling-sad",
         "c-spelling-west",
         "c-spelling-sea",
+        "c-spelling-worst",
         "c-spelling-sold",
         "c-spelling-sight",
         "c-spelling-staff",
+        "c-spelling-streets",
         "c-spelling-sat",
         "c-spelling-sale",
         "c-spelling-soup",
         "c-spelling-puts",
         "c-spelling-talks",
         "c-spelling-songs",
+        "c-spelling-stands",
         "c-spelling-sack",
         "c-spelling-sting",
         "c-spelling-stack",
@@ -14952,7 +15609,7 @@
         "c-ws-said-onset"
       ],
       "snippet": "",
-      "count": 190
+      "count": 205
     },
     "gpc:exercise:s-Z": {
       "cardIds": [
@@ -14972,11 +15629,18 @@
         "c-spelling-boys",
         "c-spelling-means",
         "c-spelling-girls",
+        "c-spelling-seems",
         "c-spelling-news",
+        "c-spelling-needs",
+        "c-spelling-nose",
+        "c-spelling-raise",
+        "c-spelling-rose",
         "c-spelling-ways",
         "c-spelling-keys",
+        "c-spelling-brings",
         "c-spelling-knees",
         "c-spelling-songs",
+        "c-spelling-stands",
         "c-ws-is-coda",
         "c-ws-as-coda",
         "c-ws-his-coda",
@@ -15006,7 +15670,14 @@
         "c-ws-was-coda"
       ],
       "snippet": "",
-      "count": 48
+      "count": 55
+    },
+    "gpc:exercise:sc-S": {
+      "cardIds": [
+        "c-spelling-scene"
+      ],
+      "snippet": "",
+      "count": 1
     },
     "gpc:exercise:sh-SH": {
       "cardIds": [
@@ -15015,12 +15686,15 @@
         "c-spelling-shut",
         "c-spelling-wish",
         "c-spelling-shot",
+        "c-spelling-shall",
         "c-spelling-shoot",
         "c-spelling-ship",
         "c-spelling-fish",
         "c-spelling-cash",
+        "c-spelling-push",
         "c-spelling-share",
         "c-spelling-shop",
+        "c-spelling-shame",
         "c-spelling-shake",
         "c-spelling-rush",
         "c-spelling-shape",
@@ -15116,7 +15790,7 @@
         "c-ws-should-onset"
       ],
       "snippet": "",
-      "count": 104
+      "count": 107
     },
     "gpc:exercise:ss-S": {
       "cardIds": [
@@ -15124,9 +15798,11 @@
         "c-spelling-guess",
         "c-spelling-boss",
         "c-spelling-kiss",
+        "c-spelling-class",
         "c-spelling-less",
         "c-spelling-pass",
         "c-spelling-mess",
+        "c-spelling-glass",
         "c-ws-miss-coda",
         "c-ws-boss-coda",
         "c-ws-kiss-coda",
@@ -15156,7 +15832,7 @@
         "c-ml-mess-2,3"
       ],
       "snippet": "",
-      "count": 34
+      "count": 36
     },
     "gpc:exercise:t-T": {
       "cardIds": [
@@ -15172,6 +15848,7 @@
         "c-spelling-at",
         "c-spelling-want",
         "c-spelling-let",
+        "c-spelling-time",
         "c-spelling-take",
         "c-spelling-tell",
         "c-spelling-too",
@@ -15179,6 +15856,7 @@
         "c-spelling-talk",
         "c-spelling-first",
         "c-spelling-wait",
+        "c-spelling-put",
         "c-spelling-great",
         "c-spelling-thought",
         "c-spelling-still",
@@ -15223,8 +15901,12 @@
         "c-spelling-fight",
         "c-spelling-met",
         "c-spelling-hot",
+        "c-spelling-tried",
+        "c-spelling-trust",
         "c-spelling-fact",
+        "c-spelling-brought",
         "c-spelling-bet",
+        "c-spelling-its",
         "c-spelling-white",
         "c-spelling-till",
         "c-spelling-light",
@@ -15241,19 +15923,25 @@
         "c-spelling-past",
         "c-spelling-straight",
         "c-spelling-feet",
+        "c-spelling-felt",
+        "c-spelling-step",
         "c-spelling-fault",
         "c-spelling-court",
+        "c-spelling-stick",
         "c-spelling-boat",
         "c-spelling-quit",
         "c-spelling-test",
+        "c-spelling-trip",
         "c-spelling-store",
         "c-spelling-ought",
         "c-spelling-list",
+        "c-spelling-fat",
         "c-spelling-seat",
         "c-spelling-truck",
         "c-spelling-teach",
         "c-spelling-wrote",
         "c-spelling-tape",
+        "c-spelling-stuck",
         "c-spelling-cat",
         "c-spelling-tree",
         "c-spelling-foot",
@@ -15261,7 +15949,9 @@
         "c-spelling-west",
         "c-spelling-tea",
         "c-spelling-fit",
+        "c-spelling-worst",
         "c-spelling-track",
+        "c-spelling-aunt",
         "c-spelling-note",
         "c-spelling-tight",
         "c-spelling-trick",
@@ -15276,6 +15966,7 @@
         "c-spelling-rat",
         "c-spelling-tall",
         "c-spelling-staff",
+        "c-spelling-streets",
         "c-spelling-sat",
         "c-spelling-tip",
         "c-spelling-knight",
@@ -15283,6 +15974,7 @@
         "c-spelling-puts",
         "c-spelling-talks",
         "c-spelling-pot",
+        "c-spelling-stands",
         "c-spelling-route",
         "c-spelling-bat",
         "c-spelling-pet",
@@ -15306,6 +15998,7 @@
         "c-spelling-mat",
         "c-spelling-tug",
         "c-spelling-kite",
+        "c-spelling-tee",
         "c-spelling-tack",
         "c-wst-t-T",
         "c-wst-fg-voicing-td-t",
@@ -15535,7 +16228,7 @@
         "c-ws-two-onset"
       ],
       "snippet": "",
-      "count": 373
+      "count": 390
     },
     "gpc:exercise:tch-CH": {
       "cardIds": [
@@ -15622,7 +16315,9 @@
         "c-spelling-three",
         "c-spelling-throw",
         "c-spelling-worth",
+        "c-spelling-thinks",
         "c-spelling-earth",
+        "c-spelling-bath",
         "c-spelling-thin",
         "c-wst-th-TH",
         "c-ws-with-coda",
@@ -15672,7 +16367,7 @@
         "c-ml-thin-0,1"
       ],
       "snippet": "",
-      "count": 58
+      "count": 60
     },
     "gpc:exercise:tt-T": {
       "cardIds": [
@@ -15727,15 +16422,23 @@
         "c-spelling-fun",
         "c-spelling-cut",
         "c-spelling-um",
+        "c-spelling-trust",
         "c-spelling-luck",
+        "c-spelling-lunch",
+        "c-spelling-club",
+        "c-spelling-judge",
         "c-spelling-bus",
         "c-spelling-truck",
         "c-spelling-sun",
+        "c-spelling-stuck",
+        "c-spelling-bunch",
         "c-spelling-cup",
+        "c-spelling-drug",
         "c-spelling-butt",
         "c-spelling-bud",
         "c-spelling-buck",
         "c-spelling-rush",
+        "c-spelling-chuck",
         "c-spelling-bug",
         "c-spelling-hug",
         "c-spelling-buzz",
@@ -15750,6 +16453,7 @@
         "c-spelling-bun",
         "c-spelling-mush",
         "c-spelling-tug",
+        "c-spelling-jug",
         "c-spelling-cub",
         "c-spelling-dud",
         "c-wst-u-AH",
@@ -15820,26 +16524,31 @@
         "c-ml-dud-1"
       ],
       "snippet": "",
-      "count": 104
+      "count": 113
     },
     "gpc:exercise:u-UH": {
       "cardIds": [
+        "c-spelling-put",
+        "c-spelling-full",
+        "c-spelling-pull",
+        "c-spelling-push",
         "c-spelling-puts",
         "c-ml-puts-1"
       ],
       "snippet": "",
-      "count": 2
+      "count": 6
     },
     "gpc:exercise:ue-UW": {
       "cardIds": [
         "c-spelling-true",
+        "c-spelling-due",
         "c-ws-true-coda",
         "c-ml-true-2",
         "c-ml-true-3",
         "c-ml-true-2,3"
       ],
       "snippet": "",
-      "count": 5
+      "count": 6
     },
     "gpc:exercise:ur-ER": {
       "cardIds": [
@@ -15882,8 +16591,10 @@
         "c-spelling-five",
         "c-spelling-gave",
         "c-spelling-save",
+        "c-spelling-voice",
         "c-spelling-van",
         "c-spelling-eve",
+        "c-spelling-wave",
         "c-wst-v-V",
         "c-wst-fg-voicing-fv-v",
         "c-ws-five-core",
@@ -15902,7 +16613,7 @@
         "c-ws-live-coda"
       ],
       "snippet": "",
-      "count": 22
+      "count": 24
     },
     "gpc:exercise:w-W": {
       "cardIds": [
@@ -15926,15 +16637,18 @@
         "c-spelling-win",
         "c-spelling-worth",
         "c-spelling-wake",
+        "c-spelling-worse",
         "c-spelling-wall",
         "c-spelling-west",
         "c-spelling-wine",
         "c-spelling-wind",
         "c-spelling-wild",
+        "c-spelling-worst",
         "c-spelling-ways",
         "c-spelling-wet",
         "c-spelling-witch",
         "c-spelling-wide",
+        "c-spelling-wave",
         "c-spelling-wore",
         "c-spelling-wing",
         "c-spelling-wade",
@@ -16008,7 +16722,7 @@
         "c-ws-would-onset"
       ],
       "snippet": "",
-      "count": 100
+      "count": 103
     },
     "gpc:exercise:wh-W": {
       "cardIds": [
@@ -16057,6 +16771,13 @@
       "snippet": "",
       "count": 3
     },
+    "gpc:exercise:WORD-come": {
+      "cardIds": [
+        "c-spelling-come"
+      ],
+      "snippet": "",
+      "count": 1
+    },
     "gpc:exercise:WORD-could": {
       "cardIds": [
         "c-spelling-could",
@@ -16068,12 +16789,11 @@
     },
     "gpc:exercise:WORD-do": {
       "cardIds": [
-        "c-spelling-do",
         "c-ml-do-1",
         "c-ws-do-coda"
       ],
       "snippet": "",
-      "count": 3
+      "count": 2
     },
     "gpc:exercise:WORD-does": {
       "cardIds": [
@@ -16085,6 +16805,27 @@
       "snippet": "",
       "count": 4
     },
+    "gpc:exercise:WORD-done": {
+      "cardIds": [
+        "c-spelling-done"
+      ],
+      "snippet": "",
+      "count": 1
+    },
+    "gpc:exercise:WORD-eight": {
+      "cardIds": [
+        "c-spelling-eight"
+      ],
+      "snippet": "",
+      "count": 1
+    },
+    "gpc:exercise:WORD-eyes": {
+      "cardIds": [
+        "c-spelling-eyes"
+      ],
+      "snippet": "",
+      "count": 1
+    },
     "gpc:exercise:WORD-friend": {
       "cardIds": [
         "c-spelling-friend",
@@ -16093,6 +16834,27 @@
       "snippet": "",
       "count": 2
     },
+    "gpc:exercise:WORD-from": {
+      "cardIds": [
+        "c-spelling-from"
+      ],
+      "snippet": "",
+      "count": 1
+    },
+    "gpc:exercise:WORD-give": {
+      "cardIds": [
+        "c-spelling-give"
+      ],
+      "snippet": "",
+      "count": 1
+    },
+    "gpc:exercise:WORD-half": {
+      "cardIds": [
+        "c-spelling-half"
+      ],
+      "snippet": "",
+      "count": 1
+    },
     "gpc:exercise:WORD-have": {
       "cardIds": [
         "c-spelling-have"
@@ -16100,9 +16862,44 @@
       "snippet": "",
       "count": 1
     },
+    "gpc:exercise:WORD-heart": {
+      "cardIds": [
+        "c-spelling-heart"
+      ],
+      "snippet": "",
+      "count": 1
+    },
     "gpc:exercise:WORD-live": {
       "cardIds": [
         "c-spelling-live"
+      ],
+      "snippet": "",
+      "count": 1
+    },
+    "gpc:exercise:WORD-love": {
+      "cardIds": [
+        "c-spelling-love"
+      ],
+      "snippet": "",
+      "count": 1
+    },
+    "gpc:exercise:WORD-move": {
+      "cardIds": [
+        "c-spelling-move"
+      ],
+      "snippet": "",
+      "count": 1
+    },
+    "gpc:exercise:WORD-my": {
+      "cardIds": [
+        "c-spelling-my"
+      ],
+      "snippet": "",
+      "count": 1
+    },
+    "gpc:exercise:WORD-none": {
+      "cardIds": [
+        "c-spelling-none"
       ],
       "snippet": "",
       "count": 1
@@ -16117,6 +16914,20 @@
       ],
       "snippet": "",
       "count": 5
+    },
+    "gpc:exercise:WORD-oh": {
+      "cardIds": [
+        "c-spelling-oh"
+      ],
+      "snippet": "",
+      "count": 1
+    },
+    "gpc:exercise:WORD-once": {
+      "cardIds": [
+        "c-spelling-once"
+      ],
+      "snippet": "",
+      "count": 1
     },
     "gpc:exercise:WORD-one": {
       "cardIds": [
@@ -16137,6 +16948,13 @@
       "snippet": "",
       "count": 3
     },
+    "gpc:exercise:WORD-says": {
+      "cardIds": [
+        "c-spelling-says"
+      ],
+      "snippet": "",
+      "count": 1
+    },
     "gpc:exercise:WORD-should": {
       "cardIds": [
         "c-spelling-should",
@@ -16145,6 +16963,20 @@
       "snippet": "",
       "count": 2
     },
+    "gpc:exercise:WORD-some": {
+      "cardIds": [
+        "c-spelling-some"
+      ],
+      "snippet": "",
+      "count": 1
+    },
+    "gpc:exercise:WORD-sure": {
+      "cardIds": [
+        "c-spelling-sure"
+      ],
+      "snippet": "",
+      "count": 1
+    },
     "gpc:exercise:WORD-the": {
       "cardIds": [
         "c-spelling-the",
@@ -16152,6 +16984,13 @@
       ],
       "snippet": "",
       "count": 2
+    },
+    "gpc:exercise:WORD-they": {
+      "cardIds": [
+        "c-spelling-they"
+      ],
+      "snippet": "",
+      "count": 1
     },
     "gpc:exercise:WORD-two": {
       "cardIds": [
@@ -16169,6 +17008,20 @@
       ],
       "snippet": "",
       "count": 3
+    },
+    "gpc:exercise:WORD-were": {
+      "cardIds": [
+        "c-spelling-were"
+      ],
+      "snippet": "",
+      "count": 1
+    },
+    "gpc:exercise:WORD-what": {
+      "cardIds": [
+        "c-spelling-what"
+      ],
+      "snippet": "",
+      "count": 1
     },
     "gpc:exercise:WORD-who": {
       "cardIds": [
@@ -16198,6 +17051,13 @@
       ],
       "snippet": "",
       "count": 3
+    },
+    "gpc:exercise:WORD-your": {
+      "cardIds": [
+        "c-spelling-your"
+      ],
+      "snippet": "",
+      "count": 1
     },
     "gpc:exercise:wr-R-initial": {
       "cardIds": [
@@ -16250,6 +17110,8 @@
         "c-spelling-by",
         "c-spelling-guy",
         "c-spelling-try",
+        "c-spelling-fly",
+        "c-spelling-cry",
         "c-ws-by-coda",
         "c-ws-by-coda-vs-oy-OY",
         "c-ws-by-coda-vs-ay-EY",
@@ -16260,7 +17122,7 @@
         "c-ml-try-2"
       ],
       "snippet": "",
-      "count": 12
+      "count": 14
     },
     "gpc:exercise:y-Y": {
       "cardIds": [
@@ -27077,6 +27939,7 @@
         "c-spelling-that",
         "c-spelling-and",
         "c-spelling-of",
+        "c-spelling-what",
         "c-spelling-in",
         "c-spelling-me",
         "c-spelling-is",
@@ -27084,8 +27947,9 @@
         "c-spelling-this",
         "c-spelling-he",
         "c-spelling-on",
+        "c-spelling-my",
+        "c-spelling-your",
         "c-spelling-have",
-        "c-spelling-do",
         "c-spelling-no",
         "c-spelling-be",
         "c-spelling-know",
@@ -27100,6 +27964,7 @@
         "c-spelling-here",
         "c-spelling-but",
         "c-spelling-so",
+        "c-spelling-they",
         "c-spelling-right",
         "c-spelling-like",
         "c-spelling-out",
@@ -27109,8 +27974,10 @@
         "c-spelling-if",
         "c-spelling-him",
         "c-spelling-got",
+        "c-spelling-oh",
         "c-spelling-at",
         "c-spelling-now",
+        "c-spelling-come",
         "c-spelling-how",
         "c-spelling-well",
         "c-spelling-her",
@@ -27124,18 +27991,23 @@
         "c-spelling-who",
         "c-spelling-as",
         "c-spelling-his",
+        "c-spelling-from",
         "c-spelling-when",
         "c-spelling-back",
         "c-spelling-yes",
+        "c-spelling-time",
         "c-spelling-look",
         "c-spelling-take",
+        "c-spelling-an",
         "c-spelling-man",
         "c-spelling-them",
         "c-spelling-would",
+        "c-spelling-some",
         "c-spelling-hey",
         "c-spelling-tell",
         "c-spelling-us",
         "c-spelling-had",
+        "c-spelling-were",
         "c-spelling-say",
         "c-spelling-could",
         "c-spelling-down",
@@ -27148,11 +28020,14 @@
         "c-spelling-need",
         "c-spelling-mean",
         "c-spelling-off",
+        "c-spelling-give",
         "c-spelling-has",
         "c-spelling-thank",
+        "c-spelling-love",
         "c-spelling-said",
         "c-spelling-am",
         "c-spelling-please",
+        "c-spelling-sure",
         "c-spelling-thing",
         "c-spelling-should",
         "c-spelling-much",
@@ -27165,6 +28040,7 @@
         "c-spelling-first",
         "c-spelling-find",
         "c-spelling-wait",
+        "c-spelling-put",
         "c-spelling-great",
         "c-spelling-thought",
         "c-spelling-day",
@@ -27212,6 +28088,7 @@
         "c-spelling-show",
         "c-spelling-course",
         "c-spelling-care",
+        "c-spelling-done",
         "c-spelling-mind",
         "c-spelling-left",
         "c-spelling-ask",
@@ -27229,6 +28106,7 @@
         "c-spelling-hold",
         "c-spelling-mom",
         "c-spelling-friend",
+        "c-spelling-move",
         "c-spelling-same",
         "c-spelling-job",
         "c-spelling-went",
@@ -27245,12 +28123,14 @@
         "c-spelling-run",
         "c-spelling-while",
         "c-spelling-wife",
+        "c-spelling-once",
         "c-spelling-live",
         "c-spelling-took",
         "c-spelling-yet",
         "c-spelling-kid",
         "c-spelling-watch",
         "c-spelling-bring",
+        "c-spelling-says",
         "c-spelling-hope",
         "c-spelling-since",
         "c-spelling-looks",
@@ -27288,6 +28168,7 @@
         "c-spelling-drink",
         "c-spelling-hurt",
         "c-spelling-knows",
+        "c-spelling-heart",
         "c-spelling-gave",
         "c-spelling-young",
         "c-spelling-chance",
@@ -27308,6 +28189,7 @@
         "c-spelling-boys",
         "c-spelling-dear",
         "c-spelling-gets",
+        "c-spelling-eyes",
         "c-spelling-break",
         "c-spelling-um",
         "c-spelling-close",
@@ -27322,29 +28204,42 @@
         "c-spelling-fight",
         "c-spelling-side",
         "c-spelling-six",
+        "c-spelling-half",
         "c-spelling-pick",
         "c-spelling-cool",
         "c-spelling-high",
         "c-spelling-dog",
         "c-spelling-met",
         "c-spelling-hot",
+        "c-spelling-speak",
         "c-spelling-bed",
+        "c-spelling-tried",
         "c-spelling-ma",
+        "c-spelling-shall",
         "c-spelling-send",
+        "c-spelling-trust",
         "c-spelling-free",
         "c-spelling-book",
         "c-spelling-fact",
+        "c-spelling-brought",
         "c-spelling-bet",
+        "c-spelling-clear",
+        "c-spelling-its",
         "c-spelling-white",
+        "c-spelling-glad",
         "c-spelling-black",
+        "c-spelling-seems",
+        "c-spelling-full",
         "c-spelling-till",
         "c-spelling-sick",
         "c-spelling-light",
         "c-spelling-shoot",
         "c-spelling-news",
         "c-spelling-save",
+        "c-spelling-needs",
         "c-spelling-wow",
         "c-spelling-child",
+        "c-spelling-died",
         "c-spelling-food",
         "c-spelling-luck",
         "c-spelling-red",
@@ -27352,6 +28247,7 @@
         "c-spelling-hang",
         "c-spelling-touch",
         "c-spelling-team",
+        "c-spelling-pull",
         "c-spelling-ten",
         "c-spelling-sound",
         "c-spelling-safe",
@@ -27371,32 +28267,45 @@
         "c-spelling-piece",
         "c-spelling-boss",
         "c-spelling-past",
+        "c-spelling-known",
         "c-spelling-ha",
         "c-spelling-straight",
         "c-spelling-kiss",
         "c-spelling-feet",
         "c-spelling-lie",
+        "c-spelling-felt",
+        "c-spelling-step",
         "c-spelling-learn",
         "c-spelling-fall",
+        "c-spelling-class",
         "c-spelling-law",
         "c-spelling-mad",
         "c-spelling-road",
         "c-spelling-less",
+        "c-spelling-none",
         "c-spelling-worth",
         "c-spelling-quick",
         "c-spelling-pass",
         "c-spelling-wake",
         "c-spelling-ball",
         "c-spelling-fault",
+        "c-spelling-lunch",
+        "c-spelling-thinks",
         "c-spelling-court",
         "c-spelling-floor",
         "c-spelling-earth",
         "c-spelling-dude",
         "c-spelling-ship",
+        "c-spelling-club",
+        "c-spelling-eight",
+        "c-spelling-worse",
         "c-spelling-pain",
         "c-spelling-sing",
+        "c-spelling-choice",
         "c-spelling-ray",
+        "c-spelling-stick",
         "c-spelling-boat",
+        "c-spelling-plane",
         "c-spelling-bag",
         "c-spelling-song",
         "c-spelling-ring",
@@ -27404,46 +28313,66 @@
         "c-spelling-quit",
         "c-spelling-box",
         "c-spelling-fool",
+        "c-spelling-land",
         "c-spelling-key",
         "c-spelling-fix",
         "c-spelling-rock",
+        "c-spelling-voice",
         "c-spelling-cop",
+        "c-spelling-paid",
+        "c-spelling-fly",
         "c-spelling-bank",
         "c-spelling-ran",
+        "c-spelling-cops",
         "c-spelling-test",
         "c-spelling-fish",
         "c-spelling-lead",
         "c-spelling-near",
+        "c-spelling-trip",
         "c-spelling-store",
         "c-spelling-yo",
         "c-spelling-ought",
         "c-spelling-list",
         "c-spelling-rich",
+        "c-spelling-judge",
+        "c-spelling-fat",
         "c-spelling-age",
         "c-spelling-gold",
         "c-spelling-seat",
         "c-spelling-mess",
         "c-spelling-chief",
+        "c-spelling-soul",
+        "c-spelling-deep",
+        "c-spelling-scene",
         "c-spelling-bus",
         "c-spelling-group",
         "c-spelling-kick",
+        "c-spelling-joke",
         "c-spelling-fell",
         "c-spelling-truck",
         "c-spelling-teach",
+        "c-spelling-ground",
         "c-spelling-cash",
         "c-spelling-wrote",
         "c-spelling-wall",
+        "c-spelling-jail",
+        "c-spelling-push",
         "c-spelling-field",
+        "c-spelling-nose",
         "c-spelling-hide",
         "c-spelling-sun",
         "c-spelling-peace",
         "c-spelling-share",
         "c-spelling-fear",
         "c-spelling-tape",
+        "c-spelling-books",
         "c-spelling-nine",
         "c-spelling-pop",
+        "c-spelling-stuck",
         "c-spelling-round",
         "c-spelling-cat",
+        "c-spelling-cry",
+        "c-spelling-film",
         "c-spelling-tree",
         "c-spelling-foot",
         "c-spelling-knock",
@@ -27452,13 +28381,19 @@
         "c-spelling-sake",
         "c-spelling-sad",
         "c-spelling-roll",
+        "c-spelling-grand",
+        "c-spelling-doubt",
         "c-spelling-race",
+        "c-spelling-glass",
         "c-spelling-west",
         "c-spelling-wine",
         "c-spelling-rid",
         "c-spelling-sea",
+        "c-spelling-neck",
+        "c-spelling-grow",
         "c-spelling-wind",
         "c-spelling-low",
+        "c-spelling-bunch",
         "c-spelling-tea",
         "c-spelling-lay",
         "c-spelling-hole",
@@ -27469,19 +28404,26 @@
         "c-spelling-beach",
         "c-spelling-lock",
         "c-spelling-leg",
+        "c-spelling-worst",
         "c-spelling-track",
         "c-spelling-dare",
         "c-spelling-burn",
+        "c-spelling-aunt",
+        "c-spelling-raise",
+        "c-spelling-queen",
         "c-spelling-cell",
         "c-spelling-note",
         "c-spelling-shop",
+        "c-spelling-band",
         "c-spelling-code",
+        "c-spelling-rose",
         "c-spelling-sold",
         "c-spelling-hall",
         "c-spelling-van",
         "c-spelling-cup",
         "c-spelling-ways",
         "c-spelling-keys",
+        "c-spelling-beg",
         "c-spelling-yep",
         "c-spelling-tight",
         "c-spelling-moon",
@@ -27490,13 +28432,17 @@
         "c-spelling-trick",
         "c-spelling-dig",
         "c-spelling-sight",
+        "c-spelling-drug",
         "c-spelling-cake",
+        "c-spelling-due",
         "c-spelling-tie",
         "c-spelling-fill",
         "c-spelling-pack",
         "c-spelling-ted",
         "c-spelling-meat",
+        "c-spelling-main",
         "c-spelling-feed",
+        "c-spelling-shame",
         "c-spelling-bite",
         "c-spelling-heat",
         "c-spelling-shake",
@@ -27505,22 +28451,28 @@
         "c-spelling-pig",
         "c-spelling-butt",
         "c-spelling-pete",
+        "c-spelling-hill",
         "c-spelling-fake",
         "c-spelling-lake",
         "c-spelling-cab",
         "c-spelling-bud",
         "c-spelling-fan",
+        "c-spelling-brings",
         "c-spelling-buck",
         "c-spelling-lane",
+        "c-spelling-jerk",
         "c-spelling-add",
         "c-spelling-rat",
         "c-spelling-tall",
         "c-spelling-staff",
         "c-spelling-map",
+        "c-spelling-streets",
         "c-spelling-matt",
         "c-spelling-rush",
+        "c-spelling-bath",
         "c-spelling-shape",
         "c-spelling-shock",
+        "c-spelling-pie",
         "c-spelling-sat",
         "c-spelling-eve",
         "c-spelling-witch",
@@ -27531,6 +28483,7 @@
         "c-spelling-chick",
         "c-spelling-bone",
         "c-spelling-knees",
+        "c-spelling-golf",
         "c-spelling-cow",
         "c-spelling-sale",
         "c-spelling-soup",
@@ -27545,7 +28498,10 @@
         "c-spelling-pot",
         "c-spelling-songs",
         "c-spelling-fox",
+        "c-spelling-chuck",
+        "c-spelling-stands",
         "c-spelling-route",
+        "c-spelling-wave",
         "c-spelling-wore",
         "c-spelling-mile",
         "c-spelling-bug",
@@ -27558,7 +28514,9 @@
         "c-spelling-wing",
         "c-spelling-pet",
         "c-spelling-thin",
+        "c-spelling-rip",
         "c-spelling-zone",
+        "c-spelling-bang",
         "c-spelling-launch",
         "c-spelling-hug",
         "c-spelling-hop",
@@ -27590,6 +28548,7 @@
         "c-spelling-pan",
         "c-spelling-dime",
         "c-spelling-log",
+        "c-spelling-hid",
         "c-spelling-dish",
         "c-spelling-lick",
         "c-spelling-rod",
@@ -27623,6 +28582,7 @@
         "c-spelling-gap",
         "c-spelling-ripe",
         "c-spelling-mop",
+        "c-spelling-lace",
         "c-spelling-mat",
         "c-spelling-fin",
         "c-spelling-lime",
@@ -27633,12 +28593,15 @@
         "c-spelling-bun",
         "c-spelling-mush",
         "c-spelling-tug",
+        "c-spelling-jug",
         "c-spelling-wick",
         "c-spelling-wed",
         "c-spelling-zap",
         "c-spelling-jog",
         "c-spelling-kite",
         "c-spelling-dire",
+        "c-spelling-tee",
+        "c-spelling-lice",
         "c-spelling-tack",
         "c-spelling-cub",
         "c-spelling-dome",
@@ -27648,7 +28611,7 @@
         "c-spelling-mope"
       ],
       "snippet": "",
-      "count": 575
+      "count": 676
     },
     "ui:split-digraph-intro": {
       "cardIds": [
@@ -30539,6 +31502,17 @@
       "gpc:exercise:p-P",
       "ui:spelling"
     ],
+    "c-spelling-shall": [
+      "concept:consonant:doubled",
+      "concept:match:digraph",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:a-AE",
+      "gpc:exercise:ll-L",
+      "gpc:exercise:sh-SH",
+      "ui:spelling"
+    ],
     "c-spelling-black": [
       "concept:consonant:doubled",
       "concept:match:simple",
@@ -30549,6 +31523,17 @@
       "gpc:exercise:b-B",
       "gpc:exercise:ck-K",
       "gpc:exercise:l-L",
+      "ui:spelling"
+    ],
+    "c-spelling-full": [
+      "concept:consonant:doubled",
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:unassigned",
+      "gpc:exercise:f-F",
+      "gpc:exercise:ll-L",
+      "gpc:exercise:u-UH",
       "ui:spelling"
     ],
     "c-spelling-till": [
@@ -30584,6 +31569,17 @@
       "gpc:exercise:u-AH",
       "ui:spelling"
     ],
+    "c-spelling-pull": [
+      "concept:consonant:doubled",
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:unassigned",
+      "gpc:exercise:ll-L",
+      "gpc:exercise:p-P",
+      "gpc:exercise:u-UH",
+      "ui:spelling"
+    ],
     "c-spelling-boss": [
       "concept:consonant:doubled",
       "concept:match:simple",
@@ -30603,6 +31599,18 @@
       "concept:vowel:short",
       "gpc:exercise:i-IH",
       "gpc:exercise:k-K",
+      "gpc:exercise:ss-S",
+      "ui:spelling"
+    ],
+    "c-spelling-class": [
+      "concept:consonant:doubled",
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:a-AE",
+      "gpc:exercise:c-K",
+      "gpc:exercise:l-L",
       "gpc:exercise:ss-S",
       "ui:spelling"
     ],
@@ -30637,6 +31645,18 @@
       "gpc:exercise:a-AE",
       "gpc:exercise:p-P",
       "gpc:exercise:ss-S",
+      "ui:spelling"
+    ],
+    "c-spelling-stick": [
+      "concept:consonant:doubled",
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:ck-K",
+      "gpc:exercise:i-IH",
+      "gpc:exercise:s-S",
+      "gpc:exercise:t-T",
       "ui:spelling"
     ],
     "c-spelling-sell": [
@@ -30706,6 +31726,18 @@
       "gpc:exercise:u-AH",
       "ui:spelling"
     ],
+    "c-spelling-stuck": [
+      "concept:consonant:doubled",
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:ck-K",
+      "gpc:exercise:s-S",
+      "gpc:exercise:t-T",
+      "gpc:exercise:u-AH",
+      "ui:spelling"
+    ],
     "c-spelling-knock": [
       "concept:consonant:doubled",
       "concept:match:silent",
@@ -30715,6 +31747,29 @@
       "gpc:exercise:ck-K",
       "gpc:exercise:kn-N-initial",
       "gpc:exercise:o-AA",
+      "ui:spelling"
+    ],
+    "c-spelling-glass": [
+      "concept:consonant:doubled",
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:a-AE",
+      "gpc:exercise:g-G",
+      "gpc:exercise:l-L",
+      "gpc:exercise:ss-S",
+      "ui:spelling"
+    ],
+    "c-spelling-neck": [
+      "concept:consonant:doubled",
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:ck-K",
+      "gpc:exercise:e-EH",
+      "gpc:exercise:n-N",
       "ui:spelling"
     ],
     "c-spelling-lock": [
@@ -30807,6 +31862,17 @@
       "gpc:exercise:u-AH",
       "ui:spelling"
     ],
+    "c-spelling-hill": [
+      "concept:consonant:doubled",
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:h-HH",
+      "gpc:exercise:i-IH",
+      "gpc:exercise:ll-L",
+      "ui:spelling"
+    ],
     "c-spelling-buck": [
       "concept:consonant:doubled",
       "concept:match:simple",
@@ -30870,6 +31936,17 @@
       "gpc:exercise:ch-CH",
       "gpc:exercise:ck-K",
       "gpc:exercise:i-IH",
+      "ui:spelling"
+    ],
+    "c-spelling-chuck": [
+      "concept:consonant:doubled",
+      "concept:match:digraph",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:ch-CH",
+      "gpc:exercise:ck-K",
+      "gpc:exercise:u-AH",
       "ui:spelling"
     ],
     "c-spelling-lack": [
@@ -32558,6 +33635,28 @@
       "gpc:exercise:p-P",
       "ui:spelling"
     ],
+    "c-spelling-choice": [
+      "concept:consonant:soft",
+      "concept:match:digraph",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:c-S-soft",
+      "gpc:exercise:ch-CH",
+      "gpc:exercise:oi-OY",
+      "ui:spelling"
+    ],
+    "c-spelling-voice": [
+      "concept:consonant:soft",
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:c-S-soft",
+      "gpc:exercise:oi-OY",
+      "gpc:exercise:v-V",
+      "ui:spelling"
+    ],
     "c-spelling-age": [
       "concept:consonant:soft",
       "concept:match:split_digraph",
@@ -32609,6 +33708,28 @@
       "gpc:exercise:c-S-soft",
       "gpc:exercise:i_e-AY",
       "gpc:exercise:r-R",
+      "ui:spelling"
+    ],
+    "c-spelling-lace": [
+      "concept:consonant:soft",
+      "concept:match:simple",
+      "concept:match:split_digraph",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:a_e-EY",
+      "gpc:exercise:c-S-soft",
+      "gpc:exercise:l-L",
+      "ui:spelling"
+    ],
+    "c-spelling-lice": [
+      "concept:consonant:soft",
+      "concept:match:simple",
+      "concept:match:split_digraph",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:c-S-soft",
+      "gpc:exercise:i_e-AY",
+      "gpc:exercise:l-L",
       "ui:spelling"
     ],
     "c-spelling-sage": [
@@ -33347,6 +34468,30 @@
       "gpc:exercise:w-W",
       "ui:spelling"
     ],
+    "c-spelling-lunch": [
+      "concept:match:digraph",
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:ch-CH",
+      "gpc:exercise:l-L",
+      "gpc:exercise:n-N",
+      "gpc:exercise:u-AH",
+      "ui:spelling"
+    ],
+    "c-spelling-thinks": [
+      "concept:match:digraph",
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:i-IH",
+      "gpc:exercise:nk-NG_K",
+      "gpc:exercise:s-S",
+      "gpc:exercise:th-TH",
+      "ui:spelling"
+    ],
     "c-spelling-earth": [
       "concept:match:digraph",
       "concept:skill:blending",
@@ -33477,6 +34622,17 @@
       "gpc:exercise:sh-SH",
       "ui:spelling"
     ],
+    "c-spelling-push": [
+      "concept:match:digraph",
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:unassigned",
+      "gpc:exercise:p-P",
+      "gpc:exercise:sh-SH",
+      "gpc:exercise:u-UH",
+      "ui:spelling"
+    ],
     "c-spelling-share": [
       "concept:match:digraph",
       "concept:skill:blending",
@@ -33484,6 +34640,18 @@
       "concept:vowel:r_controlled",
       "gpc:exercise:are-EH_R",
       "gpc:exercise:sh-SH",
+      "ui:spelling"
+    ],
+    "c-spelling-bunch": [
+      "concept:match:digraph",
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:b-B",
+      "gpc:exercise:ch-CH",
+      "gpc:exercise:n-N",
+      "gpc:exercise:u-AH",
       "ui:spelling"
     ],
     "c-spelling-reach": [
@@ -33508,6 +34676,17 @@
       "gpc:exercise:ea-IY",
       "ui:spelling"
     ],
+    "c-spelling-queen": [
+      "concept:match:digraph",
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:ee-IY",
+      "gpc:exercise:n-N",
+      "gpc:exercise:qu-K_W",
+      "ui:spelling"
+    ],
     "c-spelling-shop": [
       "concept:match:digraph",
       "concept:match:simple",
@@ -33516,6 +34695,17 @@
       "concept:vowel:short",
       "gpc:exercise:o-AA",
       "gpc:exercise:p-P",
+      "gpc:exercise:sh-SH",
+      "ui:spelling"
+    ],
+    "c-spelling-shame": [
+      "concept:match:digraph",
+      "concept:match:simple",
+      "concept:match:split_digraph",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:a_e-EY",
+      "gpc:exercise:m-M",
       "gpc:exercise:sh-SH",
       "ui:spelling"
     ],
@@ -33530,6 +34720,19 @@
       "gpc:exercise:sh-SH",
       "ui:spelling"
     ],
+    "c-spelling-brings": [
+      "concept:match:digraph",
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:b-B",
+      "gpc:exercise:i-IH",
+      "gpc:exercise:ng-NG",
+      "gpc:exercise:r-R",
+      "gpc:exercise:s-Z",
+      "ui:spelling"
+    ],
     "c-spelling-rush": [
       "concept:match:digraph",
       "concept:match:simple",
@@ -33539,6 +34742,17 @@
       "gpc:exercise:r-R",
       "gpc:exercise:sh-SH",
       "gpc:exercise:u-AH",
+      "ui:spelling"
+    ],
+    "c-spelling-bath": [
+      "concept:match:digraph",
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:a-AE",
+      "gpc:exercise:b-B",
+      "gpc:exercise:th-TH",
       "ui:spelling"
     ],
     "c-spelling-shape": [
@@ -33606,6 +34820,17 @@
       "gpc:exercise:i-IH",
       "gpc:exercise:n-N",
       "gpc:exercise:th-TH",
+      "ui:spelling"
+    ],
+    "c-spelling-bang": [
+      "concept:match:digraph",
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:a-AE",
+      "gpc:exercise:b-B",
+      "gpc:exercise:ng-NG",
       "ui:spelling"
     ],
     "c-spelling-launch": [
@@ -36450,6 +37675,17 @@
       "gpc:exercise:wr-R-initial",
       "ui:spelling"
     ],
+    "c-spelling-known": [
+      "concept:match:silent",
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:kn-N-initial",
+      "gpc:exercise:n-N",
+      "gpc:exercise:ow-OW",
+      "ui:spelling"
+    ],
     "c-spelling-straight": [
       "concept:match:silent",
       "concept:match:simple",
@@ -36463,6 +37699,17 @@
       "gpc:exercise:t-T",
       "ui:spelling"
     ],
+    "c-spelling-scene": [
+      "concept:match:silent",
+      "concept:match:simple",
+      "concept:match:split_digraph",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:e_e-IY",
+      "gpc:exercise:n-N",
+      "gpc:exercise:sc-S",
+      "ui:spelling"
+    ],
     "c-spelling-wrote": [
       "concept:match:silent",
       "concept:match:simple",
@@ -36472,6 +37719,17 @@
       "gpc:exercise:o_e-OW",
       "gpc:exercise:t-T",
       "gpc:exercise:wr-R-initial",
+      "ui:spelling"
+    ],
+    "c-spelling-doubt": [
+      "concept:match:silent",
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:bt-T",
+      "gpc:exercise:d-D",
+      "gpc:exercise:ou-AW",
       "ui:spelling"
     ],
     "c-spelling-wheel": [
@@ -37385,6 +38643,16 @@
       "gpc:exercise:y-Y",
       "ui:spelling"
     ],
+    "c-spelling-time": [
+      "concept:match:simple",
+      "concept:match:split_digraph",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:i_e-AY",
+      "gpc:exercise:m-M",
+      "gpc:exercise:t-T",
+      "ui:spelling"
+    ],
     "c-spelling-look": [
       "concept:match:simple",
       "concept:skill:blending",
@@ -37403,6 +38671,15 @@
       "gpc:exercise:a_e-EY",
       "gpc:exercise:k-K",
       "gpc:exercise:t-T",
+      "ui:spelling"
+    ],
+    "c-spelling-an": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:a-AE",
+      "gpc:exercise:n-N",
       "ui:spelling"
     ],
     "c-spelling-man": [
@@ -37634,6 +38911,16 @@
       "gpc:exercise:ai-EY",
       "gpc:exercise:t-T",
       "gpc:exercise:w-W",
+      "ui:spelling"
+    ],
+    "c-spelling-put": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:unassigned",
+      "gpc:exercise:p-P",
+      "gpc:exercise:t-T",
+      "gpc:exercise:u-UH",
       "ui:spelling"
     ],
     "c-spelling-great": [
@@ -38880,6 +40167,17 @@
       "gpc:exercise:t-T",
       "ui:spelling"
     ],
+    "c-spelling-speak": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:ea-IY",
+      "gpc:exercise:k-K",
+      "gpc:exercise:p-P",
+      "gpc:exercise:s-S",
+      "ui:spelling"
+    ],
     "c-spelling-bed": [
       "concept:match:simple",
       "concept:skill:blending",
@@ -38888,6 +40186,17 @@
       "gpc:exercise:b-B",
       "gpc:exercise:d-D",
       "gpc:exercise:e-EH",
+      "ui:spelling"
+    ],
+    "c-spelling-tried": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:d-D",
+      "gpc:exercise:ie-AY",
+      "gpc:exercise:r-R",
+      "gpc:exercise:t-T",
       "ui:spelling"
     ],
     "c-spelling-ma": [
@@ -38908,6 +40217,17 @@
       "gpc:exercise:e-EH",
       "gpc:exercise:n-N",
       "gpc:exercise:s-S",
+      "ui:spelling"
+    ],
+    "c-spelling-trust": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:r-R",
+      "gpc:exercise:s-S",
+      "gpc:exercise:t-T",
+      "gpc:exercise:u-AH",
       "ui:spelling"
     ],
     "c-spelling-free": [
@@ -38941,6 +40261,17 @@
       "gpc:exercise:t-T",
       "ui:spelling"
     ],
+    "c-spelling-brought": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:b-B",
+      "gpc:exercise:ough-AO",
+      "gpc:exercise:r-R",
+      "gpc:exercise:t-T",
+      "ui:spelling"
+    ],
     "c-spelling-bet": [
       "concept:match:simple",
       "concept:skill:blending",
@@ -38949,6 +40280,48 @@
       "gpc:exercise:b-B",
       "gpc:exercise:e-EH",
       "gpc:exercise:t-T",
+      "ui:spelling"
+    ],
+    "c-spelling-clear": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:r_controlled",
+      "gpc:exercise:c-K",
+      "gpc:exercise:ear-IH_R",
+      "gpc:exercise:l-L",
+      "ui:spelling"
+    ],
+    "c-spelling-its": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:i-IH",
+      "gpc:exercise:s-S",
+      "gpc:exercise:t-T",
+      "ui:spelling"
+    ],
+    "c-spelling-glad": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:a-AE",
+      "gpc:exercise:d-D",
+      "gpc:exercise:g-G",
+      "gpc:exercise:l-L",
+      "ui:spelling"
+    ],
+    "c-spelling-seems": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:ee-IY",
+      "gpc:exercise:m-M",
+      "gpc:exercise:s-S",
+      "gpc:exercise:s-Z",
       "ui:spelling"
     ],
     "c-spelling-light": [
@@ -38981,6 +40354,17 @@
       "gpc:exercise:v-V",
       "ui:spelling"
     ],
+    "c-spelling-needs": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:d-D",
+      "gpc:exercise:ee-IY",
+      "gpc:exercise:n-N",
+      "gpc:exercise:s-Z",
+      "ui:spelling"
+    ],
     "c-spelling-wow": [
       "concept:match:simple",
       "concept:skill:blending",
@@ -38988,6 +40372,15 @@
       "concept:vowel:teams",
       "gpc:exercise:ow-AW",
       "gpc:exercise:w-W",
+      "ui:spelling"
+    ],
+    "c-spelling-died": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:d-D",
+      "gpc:exercise:ie-AY",
       "ui:spelling"
     ],
     "c-spelling-food": [
@@ -39192,6 +40585,28 @@
       "gpc:exercise:l-L",
       "ui:spelling"
     ],
+    "c-spelling-felt": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:e-EH",
+      "gpc:exercise:f-F",
+      "gpc:exercise:l-L",
+      "gpc:exercise:t-T",
+      "ui:spelling"
+    ],
+    "c-spelling-step": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:e-EH",
+      "gpc:exercise:p-P",
+      "gpc:exercise:s-S",
+      "gpc:exercise:t-T",
+      "ui:spelling"
+    ],
     "c-spelling-learn": [
       "concept:match:simple",
       "concept:skill:blending",
@@ -39299,6 +40714,27 @@
       "gpc:exercise:u_e-UW",
       "ui:spelling"
     ],
+    "c-spelling-club": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:b-B",
+      "gpc:exercise:c-K",
+      "gpc:exercise:l-L",
+      "gpc:exercise:u-AH",
+      "ui:spelling"
+    ],
+    "c-spelling-worse": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:r_controlled",
+      "gpc:exercise:or-ER",
+      "gpc:exercise:s-S",
+      "gpc:exercise:w-W",
+      "ui:spelling"
+    ],
     "c-spelling-pain": [
       "concept:match:simple",
       "concept:skill:blending",
@@ -39326,6 +40762,17 @@
       "gpc:exercise:b-B",
       "gpc:exercise:oa-OW",
       "gpc:exercise:t-T",
+      "ui:spelling"
+    ],
+    "c-spelling-plane": [
+      "concept:match:simple",
+      "concept:match:split_digraph",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:a_e-EY",
+      "gpc:exercise:l-L",
+      "gpc:exercise:n-N",
+      "gpc:exercise:p-P",
       "ui:spelling"
     ],
     "c-spelling-bag": [
@@ -39358,6 +40805,17 @@
       "gpc:exercise:oo-UW",
       "ui:spelling"
     ],
+    "c-spelling-land": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:a-AE",
+      "gpc:exercise:d-D",
+      "gpc:exercise:l-L",
+      "gpc:exercise:n-N",
+      "ui:spelling"
+    ],
     "c-spelling-key": [
       "concept:match:simple",
       "concept:skill:blending",
@@ -39387,6 +40845,26 @@
       "gpc:exercise:p-P",
       "ui:spelling"
     ],
+    "c-spelling-paid": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:ai-EY",
+      "gpc:exercise:d-D",
+      "gpc:exercise:p-P",
+      "ui:spelling"
+    ],
+    "c-spelling-fly": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:unassigned",
+      "gpc:exercise:f-F",
+      "gpc:exercise:l-L",
+      "gpc:exercise:y-AY-final",
+      "ui:spelling"
+    ],
     "c-spelling-ran": [
       "concept:match:simple",
       "concept:skill:blending",
@@ -39395,6 +40873,17 @@
       "gpc:exercise:a-AE",
       "gpc:exercise:n-N",
       "gpc:exercise:r-R",
+      "ui:spelling"
+    ],
+    "c-spelling-cops": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:c-K",
+      "gpc:exercise:o-AA",
+      "gpc:exercise:p-P",
+      "gpc:exercise:s-S",
       "ui:spelling"
     ],
     "c-spelling-test": [
@@ -39424,6 +40913,17 @@
       "concept:vowel:r_controlled",
       "gpc:exercise:ear-IH_R",
       "gpc:exercise:n-N",
+      "ui:spelling"
+    ],
+    "c-spelling-trip": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:i-IH",
+      "gpc:exercise:p-P",
+      "gpc:exercise:r-R",
+      "gpc:exercise:t-T",
       "ui:spelling"
     ],
     "c-spelling-store": [
@@ -39465,6 +40965,27 @@
       "gpc:exercise:t-T",
       "ui:spelling"
     ],
+    "c-spelling-judge": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:unassigned",
+      "concept:vowel:short",
+      "gpc:exercise:dge-JH",
+      "gpc:exercise:j-JH",
+      "gpc:exercise:u-AH",
+      "ui:spelling"
+    ],
+    "c-spelling-fat": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:a-AE",
+      "gpc:exercise:f-F",
+      "gpc:exercise:t-T",
+      "ui:spelling"
+    ],
     "c-spelling-gold": [
       "concept:match:simple",
       "concept:skill:blending",
@@ -39482,6 +41003,26 @@
       "gpc:exercise:ea-IY",
       "gpc:exercise:s-S",
       "gpc:exercise:t-T",
+      "ui:spelling"
+    ],
+    "c-spelling-soul": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:l-L",
+      "gpc:exercise:ou-OW",
+      "gpc:exercise:s-S",
+      "ui:spelling"
+    ],
+    "c-spelling-deep": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:d-D",
+      "gpc:exercise:ee-IY",
+      "gpc:exercise:p-P",
       "ui:spelling"
     ],
     "c-spelling-bus": [
@@ -39505,6 +41046,28 @@
       "gpc:exercise:r-R",
       "ui:spelling"
     ],
+    "c-spelling-joke": [
+      "concept:match:simple",
+      "concept:match:split_digraph",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:j-JH",
+      "gpc:exercise:k-K",
+      "gpc:exercise:o_e-OW",
+      "ui:spelling"
+    ],
+    "c-spelling-ground": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:d-D",
+      "gpc:exercise:g-G",
+      "gpc:exercise:n-N",
+      "gpc:exercise:ou-AW",
+      "gpc:exercise:r-R",
+      "ui:spelling"
+    ],
     "c-spelling-wall": [
       "concept:match:simple",
       "concept:skill:blending",
@@ -39512,6 +41075,16 @@
       "concept:vowel:l_controlled",
       "gpc:exercise:all-AO_L",
       "gpc:exercise:w-W",
+      "ui:spelling"
+    ],
+    "c-spelling-jail": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:ai-EY",
+      "gpc:exercise:j-JH",
+      "gpc:exercise:l-L",
       "ui:spelling"
     ],
     "c-spelling-field": [
@@ -39523,6 +41096,16 @@
       "gpc:exercise:f-F",
       "gpc:exercise:ie-IY",
       "gpc:exercise:l-L",
+      "ui:spelling"
+    ],
+    "c-spelling-nose": [
+      "concept:match:simple",
+      "concept:match:split_digraph",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:n-N",
+      "gpc:exercise:o_e-OW",
+      "gpc:exercise:s-Z",
       "ui:spelling"
     ],
     "c-spelling-hide": [
@@ -39564,6 +41147,17 @@
       "gpc:exercise:t-T",
       "ui:spelling"
     ],
+    "c-spelling-books": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:b-B",
+      "gpc:exercise:k-K",
+      "gpc:exercise:oo-UH",
+      "gpc:exercise:s-S",
+      "ui:spelling"
+    ],
     "c-spelling-nine": [
       "concept:match:simple",
       "concept:match:split_digraph",
@@ -39601,6 +41195,27 @@
       "gpc:exercise:a-AE",
       "gpc:exercise:c-K",
       "gpc:exercise:t-T",
+      "ui:spelling"
+    ],
+    "c-spelling-cry": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:unassigned",
+      "gpc:exercise:c-K",
+      "gpc:exercise:r-R",
+      "gpc:exercise:y-AY-final",
+      "ui:spelling"
+    ],
+    "c-spelling-film": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:f-F",
+      "gpc:exercise:i-IH",
+      "gpc:exercise:l-L",
+      "gpc:exercise:m-M",
       "ui:spelling"
     ],
     "c-spelling-tree": [
@@ -39672,6 +41287,18 @@
       "gpc:exercise:r-R",
       "ui:spelling"
     ],
+    "c-spelling-grand": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:a-AE",
+      "gpc:exercise:d-D",
+      "gpc:exercise:g-G",
+      "gpc:exercise:n-N",
+      "gpc:exercise:r-R",
+      "ui:spelling"
+    ],
     "c-spelling-west": [
       "concept:match:simple",
       "concept:skill:blending",
@@ -39710,6 +41337,16 @@
       "concept:vowel:teams",
       "gpc:exercise:ea-IY",
       "gpc:exercise:s-S",
+      "ui:spelling"
+    ],
+    "c-spelling-grow": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:g-G",
+      "gpc:exercise:ow-OW",
+      "gpc:exercise:r-R",
       "ui:spelling"
     ],
     "c-spelling-wind": [
@@ -39797,6 +41434,17 @@
       "gpc:exercise:l-L",
       "ui:spelling"
     ],
+    "c-spelling-worst": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:r_controlled",
+      "gpc:exercise:or-ER",
+      "gpc:exercise:s-S",
+      "gpc:exercise:t-T",
+      "gpc:exercise:w-W",
+      "ui:spelling"
+    ],
     "c-spelling-dare": [
       "concept:match:simple",
       "concept:skill:blending",
@@ -39816,6 +41464,26 @@
       "gpc:exercise:ur-ER",
       "ui:spelling"
     ],
+    "c-spelling-aunt": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:au-AE",
+      "gpc:exercise:n-N",
+      "gpc:exercise:t-T",
+      "ui:spelling"
+    ],
+    "c-spelling-raise": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:ai-EY",
+      "gpc:exercise:r-R",
+      "gpc:exercise:s-Z",
+      "ui:spelling"
+    ],
     "c-spelling-note": [
       "concept:match:simple",
       "concept:match:split_digraph",
@@ -39826,6 +41494,17 @@
       "gpc:exercise:t-T",
       "ui:spelling"
     ],
+    "c-spelling-band": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:a-AE",
+      "gpc:exercise:b-B",
+      "gpc:exercise:d-D",
+      "gpc:exercise:n-N",
+      "ui:spelling"
+    ],
     "c-spelling-code": [
       "concept:match:simple",
       "concept:match:split_digraph",
@@ -39834,6 +41513,16 @@
       "gpc:exercise:c-K",
       "gpc:exercise:d-D",
       "gpc:exercise:o_e-OW",
+      "ui:spelling"
+    ],
+    "c-spelling-rose": [
+      "concept:match:simple",
+      "concept:match:split_digraph",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:o_e-OW",
+      "gpc:exercise:r-R",
+      "gpc:exercise:s-Z",
       "ui:spelling"
     ],
     "c-spelling-sold": [
@@ -39892,6 +41581,16 @@
       "gpc:exercise:ey-IY",
       "gpc:exercise:k-K",
       "gpc:exercise:s-Z",
+      "ui:spelling"
+    ],
+    "c-spelling-beg": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:b-B",
+      "gpc:exercise:e-EH",
+      "gpc:exercise:g-G",
       "ui:spelling"
     ],
     "c-spelling-yep": [
@@ -39964,6 +41663,17 @@
       "gpc:exercise:t-T",
       "ui:spelling"
     ],
+    "c-spelling-drug": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:d-D",
+      "gpc:exercise:g-G",
+      "gpc:exercise:r-R",
+      "gpc:exercise:u-AH",
+      "ui:spelling"
+    ],
     "c-spelling-cake": [
       "concept:match:simple",
       "concept:match:split_digraph",
@@ -39972,6 +41682,15 @@
       "gpc:exercise:a_e-EY",
       "gpc:exercise:c-K",
       "gpc:exercise:k-K",
+      "ui:spelling"
+    ],
+    "c-spelling-due": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:d-D",
+      "gpc:exercise:ue-UW",
       "ui:spelling"
     ],
     "c-spelling-tie": [
@@ -40001,6 +41720,16 @@
       "gpc:exercise:ea-IY",
       "gpc:exercise:m-M",
       "gpc:exercise:t-T",
+      "ui:spelling"
+    ],
+    "c-spelling-main": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:ai-EY",
+      "gpc:exercise:m-M",
+      "gpc:exercise:n-N",
       "ui:spelling"
     ],
     "c-spelling-feed": [
@@ -40123,6 +41852,16 @@
       "gpc:exercise:n-N",
       "ui:spelling"
     ],
+    "c-spelling-jerk": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:r_controlled",
+      "gpc:exercise:er-ER",
+      "gpc:exercise:j-JH",
+      "gpc:exercise:k-K",
+      "ui:spelling"
+    ],
     "c-spelling-rat": [
       "concept:match:simple",
       "concept:skill:blending",
@@ -40149,6 +41888,26 @@
       "concept:vowel:short",
       "gpc:exercise:a-AE",
       "gpc:exercise:m-M",
+      "gpc:exercise:p-P",
+      "ui:spelling"
+    ],
+    "c-spelling-streets": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:ee-IY",
+      "gpc:exercise:r-R",
+      "gpc:exercise:s-S",
+      "gpc:exercise:t-T",
+      "ui:spelling"
+    ],
+    "c-spelling-pie": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:ie-AY",
       "gpc:exercise:p-P",
       "ui:spelling"
     ],
@@ -40210,6 +41969,17 @@
       "gpc:exercise:b-B",
       "gpc:exercise:n-N",
       "gpc:exercise:o_e-OW",
+      "ui:spelling"
+    ],
+    "c-spelling-golf": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:f-F",
+      "gpc:exercise:g-G",
+      "gpc:exercise:l-L",
+      "gpc:exercise:o-AA",
       "ui:spelling"
     ],
     "c-spelling-cow": [
@@ -40341,6 +42111,19 @@
       "gpc:exercise:x-K_S",
       "ui:spelling"
     ],
+    "c-spelling-stands": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:a-AE",
+      "gpc:exercise:d-D",
+      "gpc:exercise:n-N",
+      "gpc:exercise:s-S",
+      "gpc:exercise:s-Z",
+      "gpc:exercise:t-T",
+      "ui:spelling"
+    ],
     "c-spelling-route": [
       "concept:match:simple",
       "concept:skill:blending",
@@ -40349,6 +42132,16 @@
       "gpc:exercise:ou-UW",
       "gpc:exercise:r-R",
       "gpc:exercise:t-T",
+      "ui:spelling"
+    ],
+    "c-spelling-wave": [
+      "concept:match:simple",
+      "concept:match:split_digraph",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:a_e-EY",
+      "gpc:exercise:v-V",
+      "gpc:exercise:w-W",
       "ui:spelling"
     ],
     "c-spelling-wore": [
@@ -40416,6 +42209,16 @@
       "gpc:exercise:e-EH",
       "gpc:exercise:p-P",
       "gpc:exercise:t-T",
+      "ui:spelling"
+    ],
+    "c-spelling-rip": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:i-IH",
+      "gpc:exercise:p-P",
+      "gpc:exercise:r-R",
       "ui:spelling"
     ],
     "c-spelling-zone": [
@@ -40655,6 +42458,16 @@
       "gpc:exercise:g-G",
       "gpc:exercise:l-L",
       "gpc:exercise:o-AO",
+      "ui:spelling"
+    ],
+    "c-spelling-hid": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:d-D",
+      "gpc:exercise:h-HH",
+      "gpc:exercise:i-IH",
       "ui:spelling"
     ],
     "c-spelling-rod": [
@@ -41005,6 +42818,16 @@
       "gpc:exercise:u-AH",
       "ui:spelling"
     ],
+    "c-spelling-jug": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:short",
+      "gpc:exercise:g-G",
+      "gpc:exercise:j-JH",
+      "gpc:exercise:u-AH",
+      "ui:spelling"
+    ],
     "c-spelling-wed": [
       "concept:match:simple",
       "concept:skill:blending",
@@ -41053,6 +42876,15 @@
       "gpc:exercise:d-D",
       "gpc:exercise:i_e-AY",
       "gpc:exercise:r-R",
+      "ui:spelling"
+    ],
+    "c-spelling-tee": [
+      "concept:match:simple",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "concept:vowel:teams",
+      "gpc:exercise:ee-IY",
+      "gpc:exercise:t-T",
       "ui:spelling"
     ],
     "c-spelling-cub": [
@@ -53962,18 +55794,32 @@
       "gpc:exercise:WORD-of",
       "ui:spelling"
     ],
+    "c-spelling-what": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-what",
+      "ui:spelling"
+    ],
+    "c-spelling-my": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-my",
+      "ui:spelling"
+    ],
+    "c-spelling-your": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-your",
+      "ui:spelling"
+    ],
     "c-spelling-have": [
       "concept:match:whole_word",
       "concept:skill:blending",
       "concept:skill:segmenting",
       "gpc:exercise:WORD-have",
-      "ui:spelling"
-    ],
-    "c-spelling-do": [
-      "concept:match:whole_word",
-      "concept:skill:blending",
-      "concept:skill:segmenting",
-      "gpc:exercise:WORD-do",
       "ui:spelling"
     ],
     "c-spelling-was": [
@@ -53990,11 +55836,39 @@
       "gpc:exercise:WORD-are",
       "ui:spelling"
     ],
+    "c-spelling-they": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-they",
+      "ui:spelling"
+    ],
+    "c-spelling-oh": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-oh",
+      "ui:spelling"
+    ],
+    "c-spelling-come": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-come",
+      "ui:spelling"
+    ],
     "c-spelling-who": [
       "concept:match:whole_word",
       "concept:skill:blending",
       "concept:skill:segmenting",
       "gpc:exercise:WORD-who",
+      "ui:spelling"
+    ],
+    "c-spelling-from": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-from",
       "ui:spelling"
     ],
     "c-spelling-would": [
@@ -54004,6 +55878,20 @@
       "gpc:exercise:WORD-would",
       "ui:spelling"
     ],
+    "c-spelling-some": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-some",
+      "ui:spelling"
+    ],
+    "c-spelling-were": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-were",
+      "ui:spelling"
+    ],
     "c-spelling-could": [
       "concept:match:whole_word",
       "concept:skill:blending",
@@ -54011,11 +55899,32 @@
       "gpc:exercise:WORD-could",
       "ui:spelling"
     ],
+    "c-spelling-give": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-give",
+      "ui:spelling"
+    ],
+    "c-spelling-love": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-love",
+      "ui:spelling"
+    ],
     "c-spelling-said": [
       "concept:match:whole_word",
       "concept:skill:blending",
       "concept:skill:segmenting",
       "gpc:exercise:WORD-said",
+      "ui:spelling"
+    ],
+    "c-spelling-sure": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-sure",
       "ui:spelling"
     ],
     "c-spelling-should": [
@@ -54032,6 +55941,13 @@
       "gpc:exercise:WORD-does",
       "ui:spelling"
     ],
+    "c-spelling-done": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-done",
+      "ui:spelling"
+    ],
     "c-spelling-friend": [
       "concept:match:whole_word",
       "concept:skill:blending",
@@ -54039,11 +55955,67 @@
       "gpc:exercise:WORD-friend",
       "ui:spelling"
     ],
+    "c-spelling-move": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-move",
+      "ui:spelling"
+    ],
+    "c-spelling-once": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-once",
+      "ui:spelling"
+    ],
     "c-spelling-live": [
       "concept:match:whole_word",
       "concept:skill:blending",
       "concept:skill:segmenting",
       "gpc:exercise:WORD-live",
+      "ui:spelling"
+    ],
+    "c-spelling-says": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-says",
+      "ui:spelling"
+    ],
+    "c-spelling-heart": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-heart",
+      "ui:spelling"
+    ],
+    "c-spelling-eyes": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-eyes",
+      "ui:spelling"
+    ],
+    "c-spelling-half": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-half",
+      "ui:spelling"
+    ],
+    "c-spelling-none": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-none",
+      "ui:spelling"
+    ],
+    "c-spelling-eight": [
+      "concept:match:whole_word",
+      "concept:skill:blending",
+      "concept:skill:segmenting",
+      "gpc:exercise:WORD-eight",
       "ui:spelling"
     ],
     "c-ml-you-1,2": [

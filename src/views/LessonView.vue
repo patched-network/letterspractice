@@ -124,6 +124,7 @@ import {
 import { getLetterProgression } from '../services/userState';
 import { useStudySession } from '../composables/useStudySession';
 import type { LessonDefinition } from '../services/lessons.types';
+import { useCardVoice } from '../audio/voice';
 
 // ---------------------------------------------------------------------------
 // Props & Router
@@ -391,6 +392,10 @@ onMounted(async () => {
     console.warn(`[LessonView] Lesson not found: ${props.lessonId}`);
     return;
   }
+
+  // One voice per lesson run, picked before the lesson builds its steps
+  // (word timings are per voice).
+  useCardVoice();
 
   // Resolve lesson Vue component from registry
   needs3D.value = lessonNeeds3DHere(props.lessonId);

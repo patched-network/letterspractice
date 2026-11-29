@@ -1,4 +1,5 @@
 import { ref, type Ref } from 'vue';
+import { resolveAudioUrl } from '../audio/voice';
 
 /**
  * Effect types that can be applied to letters during phonetic chunk playback.
@@ -60,7 +61,7 @@ export function useTimedWordPlayback(): TimedWordPlayback {
       ? opts.audioUrl[Math.floor(Math.random() * opts.audioUrl.length)]
       : opts.audioUrl;
 
-    opts.audio.src = audioUrl;
+    opts.audio.src = resolveAudioUrl(audioUrl);
 
     // Schedule letter animations once sound is actually coming out. Timings
     // are offsets into the recording; counted from here instead, a cold fetch

@@ -10,7 +10,7 @@
  *   - outputs-v2/gpc-sequence.json       — teaching order
  *   - outputs-v2/gpc-minimal-pairs.json  — minimal pair data for WordSelection
  *   - lib/catalogue.ts                   — GPC definitions
- *   - src/audio/word-list.ts             — 585 words with recorded audio
+ *   - src/audio/word-list.ts             — words with recorded audio (SPELLING_ONLY_WORDS: spelling cards only)
  *   - outputs-v2/teaching-words.json     — word→GPC mapping
  *
  * OUTPUTS:
@@ -234,17 +234,25 @@ function loadMinimalPairs(): MinimalPairsData {
   return JSON.parse(raw);
 }
 
-function loadAudioWordList(): Set<string> {
-  // Parse word-list.ts to extract available words with recorded audio
+/**
+ * Words with recorded audio, from word-list.ts (parsed: scripts/ may not import
+ * src/). `spelling`: WORD_LIST, every word some voice may play. `general`: less
+ * SPELLING_ONLY_WORDS, whose only voice plays in spelling cards
+ * (src/audio/voice-policy.ts). Every card type but SpellingQuestion draws from
+ * `general`.
+ */
+function loadAudioWordList(): { spelling: Set<string>; general: Set<string> } {
   const filePath = resolve(SRC_ROOT, "audio", "word-list.ts");
   const content = readFileSync(filePath, "utf-8");
-  const words = new Set<string>();
-  const re = /^\s+'([a-z]+)'/gm;
-  let match;
-  while ((match = re.exec(content)) !== null) {
-    words.add(match[1]);
-  }
-  return words;
+  const block = (name: string): Set<string> => {
+    const start = content.indexOf(`export const ${name}`);
+    if (start < 0) return new Set();
+    const body = content.slice(start, content.indexOf("\n]", start));
+    return new Set([...body.matchAll(/^\s+'([a-z]+)'/gm)].map((m) => m[1]));
+  };
+  const spelling = block("WORD_LIST");
+  const spellingOnly = block("SPELLING_ONLY_WORDS");
+  return { spelling, general: new Set([...spelling].filter((w) => !spellingOnly.has(w))) };
 }
 
 // ---------------------------------------------------------------------------
@@ -2404,7 +2412,7 @@ function main() {
   const sequence = loadSequence();
   const teachingWords = loadTeachingWords();
   const minimalPairs = loadMinimalPairs();
-  const audioWords = loadAudioWordList();
+  const { spelling: spellingAudioWords, general: audioWords } = loadAudioWordList();
 
   // Build set of teaching GPC IDs
   const sequenceGpcIds = new Set<string>([
@@ -2417,17 +2425,17 @@ function main() {
 
   console.log(`  Teaching GPCs: ${sequenceGpcIds.size}`);
   console.log(`  Teaching words: ${teachingWords.words.length}`);
-  console.log(`  Audio words: ${audioWords.size}`);
+  console.log(`  Audio words: ${audioWords.size} (+${spellingAudioWords.size - audioWords.size} spelling-only)`);
   console.log(
     `  Words with minimal pairs: ${Object.keys(minimalPairs).length}`,
   );
 
   // ---- Generate SpellingQuestion cards ----
   console.log("\nGenerating SpellingQuestion cards...");
-  const sightWordHomophones = findSightWordHomophones(teachingWords, audioWords);
+  const sightWordHomophones = findSightWordHomophones(teachingWords, spellingAudioWords);
   const spellingCards = generateSpellingCards(
     teachingWords,
-    audioWords,
+    spellingAudioWords,
     sequenceGpcIds,
     new Set(sightWordHomophones.keys()),
   );

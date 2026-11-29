@@ -130,6 +130,7 @@ import PhoneticWord from '../letterpeople/vue/PhoneticWord.vue';
 import { getPhonemeAudioUrl, toPhonemeAudioKey } from '../services/phonetics/phonemeCache';
 import { celebrate as celebrateLetter, headShakeNo, speakPhoneme } from '../letterpeople/animations';
 import { animate } from 'animejs';
+import { resolveAudioUrl, useCardVoice } from '../audio/voice';
 
 // ============================================================================
 // Props & Emits
@@ -329,7 +330,7 @@ async function playWordAudio(): Promise<void> {
     if (!question.value || !audioElement.value) return;
 
     isPlayingAudio.value = true;
-    audioElement.value.src = question.value.audioUrl;
+    audioElement.value.src = resolveAudioUrl(question.value.audioUrl);
     try {
         await audioElement.value.play();
     } catch (e) {
@@ -426,7 +427,7 @@ function checkChunkCompletion(pos: number): void {
             playedChunks.value.add(ci);
             const url = getPhonemeAudioUrl(chunk.phoneme);
             if (url) {
-                phonemeAudio.value.src = url;
+                phonemeAudio.value.src = resolveAudioUrl(url);
                 phonemeAudio.value.play().catch(() => {});
             }
             break; // Play at most one chunk per keystroke
@@ -1107,6 +1108,7 @@ function subscribeKeyboardEvents(): void {
 onMounted(() => {
     // Initialize question via framework pipeline
     questionUtils.question.value = new SpellingQuestion(props.data);
+    useCardVoice(questionUtils.question.value.word, 'spelling');
 
     // Subscribe to keyboard events (always — handlers gate on phase)
     subscribeKeyboardEvents();

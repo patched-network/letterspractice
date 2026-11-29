@@ -23,6 +23,7 @@
 </template>
 
 <script setup lang="ts">
+import { resolveAudioUrl } from "../../audio/voice";
 import { ref, onMounted, onBeforeUnmount, watch, computed, nextTick, markRaw, shallowRef } from "vue";
 import { Word } from "../Word";
 import type { WordOptions } from "../Word";
@@ -360,7 +361,7 @@ const playAudio = (url: string): Promise<void> => {
         }
 
         const audio = audioElement.value;
-        audio.src = url;
+        audio.src = resolveAudioUrl(url);
 
         const onEnded = () => {
             audio.removeEventListener('ended', onEnded);

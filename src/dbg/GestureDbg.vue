@@ -131,6 +131,7 @@
 </template>
 
 <script setup lang="ts">
+import { getAudioTiming, resolveAudioUrl } from '../audio/voice';
 /**
  * /dbg/lesson/gesture — tune how a finger across a word is read
  * (lessons/touchGesture.ts, used by useLessonRunner's touch replay).
@@ -247,7 +248,7 @@ const queue: (() => Promise<void>)[] = [];
 let draining = false;
 function playUrl(url: string): Promise<void> {
   return new Promise((resolve) => {
-    const a = new Audio(url);
+    const a = new Audio(resolveAudioUrl(url));
     a.addEventListener('ended', () => resolve());
     a.addEventListener('error', () => resolve());
     a.play().catch(() => resolve());
@@ -296,8 +297,8 @@ function playWord(after?: () => void) {
     const ts = teams.value;
     const n = ts.length;
     if (!n) return;
-    const audio = soundOn.value && url ? new Audio(url) : null;
-    const timing = phonetics.value?.audioTimingMs;
+    const audio = soundOn.value && url ? new Audio(resolveAudioUrl(url)) : null;
+    const timing = phonetics.value ? getAudioTiming(phonetics.value.word) : undefined;
     let start = audio ? (timing?.speechStart ?? 0) : 0;
     let end = audio ? (timing?.speechEnd ?? 0) : Math.max(600, n * 220);
     const clock0 = performance.now();

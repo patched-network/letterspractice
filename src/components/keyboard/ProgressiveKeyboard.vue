@@ -106,7 +106,7 @@
             v-for="(url, grapheme) in chordDefinitions"
             :key="`chord-audio-${grapheme}`"
             :ref="(el) => setChordAudioRef(grapheme as string, el as HTMLAudioElement)"
-            :src="url"
+            :src="resolveAudioUrl(url)"
             preload="auto"
         />
 
@@ -145,6 +145,7 @@ import {
 import type { KeyEvent, KeyAnimationOptions } from "./types";
 import { generateColorVariants } from "../../letterpeople/util/color";
 import { getPhonemeUrlForLetter } from "@/audio/letterToArpabet";
+import { resolveAudioUrl } from "@/audio/voice";
 import { getDefaultShowShift } from "@/utils/deviceDetection";
 
 // ============================================================================
@@ -1363,11 +1364,11 @@ function getPhonemeAudio(letter: string): string {
     // Try key definition first (has proper phoneme mappings)
     const key = getKeyDefinition(letter);
     if (key?.phonemeAudio) {
-        return key.phonemeAudio;
+        return resolveAudioUrl(key.phonemeAudio);
     }
 
     // Fallback: letter → ARPAbet → URL (handles vowel short sounds)
-    return getPhonemeUrlForLetter(letter) || `/audio/arpa/${letter.toUpperCase()}.mp3`;
+    return resolveAudioUrl(getPhonemeUrlForLetter(letter) || `/audio/arpa/${letter.toUpperCase()}.mp3`);
 }
 
 /**

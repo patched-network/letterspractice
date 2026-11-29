@@ -127,8 +127,14 @@ interface PhoneticChunk {
 ### Source Files
 
 1. **Word list**: `src/audio/word-list.ts`
-   - Single source of truth for available words
+   - Every word with audio in at least one voice. Generated (with
+     `src/audio/voices.generated.ts`) from the audio pack's `voices.json` by
+     `scripts/build-voices.ts`; don't hand-edit it
    - Strongly-typed: `export type WordKey = typeof WORD_LIST[number]`
+   - Voices, per-voice speech timings and URL mapping: `src/audio/voice.ts`.
+     URLs stay canonical (`/audio/words/x.mp3`) in data and code; play sites
+     pass them through `resolveAudioUrl` (current card's voice, with per-clip
+     fallback)
 
 2. **Build script**: `scripts/build-phonetic-index.ts`
    - Runs during `npm run build:phonetic-index`

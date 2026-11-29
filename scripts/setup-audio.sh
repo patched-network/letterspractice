@@ -2,8 +2,9 @@
 # setup-audio.sh — put the app's recorded audio in public/audio/ (runs before `yarn dev`).
 #
 # The recordings live in their own repo (CC BY-NC 4.0), pinned in audio.json
-# (repo, tag, commit). This clones that tag once into a cache and copies
-# words/, phonemes/ and arpa/ into public/audio/ (gitignored).
+# (repo, tag, commit). This clones that tag once into a cache and copies it into
+# public/audio/ (gitignored): from v2 on, voices/<v>/{words,arpa,phonemes}/ plus
+# voices.json (see src/audio/voice.ts); in v1, words/, phonemes/ and arpa/.
 #
 #   AUDIO_SOURCE=/path/to/checkout ./scripts/setup-audio.sh   # copy from a local checkout instead
 #   AUDIO_REQUIRED=1 ./scripts/setup-audio.sh                 # fail, don't warn, if audio can't be set up
@@ -15,7 +16,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PUBLIC_AUDIO="$ROOT/public/audio"
-DIRS=(words phonemes arpa)
+DIRS=(voices words phonemes arpa)
 
 fail() {
   echo "⚠️  setup-audio: $1" >&2
@@ -31,7 +32,7 @@ fi
 
 if [ -n "${AUDIO_SOURCE:-}" ]; then
   SRC="$AUDIO_SOURCE"
-  [ -d "$SRC/words" ] || fail "AUDIO_SOURCE=$SRC has no words/ directory"
+  [ -d "$SRC/voices" ] || [ -d "$SRC/words" ] || fail "AUDIO_SOURCE=$SRC has no voices/ or words/ directory"
 else
   read -r REPO REF COMMIT < <(node -e '
     const a = require(process.argv[1]);
@@ -53,6 +54,9 @@ fi
 
 mkdir -p "$PUBLIC_AUDIO"
 for d in "${DIRS[@]}"; do
-  [ -d "$SRC/$d" ] && cp -r "$SRC/$d" "$PUBLIC_AUDIO/"
+  rm -rf "${PUBLIC_AUDIO:?}/$d"   # no stale files from an older pack
+  if [ -d "$SRC/$d" ]; then cp -r "$SRC/$d" "$PUBLIC_AUDIO/"; fi
 done
+rm -f "$PUBLIC_AUDIO/voices.json"
+if [ -f "$SRC/voices.json" ]; then cp "$SRC/voices.json" "$PUBLIC_AUDIO/"; fi
 echo "✅ Audio set up: $(find "$PUBLIC_AUDIO" -name '*.mp3' | wc -l) mp3 in public/audio/"

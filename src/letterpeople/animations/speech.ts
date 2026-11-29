@@ -7,6 +7,7 @@
 
 import type { LetterInstance } from "../types";
 import { delay } from "../util/animation";
+import { resolveAudioUrl } from "../../audio/voice";
 import { asPerformer, type Performer } from "./performer";
 
 // ============================================================================
@@ -149,7 +150,7 @@ export async function speakPhoneme(
     }
 
     if (urls[0]) {
-      const audioEl = new Audio(urls[0]);
+      const audioEl = new Audio(resolveAudioUrl(urls[0]));
       onAudioStart?.();
       if (onAudioEnd) audioEl.addEventListener('ended', onAudioEnd, { once: true });
       audioEl.play().catch(e => console.error('[speakPhoneme] Audio playback failed:', e));
@@ -168,7 +169,7 @@ export async function speakPhoneme(
  */
 function playClipToEnd(url: string, timeoutMs = 1500): Promise<void> {
   return new Promise((resolve) => {
-    const audioEl = new Audio(url);
+    const audioEl = new Audio(resolveAudioUrl(url));
     let settled = false;
     const done = () => {
       if (!settled) {

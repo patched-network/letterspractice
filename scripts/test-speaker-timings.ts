@@ -10,6 +10,9 @@
 
 import { computeSpeakerTimingsForWord } from '../src/services/phonetics/speakerTimings';
 import { PHONETIC_INDEX } from '../src/services/phonetics.generated';
+import { getAudioTiming } from '../src/audio/voice';
+
+// Timings in the default voice (the first in voices.generated.ts)
 
 const SPEAK_PEAK_OFFSET = 200;
 
@@ -40,13 +43,13 @@ for (const word of testWords) {
     continue;
   }
 
-  if (!entry.audioTimingMs) {
+  const timing = getAudioTiming(entry.word);
+  if (!timing) {
     console.log(`\n⚠️  ${word}: no audio timing data`);
     warnCount++;
     continue;
   }
 
-  const timing = entry.audioTimingMs;
   const timings = computeSpeakerTimingsForWord(entry);
 
   if (!timings || timings.length === 0) {
@@ -127,7 +130,7 @@ console.log(`Total words in index: ${Object.keys(PHONETIC_INDEX).length}`);
 console.log(`\n${'─'.repeat(60)}`);
 console.log('Audio timing distribution across entire index:');
 
-const entries = Object.values(PHONETIC_INDEX).filter(e => e.audioTimingMs);
+const entries = Object.values(PHONETIC_INDEX).flatMap(e => { const t = getAudioTiming(e.word); return t ? [{ ...e, audioTimingMs: t }] : []; });
 
 if (entries.length > 0) {
   const speechDurations = entries.map(e => e.audioTimingMs!.speechEnd - e.audioTimingMs!.speechStart).sort((a, b) => a - b);

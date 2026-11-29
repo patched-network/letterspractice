@@ -158,6 +158,7 @@
 </template>
 
 <script setup lang="ts">
+import { getAudioTiming } from '../../audio/voice';
 import { ref, computed, watch } from "vue";
 import QuestionTypeLayout from "./QuestionTypeLayout.vue";
 import SightWordIntroView from "../../questions/SightWordIntroView.vue";
@@ -208,7 +209,7 @@ const wholeWordTimings = computed(() => {
     const p = getPhonetics(word.value);
     const timings = p ? computeSpeakerTimingsForWord(p) : null;
     if (!p || !timings) return "(no timings: plain playback)";
-    const t = p.audioTimingMs;
+    const t = getAudioTiming(p.word);
     const triggers = timings.map((x) => `${word.value[x.index]}@${x.time}`).join(" ");
     return t ? `${triggers}  (speech ${t.speechStart}–${t.speechEnd} of ${t.fileDuration}ms)` : triggers;
 });

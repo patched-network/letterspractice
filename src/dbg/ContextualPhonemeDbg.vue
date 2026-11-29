@@ -142,6 +142,7 @@
 </template>
 
 <script setup lang="ts">
+import { resolveAudioUrl } from '../audio/voice';
 defineOptions({ name: 'ContextualPhonemeDbg' });
 
 import { ref, computed, watch } from 'vue';
@@ -262,7 +263,7 @@ let playQueue: string[] = [];
 audioEl.addEventListener('ended', () => {
     const next = playQueue.shift();
     if (next) {
-        audioEl.src = next;
+        audioEl.src = resolveAudioUrl(next);
         void audioEl.play();
     }
 });
@@ -271,7 +272,7 @@ function playUrls(urls: (string | null)[]): void {
     const clean = urls.filter((u): u is string => !!u);
     if (clean.length === 0) return;
     playQueue = clean.slice(1);
-    audioEl.src = clean[0];
+    audioEl.src = resolveAudioUrl(clean[0]);
     void audioEl.play().catch(() => {
         playQueue = [];
     });

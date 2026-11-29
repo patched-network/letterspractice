@@ -11,13 +11,14 @@
  * peak mouth-openness coincides with the midpoint of that slice.
  *
  * Audio files typically contain leading/trailing silence and fade
- * buffers. The `audioTimingMs` data (extracted at build time via
- * ffmpeg silencedetect) identifies the actual speech region within
+ * buffers. The voice's timing data (`getAudioTiming`, measured in the
+ * audio repo per voice) identifies the actual speech region within
  * the file. Timings are distributed across that region, not the
  * full file duration.
  */
 
-import type { PhoneticChunk, AudioTimingMs } from '../phonetics.generated';
+import type { PhoneticChunk } from '../phonetics.generated';
+import { getAudioTiming, type AudioTimingMs, type Voice } from '../../audio/voice';
 import type { LetterEffect } from '../../letterpeople/vue/types';
 
 // ---------------------------------------------------------------------------
@@ -243,25 +244,22 @@ export function computeSpeakerTimingsFromAudioTiming(
 }
 
 /**
- * Convenience: compute timings using phonetic-index data directly.
+ * Convenience: compute timings using phonetic-index data directly, timed to
+ * the recording that will play: `voice` (default: the current card's voice),
+ * or the voice the word falls back to.
  *
  * @param phonetics - The WordPhonetics record from the phonetic index.
  * @param options - Optional tuning knobs.
+ * @returns null when no voice has the word.
  */
 export function computeSpeakerTimingsForWord(
   phonetics: {
+    word: string;
     chunks: PhoneticChunk[];
-    audioTimingMs?: AudioTimingMs;
   },
   options?: SpeakerTimingOptions,
+  voice?: Voice,
 ): SpeakerTiming[] | null {
-  if (phonetics.audioTimingMs) {
-    return computeSpeakerTimingsFromAudioTiming(
-      phonetics.chunks,
-      phonetics.audioTimingMs,
-      options,
-    );
-  }
-
-  return null;
+  const timing = getAudioTiming(phonetics.word, voice);
+  return timing ? computeSpeakerTimingsFromAudioTiming(phonetics.chunks, timing, options) : null;
 }

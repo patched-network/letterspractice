@@ -110,6 +110,7 @@
 </template>
 
 <script setup lang="ts">
+import { resolveAudioUrl } from '../../audio/voice';
 /**
  * /dbg/word-pictures: browse the recorded words by how well they picture
  * (src/content/wordPictures.ts), with each word's audio, rival names, notes
@@ -189,7 +190,7 @@ const phonemes = computed(() => getPhonetics(selected.value)?.phonemes.join(" ")
 let audio: HTMLAudioElement | null = null;
 function play(word: string) {
   audio?.pause();
-  audio = new Audio(`/audio/words/${word}.mp3`);
+  audio = new Audio(resolveAudioUrl(`/audio/words/${word}.mp3`));
   void audio.play().catch(() => {});
 }
 

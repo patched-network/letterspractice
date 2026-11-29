@@ -6,6 +6,30 @@
             <kbd>'</kbd> (quick-find link) and type the label to jump.
         </p>
 
+        <section class="section voice-bar">
+            <span class="voice-label">Voice:</span>
+            <button
+                v-for="v in VOICES"
+                :key="v"
+                type="button"
+                class="voice-btn"
+                :class="{ active: v === voice }"
+                @click="voice = v"
+            >
+                {{ voiceName(v) }}
+                <span class="meta">{{ counts[v].words }} words · {{ counts[v].arpa }} arpa</span>
+            </button>
+            <span class="meta">Dashed: this voice doesn't have it (plays in another voice).</span>
+        </section>
+
+        <section v-if="blocked.length" class="section policy-notice" role="note">
+            <strong>{{ voiceName(voice) }}: production-blocked.</strong>
+            <ul>
+                <li v-for="line in blocked" :key="line">{{ line }}</li>
+            </ul>
+            <span class="meta">They play here for auditioning only. Policy: <code>src/audio/voice-policy.ts</code>.</span>
+        </section>
+
         <section class="section">
             <h2>🔤 Phonemes</h2>
 
@@ -17,6 +41,8 @@
                         :key="p"
                         href="#"
                         class="ph-btn vowel"
+                        :class="{ missing: !voiceHas(voice, 'arpa', p) }"
+                        :title="fallbackTitle('arpa', p)"
                         @click.prevent="playPhoneme(p)"
                         >{{ p }}</a
                     >
@@ -31,6 +57,8 @@
                         :key="p"
                         href="#"
                         class="ph-btn vowel"
+                        :class="{ missing: !voiceHas(voice, 'arpa', p) }"
+                        :title="fallbackTitle('arpa', p)"
                         @click.prevent="playPhoneme(p)"
                         >{{ p }}</a
                     >
@@ -45,6 +73,8 @@
                         :key="p"
                         href="#"
                         class="ph-btn consonant"
+                        :class="{ missing: !voiceHas(voice, 'arpa', p) }"
+                        :title="fallbackTitle('arpa', p)"
                         @click.prevent="playPhoneme(p)"
                         >{{ p }}</a
                     >
@@ -59,6 +89,8 @@
                         :key="p"
                         href="#"
                         class="ph-btn consonant"
+                        :class="{ missing: !voiceHas(voice, 'arpa', p) }"
+                        :title="fallbackTitle('arpa', p)"
                         @click.prevent="playPhoneme(p)"
                         >{{ p }}</a
                     >
@@ -73,6 +105,8 @@
                         :key="p"
                         href="#"
                         class="ph-btn consonant"
+                        :class="{ missing: !voiceHas(voice, 'arpa', p) }"
+                        :title="fallbackTitle('arpa', p)"
                         @click.prevent="playPhoneme(p)"
                         >{{ p }}</a
                     >
@@ -87,6 +121,8 @@
                         :key="p"
                         href="#"
                         class="ph-btn consonant"
+                        :class="{ missing: !voiceHas(voice, 'arpa', p) }"
+                        :title="fallbackTitle('arpa', p)"
                         @click.prevent="playPhoneme(p)"
                         >{{ p }}</a
                     >
@@ -101,6 +137,8 @@
                         :key="p"
                         href="#"
                         class="ph-btn consonant"
+                        :class="{ missing: !voiceHas(voice, 'arpa', p) }"
+                        :title="fallbackTitle('arpa', p)"
                         @click.prevent="playPhoneme(p)"
                         >{{ p }}</a
                     >
@@ -115,6 +153,8 @@
                         :key="p"
                         href="#"
                         class="ph-btn consonant"
+                        :class="{ missing: !voiceHas(voice, 'arpa', p) }"
+                        :title="fallbackTitle('arpa', p)"
                         @click.prevent="playPhoneme(p)"
                         >{{ p }}</a
                     >
@@ -129,6 +169,8 @@
                         :key="p"
                         href="#"
                         class="ph-btn compound"
+                        :class="{ missing: !voiceHas(voice, 'arpa', p) }"
+                        :title="fallbackTitle('arpa', p)"
                         @click.prevent="playPhoneme(p)"
                         >{{ p }}</a
                     >
@@ -147,6 +189,10 @@
             />
             <p class="meta">
                 {{ filteredWords.length }} / {{ WORD_LIST.length }} words
+                <label class="only-voice">
+                    <input v-model="onlyVoice" type="checkbox" />
+                    only words {{ voiceName(voice) }} has
+                </label>
             </p>
             <div class="btn-row word-row">
                 <a
@@ -154,6 +200,8 @@
                     :key="w"
                     href="#"
                     class="word-btn"
+                    :class="{ missing: !voiceHas(voice, 'words', w) }"
+                    :title="fallbackTitle('words', w)"
                     @click.prevent="playWord(w)"
                     >{{ w }}</a
                 >
@@ -167,6 +215,16 @@
 </template>
 
 <script setup lang="ts">
+import {
+    VOICES,
+    currentVoice,
+    effectiveVoice,
+    resolveAudioUrl,
+    voiceHas,
+    type Voice,
+} from '../audio/voice';
+import { VOICE_FILES } from '../audio/voices.generated';
+import { voiceUse } from '../audio/voice-policy';
 import { computed, ref } from "vue";
 import {
     MONOPHTHONGS,
@@ -197,6 +255,33 @@ const glides = GLIDES;
 const compounds = COMPOUND_PHONEMES;
 
 const wordQuery = ref("");
+const onlyVoice = ref(false);
+
+/** The voice this page plays in (not the app's current voice: no card is running here). */
+const voice = ref<Voice>(currentVoice());
+const VOICE_NAMES: Record<string, string> = { c: "Colin", r: "Rebecca" };
+const voiceName = (v: Voice) => VOICE_NAMES[v] ?? v;
+const counts = Object.fromEntries(
+    VOICES.map((v) => [v, { words: Object.keys(VOICE_FILES[v].words).length, arpa: VOICE_FILES[v].arpa.length }]),
+) as Record<Voice, { words: number; arpa: number }>;
+
+/** What voice-policy.ts keeps the chosen voice's clips out of, one line each. */
+const blocked = computed(() => {
+    const use = voiceUse(voice.value);
+    const name = voiceName(voice.value);
+    const lines: string[] = [];
+    if (!use.arpa) lines.push(`${name}'s phonemes (arpa/) never play in cards: they fall back to another voice.`);
+    if (!use.phonemes && VOICE_FILES[voice.value].phonemes.length) lines.push(`${name}'s phonemes/ clips never play in cards.`);
+    if (!use.words.length) lines.push(`${name}'s words never play in cards.`);
+    else if (!use.words.includes('general')) lines.push(`${name}'s words play in ${use.words.join(', ')} cards only.`);
+    return lines;
+});
+
+function fallbackTitle(kind: "words" | "arpa", name: string): string | undefined {
+    if (voiceHas(voice.value, kind, name)) return undefined;
+    const v = effectiveVoice(kind, name, voice.value, 'audition');
+    return v ? `${voiceName(voice.value)} has no ${name}: plays in ${voiceName(v)}` : `no voice has ${name}`;
+}
 const nowPlaying = ref<string | null>(null);
 
 /**
@@ -215,7 +300,9 @@ function fuzzyMatch(target: string, query: string): boolean {
 }
 
 const filteredWords = computed(() =>
-    WORD_LIST.filter((w) => fuzzyMatch(w, wordQuery.value))
+    WORD_LIST.filter(
+        (w) => fuzzyMatch(w, wordQuery.value) && (!onlyVoice.value || voiceHas(voice.value, "words", w)),
+    )
 );
 
 let currentAudio: HTMLAudioElement | null = null;
@@ -225,7 +312,8 @@ function playUrl(url: string, label: string) {
         currentAudio.pause();
         currentAudio.currentTime = 0;
     }
-    const audio = new Audio(url);
+    // audition: plays what the pack has, including clips voice-policy.ts keeps out of cards
+    const audio = new Audio(resolveAudioUrl(url, voice.value, 'audition'));
     currentAudio = audio;
     nowPlaying.value = label;
     audio.play().catch((err) => {
@@ -321,6 +409,58 @@ kbd {
     cursor: pointer;
     user-select: none;
     transition: transform 0.08s ease, background-color 0.15s ease;
+}
+
+.voice-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.voice-label {
+    font-weight: 600;
+}
+
+.voice-btn {
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid #ccd;
+    background: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.voice-btn.active {
+    background: #2c3e50;
+    border-color: #2c3e50;
+    color: #fff;
+}
+
+.voice-btn.active .meta {
+    color: #ccd;
+}
+
+.policy-notice {
+    padding: 10px 14px;
+    border-left: 4px solid #e67e22;
+    background: #fdf2e6;
+    border-radius: 4px;
+}
+
+.policy-notice ul {
+    margin: 4px 0;
+    padding-left: 20px;
+}
+
+.only-voice {
+    margin-left: 12px;
+}
+
+.ph-btn.missing,
+.word-btn.missing {
+    border-style: dashed;
+    opacity: 0.55;
 }
 
 .ph-btn:hover,

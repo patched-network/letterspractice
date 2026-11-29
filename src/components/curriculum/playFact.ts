@@ -5,6 +5,7 @@
 
 import { getPhonemeAudioUrl, toPhonemeAudioKey } from '../../services/phonetics/phonemeCache';
 import type { FactInfo } from './curriculumData';
+import { resolveAudioUrl } from '../../audio/voice';
 
 let playing: HTMLAudioElement | null = null;
 
@@ -30,7 +31,7 @@ export async function playFact(fact: FactInfo): Promise<void> {
     (u): u is string => !!u,
   );
   for (const url of urls) {
-    const audio = new Audio(url);
+    const audio = new Audio(resolveAudioUrl(url));
     playing = audio;
     const done = new Promise<void>((resolve) => {
       audio.onended = () => resolve();

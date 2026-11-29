@@ -168,6 +168,7 @@ import { soundCueStyle } from '../lessons/soundRail';
 import { useSoundRail, type RailTeam } from '../lessons/useSoundRail';
 import { isTouchOnlyDevice } from '../utils/deviceDetection';
 import type { ActorBounds } from '../lessons/lessonActor';
+import { resolveAudioUrl, useCardVoice } from '../audio/voice';
 
 // ============================================================================
 // Props & Emits
@@ -585,7 +586,7 @@ function playTeam(team: RailTeam<number>): void {
     el.pause();
     playingTeam.value = team.key;
     rail.speaking.value = team.key;
-    el.src = url;
+    el.src = resolveAudioUrl(url);
     el.play().catch(() => onTeamAudioEnded());
     void mouthTeam(team);
 }
@@ -880,7 +881,7 @@ async function playWordAudio(): Promise<void> {
     if (!question.value || !audioElement.value) return;
 
     isPlayingAudio.value = true;
-    audioElement.value.src = question.value.audioUrl;
+    audioElement.value.src = resolveAudioUrl(question.value.audioUrl);
     try {
         await audioElement.value.play();
     } catch (e) {
@@ -907,7 +908,7 @@ function playCurrentBlankPhoneme(): void {
         const url = getPhonemeAudioUrl(chunk.phoneme);
         if (url) {
             isPlayingPhoneme.value = true;
-            phonemeAudio.value.src = url;
+            phonemeAudio.value.src = resolveAudioUrl(url);
             phonemeAudio.value.play().catch(() => {
                 isPlayingPhoneme.value = false;
             });
@@ -1787,6 +1788,7 @@ function subscribeKeyboardEvents(): void {
 onMounted(() => {
     // Initialize question
     questionUtils.question.value = new MissingLetters(props.data);
+    useCardVoice(questionUtils.question.value.word);
     if (!props.preview) {
         loadSplitTeamsMet().catch((e) => console.warn('[MissingLettersView] lesson progress:', e));
     }

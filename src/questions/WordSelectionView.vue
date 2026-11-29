@@ -118,6 +118,7 @@ import {
 import { findPhoneticDifference, getPhonetics, getPhonemeAudioUrl } from "../services/phonetics";
 import { introModeState } from "../services/introModeState";
 import { useScaleToFit, measureAvailableHeight } from "../composables/useScaleToFit";
+import { resolveAudioUrl, useCardVoice } from "../audio/voice";
 
 // ============================================================================
 // Characterization Config
@@ -427,7 +428,7 @@ async function playTargetWord(): Promise<void> {
     }
 
     isPlayingAudio.value = true;
-    targetAudio.value.src = audioUrl;
+    targetAudio.value.src = resolveAudioUrl(audioUrl);
     try {
         await targetAudio.value.play();
     } catch (e) {
@@ -441,7 +442,7 @@ async function playOptionWord(word: string, index: number): Promise<void> {
 
     const audioUrl = `/audio/words/${word}.mp3`;
     speakingWordIndex.value = index;
-    optionAudio.value.src = audioUrl;
+    optionAudio.value.src = resolveAudioUrl(audioUrl);
     try {
         await optionAudio.value.play();
     } catch (e) {
@@ -464,7 +465,7 @@ function playTargetWordAndWait(): Promise<void> {
         const audioUrl = question.value.getTargetAudioUrl();
         if (!audioUrl) { resolve(); return; }
         const audio = targetAudio.value;
-        audio.src = audioUrl;
+        audio.src = resolveAudioUrl(audioUrl);
         isPlayingAudio.value = true;
         const onEnd = () => {
             audio.removeEventListener('ended', onEnd);
@@ -480,7 +481,7 @@ function playOptionWordAndWait(word: string, index: number): Promise<void> {
     return new Promise((resolve) => {
         if (!optionAudio.value) { resolve(); return; }
         const audio = optionAudio.value;
-        audio.src = `/audio/words/${word}.mp3`;
+        audio.src = resolveAudioUrl(`/audio/words/${word}.mp3`);
         speakingWordIndex.value = index;
         const onEnd = () => {
             audio.removeEventListener('ended', onEnd);
@@ -684,7 +685,7 @@ async function handleWrongAnswer(
         const phonemeAudioUrl = getPhonemeAudioUrl(diffChunk.phoneme);
         if (phonemeAudioUrl) {
             await new Promise<void>((resolve) => {
-                const audio = new Audio(phonemeAudioUrl);
+                const audio = new Audio(resolveAudioUrl(phonemeAudioUrl));
                 audio.onended = () => resolve();
                 audio.onerror = () => resolve();
                 audio.play().catch(() => resolve());
@@ -833,7 +834,7 @@ function findUnambiguousDpIndex(): number | null {
 
 function playAudioUrl(url: string): Promise<void> {
     return new Promise((resolve) => {
-        const audio = new Audio(url);
+        const audio = new Audio(resolveAudioUrl(url));
         audio.onended = () => resolve();
         audio.onerror = () => resolve();
         audio.play().catch(() => resolve());
@@ -934,6 +935,7 @@ onMounted(() => {
     console.log(`[WordSelectionView] onMounted, modifyDifficulty: ${props.modifyDifficulty}`);
     // Initialize question via framework pipeline
     questionUtils.question.value = new WordSelection(props.data);
+    useCardVoice(questionUtils.question.value.target);
 
     // Get options scaled by difficulty and assign procedural colors
     const options = questionUtils.question.value.buildOptions(props.modifyDifficulty);

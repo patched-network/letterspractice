@@ -44,6 +44,7 @@ import { colorToOklch, oklch } from '../letterpeople/util/color';
 import { createAudioPrefetch } from '../services/audioPrefetch';
 import { getPhonemeAudioUrl, getPhonetics } from '../services/phonetics';
 import { computeSpeakerTimingsForWord } from '../services/phonetics/speakerTimings';
+import { getAudioTiming } from '../audio/voice';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -274,7 +275,7 @@ export interface LessonRunner<TActorId extends string> {
  * data and audio timings from the phonetic index.
  *
  * Falls back to a `kind: 'phoneme'` team mouth-loop step if the recording
- * lacks `audioTimingMs` (timed pulses can't be computed without it). Throws
+ * has no audio timing in any voice (timed pulses can't be computed without it). Throws
  * if the word has no phonetic entry at all — that's a curriculum bug, not
  * a missing-asset condition.
  *
@@ -814,7 +815,7 @@ export function useLessonRunner<TActorId extends string>(
     let raf = 0;
     let sounds = 0;
     const phonetics = ride && soundCueStyle.value === 'rail' ? getPhonetics(ride.word) : undefined;
-    const speech = phonetics?.audioTimingMs;
+    const speech = phonetics ? getAudioTiming(phonetics.word) : undefined;
     if (ride && phonetics && speech && speech.speechEnd > speech.speechStart) {
       sounds = phonetics.chunks.length;
       const tick = () => {

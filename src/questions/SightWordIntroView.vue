@@ -52,6 +52,7 @@
 </template>
 
 <script setup lang="ts">
+import { resolveAudioUrl, useCardVoice } from '../audio/voice';
 defineOptions({ name: 'SightWordIntroView' });
 
 import {
@@ -209,7 +210,7 @@ function playAudio(url: string): Promise<void> {
         };
         el.addEventListener('ended', done);
         el.addEventListener('error', done);
-        el.src = url;
+        el.src = resolveAudioUrl(url);
         el.play().catch(done);
     });
 }
@@ -379,6 +380,7 @@ onMounted(async () => {
         : null;
     const q = new SightWordIntro(props.data);
     questionUtils.question.value = q;
+    useCardVoice(q.word);
     configureKeyboard();
     if (keyboard) {
         keyboardUnsubscribers.push(

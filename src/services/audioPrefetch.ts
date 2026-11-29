@@ -8,7 +8,12 @@
  *
  * resolve() never waits. A clip still in flight (or failed) plays from its
  * network URL, exactly as it would with no prefetch at all.
+ *
+ * Both take canonical clip URLs and map them to the current voice
+ * (src/audio/voice.ts), so pick the voice before prefetching.
  */
+
+import { resolveAudioUrl } from '../audio/voice';
 
 export interface AudioPrefetch {
   /** Queue clips for download, one at a time, in the order given. */
@@ -54,14 +59,17 @@ export function createAudioPrefetch(): AudioPrefetch {
   return {
     prefetch(urls) {
       if (disposed) return;
-      for (const url of urls) {
-        if (!url || seen.has(url)) continue;
+      for (const canonical of urls) {
+        if (!canonical) continue;
+        const url = resolveAudioUrl(canonical);
+        if (seen.has(url)) continue;
         seen.add(url);
         queue.push(url);
       }
       if (!draining) void drain();
     },
-    resolve(url) {
+    resolve(canonical) {
+      const url = resolveAudioUrl(canonical);
       return ready.get(url) ?? url;
     },
     dispose() {

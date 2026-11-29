@@ -247,6 +247,7 @@
 </template>
 
 <script setup lang="ts">
+import { resolveAudioUrl } from '../../audio/voice';
 import { ref, computed, onMounted } from "vue";
 import type { Performance } from "@vue-skuilder/common";
 import QuestionTypeLayout from "./QuestionTypeLayout.vue";
@@ -350,7 +351,7 @@ function testAudio(): void {
         message: "Loading...",
         class: "audio-result--loading",
     };
-    testAudioElement.value.src = audioUrl;
+    testAudioElement.value.src = resolveAudioUrl(audioUrl);
     testAudioElement.value.play().catch(() => {
         audioTestResult.value = {
             message: "✗ Audio not found or failed to play",

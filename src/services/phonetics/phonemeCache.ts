@@ -7,6 +7,7 @@
  */
 
 import { VOWELS, CONSONANTS, phonemeSeqToId, toArpabet, type ArpabetPhoneme } from "./arpabet";
+import { VOICES, currentVoice, resolveAudioUrl } from "../../audio/voice";
 
 const PHONEMES_BASE = "/audio/arpa";
 
@@ -60,12 +61,13 @@ export function toPhonemeAudioKey(s: string): PhonemeAudioKey {
 }
 
 /**
- * Audio object cache (prevents garbage collection)
+ * Audio object cache, by resolved URL (prevents garbage collection)
  */
-const audioCache = new Map<PhonemeAudioKey, HTMLAudioElement>();
+const audioCache = new Map<string, HTMLAudioElement>();
 
 /**
- * Prefetch all phoneme audio files into browser cache
+ * Prefetch all phoneme audio files into browser cache, in every voice
+ * (the current voice first: a card can switch voice at any time).
  *
  * Creates Audio objects and calls load() to trigger immediate download.
  * Keeps references in memory to prevent garbage collection.
@@ -76,13 +78,18 @@ const audioCache = new Map<PhonemeAudioKey, HTMLAudioElement>();
  */
 export async function prefetchPhonemeAudio(staggerDelay: number = 50): Promise<void> {
   const allPhonemes: PhonemeAudioKey[] = [...VOWELS, ...CONSONANTS, ...COMPOUND_PHONEMES];
+  const first = currentVoice();
+  const voices = [first, ...VOICES.filter((v) => v !== first)];
+  // A voice missing a phoneme resolves to another voice's file: fetch it once.
+  const urls = [...new Set(voices.flatMap((v) => allPhonemes.map((p) => resolveAudioUrl(getPhonemeAudioUrl(p), v))))];
 
   // Sequential loading with stagger
-  for (let i = 0; i < allPhonemes.length; i++) {
-    const phoneme = allPhonemes[i];
+  for (let i = 0; i < urls.length; i++) {
+    const url = urls[i];
+    if (audioCache.has(url)) continue;
 
     await new Promise<void>((resolve) => {
-      const audio = new Audio(getPhonemeAudioUrl(phoneme));
+      const audio = new Audio(url);
 
       // Event handlers
       const onCanPlay = () => {
@@ -92,7 +99,7 @@ export async function prefetchPhonemeAudio(staggerDelay: number = 50): Promise<v
 
       const onError = () => {
         cleanup();
-        console.warn(`Failed to prefetch phoneme audio: ${phoneme}`);
+        console.warn(`Failed to prefetch phoneme audio: ${url}`);
         resolve(); // Don't block on failures
       };
 
@@ -105,19 +112,19 @@ export async function prefetchPhonemeAudio(staggerDelay: number = 50): Promise<v
       audio.addEventListener("error", onError);
 
       // Cache the audio object (prevents GC)
-      audioCache.set(phoneme, audio);
+      audioCache.set(url, audio);
 
       // Trigger load
       audio.load();
     });
 
     // Stagger the next request (except after the last one)
-    if (i < allPhonemes.length - 1) {
+    if (i < urls.length - 1) {
       await new Promise(resolve => setTimeout(resolve, staggerDelay));
     }
   }
 
-  console.log(`✅ Prefetched ${allPhonemes.length} phoneme audio files`);
+  console.log(`✅ Prefetched ${urls.length} phoneme audio files`);
 }
 
 /**
@@ -126,5 +133,5 @@ export async function prefetchPhonemeAudio(staggerDelay: number = 50): Promise<v
 export function getCachedPhonemeAudio(
   phoneme: PhonemeAudioKey,
 ): HTMLAudioElement | undefined {
-  return audioCache.get(phoneme);
+  return audioCache.get(resolveAudioUrl(getPhonemeAudioUrl(phoneme)));
 }

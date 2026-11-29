@@ -72,6 +72,7 @@
 </template>
 
 <script setup lang="ts">
+import { resolveAudioUrl, useCardVoice } from '../audio/voice';
 defineOptions({ name: 'SplitDigraphIntroView' });
 
 import {
@@ -415,7 +416,7 @@ async function playPhonemeOnce(): Promise<void> {
         const el = phonemeAudioEl.value;
         if (!el) { resolve(); return; }
 
-        el.src = audioUrl;
+        el.src = resolveAudioUrl(audioUrl);
 
         const cleanup = () => {
             el.removeEventListener('ended', cleanup);
@@ -714,6 +715,7 @@ function unsubscribeKeyboardEvents(): void {
 
 onMounted(async () => {
     questionUtils.question.value = new SplitDigraphIntro(props.data);
+    useCardVoice(); // several words: each falls back to another voice on its own
     configureKeyboard();
     subscribeKeyboardEvents();
 

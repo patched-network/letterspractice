@@ -81,6 +81,8 @@ dist
 
 # Bundled audio files (kept in sync with deploy scripts)
 public/audio/**/*.mp3
+public/audio/voices/
+public/audio/voices.json
 
 # The maintainer's working docs: a symlink to a private checkout
 # (agent/<topic>/... in comments points there).

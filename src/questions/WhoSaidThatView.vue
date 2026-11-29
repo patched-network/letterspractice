@@ -144,6 +144,7 @@ import {
 import WordDisplay from '../letterpeople/vue/WordDisplay.vue';
 import { useScaleToFit } from '../composables/useScaleToFit';
 import type { Word } from '../letterpeople/Word';
+import { resolveAudioUrl, useCardVoice } from '../audio/voice';
 
 // ============================================================================
 // Props & Emits
@@ -310,7 +311,7 @@ async function playTargetPhoneme(): Promise<void> {
     }
 
     isPlayingAudio.value = true;
-    targetAudio.value.src = phonemeUrl;
+    targetAudio.value.src = resolveAudioUrl(phonemeUrl);
     try {
         await targetAudio.value.play();
     } catch (e) {
@@ -805,6 +806,7 @@ function getEnabledKeysForCurrentState(): string[] {
 onMounted(async () => {
     // Initialize question via framework pipeline
     questionUtils.question.value = new WhoSaidThat(props.data);
+    useCardVoice();
 
     // Load unlocked digraphs — use synchronous cache when available to avoid
     // the microtask gap that causes height jank during card-slide transitions.

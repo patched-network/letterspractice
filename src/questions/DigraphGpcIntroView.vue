@@ -84,6 +84,7 @@
 </template>
 
 <script setup lang="ts">
+import { resolveAudioUrl, useCardVoice } from '../audio/voice';
 defineOptions({ name: 'DigraphGpcIntroView' });
 
 import {
@@ -466,7 +467,7 @@ async function playPhonemeOnce(): Promise<void> {
         const el = phonemeAudioEl.value;
         if (!el) { resolve(); return; }
 
-        el.src = audioUrl;
+        el.src = resolveAudioUrl(audioUrl);
 
         const cleanup = () => {
             el.removeEventListener('ended', cleanup);
@@ -784,6 +785,7 @@ onMounted(async () => {
           })
         : null;
     questionUtils.question.value = new DigraphGpcIntro(props.data);
+    useCardVoice(); // several words: each falls back to another voice on its own
     configureKeyboard();
     subscribeKeyboardEvents();
 

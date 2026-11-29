@@ -1,10 +1,10 @@
 {
   "meta": {
-    "generatedAt": "2026-11-18T04:10:33.632Z",
+    "generatedAt": "2026-11-29T05:00:39.411Z",
     "generatedBy": "generate-cards.ts",
     "stats": {
-      "total": 4284,
-      "spelling": 575,
+      "total": 4385,
+      "spelling": 676,
       "whoSaidThat": 60,
       "whoSaidThatDigraphs": 60,
       "wordSelection": 1084,
@@ -13,10 +13,10 @@
       "gpcIntro": 26,
       "digraphGpcIntro": 9,
       "splitDigraphIntro": 5,
-      "uniqueExerciseTags": 123,
+      "uniqueExerciseTags": 149,
       "uniqueExposeTags": 122,
       "uniqueConceptTags": 33,
-      "wordsWithAudio": 575,
+      "wordsWithAudio": 676,
       "wordsDecodable": 513
     },
     "errors": 0,
@@ -138,6 +138,24 @@
       "meta": {
         "sourceWord": "of",
         "generationReason": "spelling-word-of"
+      }
+    },
+    {
+      "_id": "c-spelling-what",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "what"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-what",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "what",
+        "generationReason": "spelling-word-what"
       }
     },
     {
@@ -283,6 +301,42 @@
       }
     },
     {
+      "_id": "c-spelling-my",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "my"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-my",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "my",
+        "generationReason": "spelling-word-my"
+      }
+    },
+    {
+      "_id": "c-spelling-your",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "your"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-your",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "your",
+        "generationReason": "spelling-word-your"
+      }
+    },
+    {
       "_id": "c-spelling-have",
       "questionType": "SpellingQuestion",
       "data": {
@@ -298,24 +352,6 @@
       "meta": {
         "sourceWord": "have",
         "generationReason": "spelling-word-have"
-      }
-    },
-    {
-      "_id": "c-spelling-do",
-      "questionType": "SpellingQuestion",
-      "data": {
-        "word": "do"
-      },
-      "tags": [
-        "ui:spelling",
-        "concept:skill:blending",
-        "concept:skill:segmenting",
-        "gpc:exercise:WORD-do",
-        "concept:match:whole_word"
-      ],
-      "meta": {
-        "sourceWord": "do",
-        "generationReason": "spelling-word-do"
       }
     },
     {
@@ -602,6 +638,24 @@
       }
     },
     {
+      "_id": "c-spelling-they",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "they"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-they",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "they",
+        "generationReason": "spelling-word-they"
+      }
+    },
+    {
       "_id": "c-spelling-right",
       "questionType": "SpellingQuestion",
       "data": {
@@ -786,6 +840,24 @@
       }
     },
     {
+      "_id": "c-spelling-oh",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "oh"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-oh",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "oh",
+        "generationReason": "spelling-word-oh"
+      }
+    },
+    {
       "_id": "c-spelling-at",
       "questionType": "SpellingQuestion",
       "data": {
@@ -823,6 +895,24 @@
       "meta": {
         "sourceWord": "now",
         "generationReason": "spelling-word-now"
+      }
+    },
+    {
+      "_id": "c-spelling-come",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "come"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-come",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "come",
+        "generationReason": "spelling-word-come"
       }
     },
     {
@@ -1092,6 +1182,24 @@
       }
     },
     {
+      "_id": "c-spelling-from",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "from"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-from",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "from",
+        "generationReason": "spelling-word-from"
+      }
+    },
+    {
       "_id": "c-spelling-when",
       "questionType": "SpellingQuestion",
       "data": {
@@ -1157,6 +1265,27 @@
       }
     },
     {
+      "_id": "c-spelling-time",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "time"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:t-T",
+        "gpc:exercise:i_e-AY",
+        "gpc:exercise:m-M",
+        "concept:match:simple",
+        "concept:match:split_digraph"
+      ],
+      "meta": {
+        "sourceWord": "time",
+        "generationReason": "spelling-word-time"
+      }
+    },
+    {
       "_id": "c-spelling-look",
       "questionType": "SpellingQuestion",
       "data": {
@@ -1196,6 +1325,26 @@
       "meta": {
         "sourceWord": "take",
         "generationReason": "spelling-word-take"
+      }
+    },
+    {
+      "_id": "c-spelling-an",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "an"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:a-AE",
+        "gpc:exercise:n-N",
+        "concept:vowel:short",
+        "concept:match:simple"
+      ],
+      "meta": {
+        "sourceWord": "an",
+        "generationReason": "spelling-word-an"
       }
     },
     {
@@ -1257,6 +1406,24 @@
       "meta": {
         "sourceWord": "would",
         "generationReason": "spelling-word-would"
+      }
+    },
+    {
+      "_id": "c-spelling-some",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "some"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-some",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "some",
+        "generationReason": "spelling-word-some"
       }
     },
     {
@@ -1340,6 +1507,24 @@
       "meta": {
         "sourceWord": "had",
         "generationReason": "spelling-word-had"
+      }
+    },
+    {
+      "_id": "c-spelling-were",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "were"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-were",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "were",
+        "generationReason": "spelling-word-were"
       }
     },
     {
@@ -1587,6 +1772,24 @@
       }
     },
     {
+      "_id": "c-spelling-give",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "give"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-give",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "give",
+        "generationReason": "spelling-word-give"
+      }
+    },
+    {
       "_id": "c-spelling-has",
       "questionType": "SpellingQuestion",
       "data": {
@@ -1626,6 +1829,24 @@
       "meta": {
         "sourceWord": "thank",
         "generationReason": "spelling-word-thank"
+      }
+    },
+    {
+      "_id": "c-spelling-love",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "love"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-love",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "love",
+        "generationReason": "spelling-word-love"
       }
     },
     {
@@ -1686,6 +1907,24 @@
       "meta": {
         "sourceWord": "please",
         "generationReason": "spelling-word-please"
+      }
+    },
+    {
+      "_id": "c-spelling-sure",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "sure"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-sure",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "sure",
+        "generationReason": "spelling-word-sure"
       }
     },
     {
@@ -1935,6 +2174,27 @@
       "meta": {
         "sourceWord": "wait",
         "generationReason": "spelling-word-wait"
+      }
+    },
+    {
+      "_id": "c-spelling-put",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "put"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:p-P",
+        "gpc:exercise:u-UH",
+        "gpc:exercise:t-T",
+        "concept:match:simple",
+        "concept:unassigned"
+      ],
+      "meta": {
+        "sourceWord": "put",
+        "generationReason": "spelling-word-put"
       }
     },
     {
@@ -2927,6 +3187,24 @@
       }
     },
     {
+      "_id": "c-spelling-done",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "done"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-done",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "done",
+        "generationReason": "spelling-word-done"
+      }
+    },
+    {
       "_id": "c-spelling-mind",
       "questionType": "SpellingQuestion",
       "data": {
@@ -3282,6 +3560,24 @@
       }
     },
     {
+      "_id": "c-spelling-move",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "move"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-move",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "move",
+        "generationReason": "spelling-word-move"
+      }
+    },
+    {
       "_id": "c-spelling-same",
       "questionType": "SpellingQuestion",
       "data": {
@@ -3620,6 +3916,24 @@
       }
     },
     {
+      "_id": "c-spelling-once",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "once"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-once",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "once",
+        "generationReason": "spelling-word-once"
+      }
+    },
+    {
       "_id": "c-spelling-live",
       "questionType": "SpellingQuestion",
       "data": {
@@ -3742,6 +4056,24 @@
       "meta": {
         "sourceWord": "bring",
         "generationReason": "spelling-word-bring"
+      }
+    },
+    {
+      "_id": "c-spelling-says",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "says"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-says",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "says",
+        "generationReason": "spelling-word-says"
       }
     },
     {
@@ -4533,6 +4865,24 @@
       }
     },
     {
+      "_id": "c-spelling-heart",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "heart"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-heart",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "heart",
+        "generationReason": "spelling-word-heart"
+      }
+    },
+    {
       "_id": "c-spelling-gave",
       "questionType": "SpellingQuestion",
       "data": {
@@ -4965,6 +5315,24 @@
       }
     },
     {
+      "_id": "c-spelling-eyes",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "eyes"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-eyes",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "eyes",
+        "generationReason": "spelling-word-eyes"
+      }
+    },
+    {
       "_id": "c-spelling-break",
       "questionType": "SpellingQuestion",
       "data": {
@@ -5264,6 +5632,24 @@
       }
     },
     {
+      "_id": "c-spelling-half",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "half"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-half",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "half",
+        "generationReason": "spelling-word-half"
+      }
+    },
+    {
       "_id": "c-spelling-pick",
       "questionType": "SpellingQuestion",
       "data": {
@@ -5390,6 +5776,28 @@
       }
     },
     {
+      "_id": "c-spelling-speak",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "speak"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:s-S",
+        "gpc:exercise:p-P",
+        "gpc:exercise:ea-IY",
+        "gpc:exercise:k-K",
+        "concept:match:simple",
+        "concept:vowel:teams"
+      ],
+      "meta": {
+        "sourceWord": "speak",
+        "generationReason": "spelling-word-speak"
+      }
+    },
+    {
       "_id": "c-spelling-bed",
       "questionType": "SpellingQuestion",
       "data": {
@@ -5408,6 +5816,28 @@
       "meta": {
         "sourceWord": "bed",
         "generationReason": "spelling-word-bed"
+      }
+    },
+    {
+      "_id": "c-spelling-tried",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "tried"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:t-T",
+        "gpc:exercise:r-R",
+        "gpc:exercise:ie-AY",
+        "gpc:exercise:d-D",
+        "concept:match:simple",
+        "concept:vowel:teams"
+      ],
+      "meta": {
+        "sourceWord": "tried",
+        "generationReason": "spelling-word-tried"
       }
     },
     {
@@ -5431,6 +5861,28 @@
       }
     },
     {
+      "_id": "c-spelling-shall",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "shall"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:sh-SH",
+        "gpc:exercise:a-AE",
+        "gpc:exercise:ll-L",
+        "concept:match:digraph",
+        "concept:vowel:short",
+        "concept:consonant:doubled"
+      ],
+      "meta": {
+        "sourceWord": "shall",
+        "generationReason": "spelling-word-shall"
+      }
+    },
+    {
       "_id": "c-spelling-send",
       "questionType": "SpellingQuestion",
       "data": {
@@ -5450,6 +5902,28 @@
       "meta": {
         "sourceWord": "send",
         "generationReason": "spelling-word-send"
+      }
+    },
+    {
+      "_id": "c-spelling-trust",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "trust"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:t-T",
+        "gpc:exercise:r-R",
+        "gpc:exercise:u-AH",
+        "gpc:exercise:s-S",
+        "concept:match:simple",
+        "concept:vowel:short"
+      ],
+      "meta": {
+        "sourceWord": "trust",
+        "generationReason": "spelling-word-trust"
       }
     },
     {
@@ -5517,6 +5991,28 @@
       }
     },
     {
+      "_id": "c-spelling-brought",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "brought"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:b-B",
+        "gpc:exercise:r-R",
+        "gpc:exercise:ough-AO",
+        "gpc:exercise:t-T",
+        "concept:match:simple",
+        "concept:vowel:teams"
+      ],
+      "meta": {
+        "sourceWord": "brought",
+        "generationReason": "spelling-word-brought"
+      }
+    },
+    {
       "_id": "c-spelling-bet",
       "questionType": "SpellingQuestion",
       "data": {
@@ -5535,6 +6031,48 @@
       "meta": {
         "sourceWord": "bet",
         "generationReason": "spelling-word-bet"
+      }
+    },
+    {
+      "_id": "c-spelling-clear",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "clear"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:c-K",
+        "gpc:exercise:l-L",
+        "gpc:exercise:ear-IH_R",
+        "concept:match:simple",
+        "concept:vowel:r_controlled"
+      ],
+      "meta": {
+        "sourceWord": "clear",
+        "generationReason": "spelling-word-clear"
+      }
+    },
+    {
+      "_id": "c-spelling-its",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "its"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:i-IH",
+        "gpc:exercise:t-T",
+        "gpc:exercise:s-S",
+        "concept:vowel:short",
+        "concept:match:simple"
+      ],
+      "meta": {
+        "sourceWord": "its",
+        "generationReason": "spelling-word-its"
       }
     },
     {
@@ -5560,6 +6098,28 @@
       }
     },
     {
+      "_id": "c-spelling-glad",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "glad"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:g-G",
+        "gpc:exercise:l-L",
+        "gpc:exercise:a-AE",
+        "gpc:exercise:d-D",
+        "concept:match:simple",
+        "concept:vowel:short"
+      ],
+      "meta": {
+        "sourceWord": "glad",
+        "generationReason": "spelling-word-glad"
+      }
+    },
+    {
       "_id": "c-spelling-black",
       "questionType": "SpellingQuestion",
       "data": {
@@ -5580,6 +6140,50 @@
       "meta": {
         "sourceWord": "black",
         "generationReason": "spelling-word-black"
+      }
+    },
+    {
+      "_id": "c-spelling-seems",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "seems"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:s-S",
+        "gpc:exercise:ee-IY",
+        "gpc:exercise:m-M",
+        "gpc:exercise:s-Z",
+        "concept:match:simple",
+        "concept:vowel:teams"
+      ],
+      "meta": {
+        "sourceWord": "seems",
+        "generationReason": "spelling-word-seems"
+      }
+    },
+    {
+      "_id": "c-spelling-full",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "full"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:f-F",
+        "gpc:exercise:u-UH",
+        "gpc:exercise:ll-L",
+        "concept:match:simple",
+        "concept:unassigned",
+        "concept:consonant:doubled"
+      ],
+      "meta": {
+        "sourceWord": "full",
+        "generationReason": "spelling-word-full"
       }
     },
     {
@@ -5712,6 +6316,28 @@
       }
     },
     {
+      "_id": "c-spelling-needs",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "needs"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:n-N",
+        "gpc:exercise:ee-IY",
+        "gpc:exercise:d-D",
+        "gpc:exercise:s-Z",
+        "concept:match:simple",
+        "concept:vowel:teams"
+      ],
+      "meta": {
+        "sourceWord": "needs",
+        "generationReason": "spelling-word-needs"
+      }
+    },
+    {
       "_id": "c-spelling-wow",
       "questionType": "SpellingQuestion",
       "data": {
@@ -5749,6 +6375,26 @@
       "meta": {
         "sourceWord": "child",
         "generationReason": "spelling-word-child"
+      }
+    },
+    {
+      "_id": "c-spelling-died",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "died"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:d-D",
+        "gpc:exercise:ie-AY",
+        "concept:match:simple",
+        "concept:vowel:teams"
+      ],
+      "meta": {
+        "sourceWord": "died",
+        "generationReason": "spelling-word-died"
       }
     },
     {
@@ -5901,6 +6547,28 @@
       "meta": {
         "sourceWord": "team",
         "generationReason": "spelling-word-team"
+      }
+    },
+    {
+      "_id": "c-spelling-pull",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "pull"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:p-P",
+        "gpc:exercise:u-UH",
+        "gpc:exercise:ll-L",
+        "concept:match:simple",
+        "concept:unassigned",
+        "concept:consonant:doubled"
+      ],
+      "meta": {
+        "sourceWord": "pull",
+        "generationReason": "spelling-word-pull"
       }
     },
     {
@@ -6312,6 +6980,28 @@
       }
     },
     {
+      "_id": "c-spelling-known",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "known"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:kn-N-initial",
+        "gpc:exercise:ow-OW",
+        "gpc:exercise:n-N",
+        "concept:match:silent",
+        "concept:vowel:teams",
+        "concept:match:simple"
+      ],
+      "meta": {
+        "sourceWord": "known",
+        "generationReason": "spelling-word-known"
+      }
+    },
+    {
       "_id": "c-spelling-ha",
       "questionType": "SpellingQuestion",
       "data": {
@@ -6419,6 +7109,50 @@
       }
     },
     {
+      "_id": "c-spelling-felt",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "felt"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:f-F",
+        "gpc:exercise:e-EH",
+        "gpc:exercise:l-L",
+        "gpc:exercise:t-T",
+        "concept:match:simple",
+        "concept:vowel:short"
+      ],
+      "meta": {
+        "sourceWord": "felt",
+        "generationReason": "spelling-word-felt"
+      }
+    },
+    {
+      "_id": "c-spelling-step",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "step"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:s-S",
+        "gpc:exercise:t-T",
+        "gpc:exercise:e-EH",
+        "gpc:exercise:p-P",
+        "concept:match:simple",
+        "concept:vowel:short"
+      ],
+      "meta": {
+        "sourceWord": "step",
+        "generationReason": "spelling-word-step"
+      }
+    },
+    {
       "_id": "c-spelling-learn",
       "questionType": "SpellingQuestion",
       "data": {
@@ -6457,6 +7191,29 @@
       "meta": {
         "sourceWord": "fall",
         "generationReason": "spelling-word-fall"
+      }
+    },
+    {
+      "_id": "c-spelling-class",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "class"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:c-K",
+        "gpc:exercise:l-L",
+        "gpc:exercise:a-AE",
+        "gpc:exercise:ss-S",
+        "concept:match:simple",
+        "concept:vowel:short",
+        "concept:consonant:doubled"
+      ],
+      "meta": {
+        "sourceWord": "class",
+        "generationReason": "spelling-word-class"
       }
     },
     {
@@ -6541,6 +7298,24 @@
       "meta": {
         "sourceWord": "less",
         "generationReason": "spelling-word-less"
+      }
+    },
+    {
+      "_id": "c-spelling-none",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "none"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-none",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "none",
+        "generationReason": "spelling-word-none"
       }
     },
     {
@@ -6673,6 +7448,52 @@
       }
     },
     {
+      "_id": "c-spelling-lunch",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "lunch"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:l-L",
+        "gpc:exercise:u-AH",
+        "gpc:exercise:n-N",
+        "gpc:exercise:ch-CH",
+        "concept:match:simple",
+        "concept:vowel:short",
+        "concept:match:digraph"
+      ],
+      "meta": {
+        "sourceWord": "lunch",
+        "generationReason": "spelling-word-lunch"
+      }
+    },
+    {
+      "_id": "c-spelling-thinks",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "thinks"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:th-TH",
+        "gpc:exercise:i-IH",
+        "gpc:exercise:nk-NG_K",
+        "gpc:exercise:s-S",
+        "concept:match:digraph",
+        "concept:vowel:short",
+        "concept:match:simple"
+      ],
+      "meta": {
+        "sourceWord": "thinks",
+        "generationReason": "spelling-word-thinks"
+      }
+    },
+    {
       "_id": "c-spelling-court",
       "questionType": "SpellingQuestion",
       "data": {
@@ -6777,6 +7598,67 @@
       }
     },
     {
+      "_id": "c-spelling-club",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "club"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:c-K",
+        "gpc:exercise:l-L",
+        "gpc:exercise:u-AH",
+        "gpc:exercise:b-B",
+        "concept:match:simple",
+        "concept:vowel:short"
+      ],
+      "meta": {
+        "sourceWord": "club",
+        "generationReason": "spelling-word-club"
+      }
+    },
+    {
+      "_id": "c-spelling-eight",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "eight"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:WORD-eight",
+        "concept:match:whole_word"
+      ],
+      "meta": {
+        "sourceWord": "eight",
+        "generationReason": "spelling-word-eight"
+      }
+    },
+    {
+      "_id": "c-spelling-worse",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "worse"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:w-W",
+        "gpc:exercise:or-ER",
+        "gpc:exercise:s-S",
+        "concept:match:simple",
+        "concept:vowel:r_controlled"
+      ],
+      "meta": {
+        "sourceWord": "worse",
+        "generationReason": "spelling-word-worse"
+      }
+    },
+    {
       "_id": "c-spelling-pain",
       "questionType": "SpellingQuestion",
       "data": {
@@ -6820,6 +7702,28 @@
       }
     },
     {
+      "_id": "c-spelling-choice",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "choice"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:ch-CH",
+        "gpc:exercise:oi-OY",
+        "gpc:exercise:c-S-soft",
+        "concept:match:digraph",
+        "concept:vowel:teams",
+        "concept:consonant:soft"
+      ],
+      "meta": {
+        "sourceWord": "choice",
+        "generationReason": "spelling-word-choice"
+      }
+    },
+    {
       "_id": "c-spelling-ray",
       "questionType": "SpellingQuestion",
       "data": {
@@ -6837,6 +7741,29 @@
       "meta": {
         "sourceWord": "ray",
         "generationReason": "spelling-word-ray"
+      }
+    },
+    {
+      "_id": "c-spelling-stick",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "stick"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:s-S",
+        "gpc:exercise:t-T",
+        "gpc:exercise:i-IH",
+        "gpc:exercise:ck-K",
+        "concept:match:simple",
+        "concept:vowel:short",
+        "concept:consonant:doubled"
+      ],
+      "meta": {
+        "sourceWord": "stick",
+        "generationReason": "spelling-word-stick"
       }
     },
     {
@@ -6858,6 +7785,28 @@
       "meta": {
         "sourceWord": "boat",
         "generationReason": "spelling-word-boat"
+      }
+    },
+    {
+      "_id": "c-spelling-plane",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "plane"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:p-P",
+        "gpc:exercise:l-L",
+        "gpc:exercise:a_e-EY",
+        "gpc:exercise:n-N",
+        "concept:match:simple",
+        "concept:match:split_digraph"
+      ],
+      "meta": {
+        "sourceWord": "plane",
+        "generationReason": "spelling-word-plane"
       }
     },
     {
@@ -7012,6 +7961,28 @@
       }
     },
     {
+      "_id": "c-spelling-land",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "land"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:l-L",
+        "gpc:exercise:a-AE",
+        "gpc:exercise:n-N",
+        "gpc:exercise:d-D",
+        "concept:match:simple",
+        "concept:vowel:short"
+      ],
+      "meta": {
+        "sourceWord": "land",
+        "generationReason": "spelling-word-land"
+      }
+    },
+    {
       "_id": "c-spelling-key",
       "questionType": "SpellingQuestion",
       "data": {
@@ -7075,6 +8046,28 @@
       }
     },
     {
+      "_id": "c-spelling-voice",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "voice"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:v-V",
+        "gpc:exercise:oi-OY",
+        "gpc:exercise:c-S-soft",
+        "concept:match:simple",
+        "concept:vowel:teams",
+        "concept:consonant:soft"
+      ],
+      "meta": {
+        "sourceWord": "voice",
+        "generationReason": "spelling-word-voice"
+      }
+    },
+    {
       "_id": "c-spelling-cop",
       "questionType": "SpellingQuestion",
       "data": {
@@ -7093,6 +8086,48 @@
       "meta": {
         "sourceWord": "cop",
         "generationReason": "spelling-word-cop"
+      }
+    },
+    {
+      "_id": "c-spelling-paid",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "paid"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:p-P",
+        "gpc:exercise:ai-EY",
+        "gpc:exercise:d-D",
+        "concept:match:simple",
+        "concept:vowel:teams"
+      ],
+      "meta": {
+        "sourceWord": "paid",
+        "generationReason": "spelling-word-paid"
+      }
+    },
+    {
+      "_id": "c-spelling-fly",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "fly"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:f-F",
+        "gpc:exercise:l-L",
+        "gpc:exercise:y-AY-final",
+        "concept:match:simple",
+        "concept:unassigned"
+      ],
+      "meta": {
+        "sourceWord": "fly",
+        "generationReason": "spelling-word-fly"
       }
     },
     {
@@ -7136,6 +8171,28 @@
       "meta": {
         "sourceWord": "ran",
         "generationReason": "spelling-word-ran"
+      }
+    },
+    {
+      "_id": "c-spelling-cops",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "cops"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:c-K",
+        "gpc:exercise:o-AA",
+        "gpc:exercise:p-P",
+        "gpc:exercise:s-S",
+        "concept:match:simple",
+        "concept:vowel:short"
+      ],
+      "meta": {
+        "sourceWord": "cops",
+        "generationReason": "spelling-word-cops"
       }
     },
     {
@@ -7220,6 +8277,28 @@
       "meta": {
         "sourceWord": "near",
         "generationReason": "spelling-word-near"
+      }
+    },
+    {
+      "_id": "c-spelling-trip",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "trip"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:t-T",
+        "gpc:exercise:r-R",
+        "gpc:exercise:i-IH",
+        "gpc:exercise:p-P",
+        "concept:match:simple",
+        "concept:vowel:short"
+      ],
+      "meta": {
+        "sourceWord": "trip",
+        "generationReason": "spelling-word-trip"
       }
     },
     {
@@ -7328,6 +8407,49 @@
       }
     },
     {
+      "_id": "c-spelling-judge",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "judge"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:j-JH",
+        "gpc:exercise:u-AH",
+        "gpc:exercise:dge-JH",
+        "concept:match:simple",
+        "concept:vowel:short",
+        "concept:unassigned"
+      ],
+      "meta": {
+        "sourceWord": "judge",
+        "generationReason": "spelling-word-judge"
+      }
+    },
+    {
+      "_id": "c-spelling-fat",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "fat"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:f-F",
+        "gpc:exercise:a-AE",
+        "gpc:exercise:t-T",
+        "concept:match:simple",
+        "concept:vowel:short"
+      ],
+      "meta": {
+        "sourceWord": "fat",
+        "generationReason": "spelling-word-fat"
+      }
+    },
+    {
       "_id": "c-spelling-age",
       "questionType": "SpellingQuestion",
       "data": {
@@ -7433,6 +8555,70 @@
       }
     },
     {
+      "_id": "c-spelling-soul",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "soul"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:s-S",
+        "gpc:exercise:ou-OW",
+        "gpc:exercise:l-L",
+        "concept:match:simple",
+        "concept:vowel:teams"
+      ],
+      "meta": {
+        "sourceWord": "soul",
+        "generationReason": "spelling-word-soul"
+      }
+    },
+    {
+      "_id": "c-spelling-deep",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "deep"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:d-D",
+        "gpc:exercise:ee-IY",
+        "gpc:exercise:p-P",
+        "concept:match:simple",
+        "concept:vowel:teams"
+      ],
+      "meta": {
+        "sourceWord": "deep",
+        "generationReason": "spelling-word-deep"
+      }
+    },
+    {
+      "_id": "c-spelling-scene",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "scene"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:sc-S",
+        "gpc:exercise:e_e-IY",
+        "gpc:exercise:n-N",
+        "concept:match:silent",
+        "concept:match:split_digraph",
+        "concept:match:simple"
+      ],
+      "meta": {
+        "sourceWord": "scene",
+        "generationReason": "spelling-word-scene"
+      }
+    },
+    {
       "_id": "c-spelling-bus",
       "questionType": "SpellingQuestion",
       "data": {
@@ -7495,6 +8681,27 @@
       "meta": {
         "sourceWord": "kick",
         "generationReason": "spelling-word-kick"
+      }
+    },
+    {
+      "_id": "c-spelling-joke",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "joke"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:j-JH",
+        "gpc:exercise:o_e-OW",
+        "gpc:exercise:k-K",
+        "concept:match:simple",
+        "concept:match:split_digraph"
+      ],
+      "meta": {
+        "sourceWord": "joke",
+        "generationReason": "spelling-word-joke"
       }
     },
     {
@@ -7565,6 +8772,29 @@
       }
     },
     {
+      "_id": "c-spelling-ground",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "ground"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:g-G",
+        "gpc:exercise:r-R",
+        "gpc:exercise:ou-AW",
+        "gpc:exercise:n-N",
+        "gpc:exercise:d-D",
+        "concept:match:simple",
+        "concept:vowel:teams"
+      ],
+      "meta": {
+        "sourceWord": "ground",
+        "generationReason": "spelling-word-ground"
+      }
+    },
+    {
       "_id": "c-spelling-cash",
       "questionType": "SpellingQuestion",
       "data": {
@@ -7629,6 +8859,49 @@
       }
     },
     {
+      "_id": "c-spelling-jail",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "jail"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:j-JH",
+        "gpc:exercise:ai-EY",
+        "gpc:exercise:l-L",
+        "concept:match:simple",
+        "concept:vowel:teams"
+      ],
+      "meta": {
+        "sourceWord": "jail",
+        "generationReason": "spelling-word-jail"
+      }
+    },
+    {
+      "_id": "c-spelling-push",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "push"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:p-P",
+        "gpc:exercise:u-UH",
+        "gpc:exercise:sh-SH",
+        "concept:match:simple",
+        "concept:unassigned",
+        "concept:match:digraph"
+      ],
+      "meta": {
+        "sourceWord": "push",
+        "generationReason": "spelling-word-push"
+      }
+    },
+    {
       "_id": "c-spelling-field",
       "questionType": "SpellingQuestion",
       "data": {
@@ -7648,6 +8921,27 @@
       "meta": {
         "sourceWord": "field",
         "generationReason": "spelling-word-field"
+      }
+    },
+    {
+      "_id": "c-spelling-nose",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "nose"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:n-N",
+        "gpc:exercise:o_e-OW",
+        "gpc:exercise:s-Z",
+        "concept:match:simple",
+        "concept:match:split_digraph"
+      ],
+      "meta": {
+        "sourceWord": "nose",
+        "generationReason": "spelling-word-nose"
       }
     },
     {
@@ -7776,6 +9070,28 @@
       }
     },
     {
+      "_id": "c-spelling-books",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "books"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:b-B",
+        "gpc:exercise:oo-UH",
+        "gpc:exercise:k-K",
+        "gpc:exercise:s-S",
+        "concept:match:simple",
+        "concept:vowel:teams"
+      ],
+      "meta": {
+        "sourceWord": "books",
+        "generationReason": "spelling-word-books"
+      }
+    },
+    {
       "_id": "c-spelling-nine",
       "questionType": "SpellingQuestion",
       "data": {
@@ -7813,6 +9129,29 @@
       "meta": {
         "sourceWord": "pop",
         "generationReason": "spelling-word-pop"
+      }
+    },
+    {
+      "_id": "c-spelling-stuck",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "stuck"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:s-S",
+        "gpc:exercise:t-T",
+        "gpc:exercise:u-AH",
+        "gpc:exercise:ck-K",
+        "concept:match:simple",
+        "concept:vowel:short",
+        "concept:consonant:doubled"
+      ],
+      "meta": {
+        "sourceWord": "stuck",
+        "generationReason": "spelling-word-stuck"
       }
     },
     {
@@ -7856,6 +9195,49 @@
       "meta": {
         "sourceWord": "cat",
         "generationReason": "spelling-word-cat"
+      }
+    },
+    {
+      "_id": "c-spelling-cry",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "cry"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:c-K",
+        "gpc:exercise:r-R",
+        "gpc:exercise:y-AY-final",
+        "concept:match:simple",
+        "concept:unassigned"
+      ],
+      "meta": {
+        "sourceWord": "cry",
+        "generationReason": "spelling-word-cry"
+      }
+    },
+    {
+      "_id": "c-spelling-film",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "film"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:f-F",
+        "gpc:exercise:i-IH",
+        "gpc:exercise:l-L",
+        "gpc:exercise:m-M",
+        "concept:match:simple",
+        "concept:vowel:short"
+      ],
+      "meta": {
+        "sourceWord": "film",
+        "generationReason": "spelling-word-film"
       }
     },
     {
@@ -8027,6 +9409,51 @@
       }
     },
     {
+      "_id": "c-spelling-grand",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "grand"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:g-G",
+        "gpc:exercise:r-R",
+        "gpc:exercise:a-AE",
+        "gpc:exercise:n-N",
+        "gpc:exercise:d-D",
+        "concept:match:simple",
+        "concept:vowel:short"
+      ],
+      "meta": {
+        "sourceWord": "grand",
+        "generationReason": "spelling-word-grand"
+      }
+    },
+    {
+      "_id": "c-spelling-doubt",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "doubt"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:d-D",
+        "gpc:exercise:ou-AW",
+        "gpc:exercise:bt-T",
+        "concept:match:simple",
+        "concept:vowel:teams",
+        "concept:match:silent"
+      ],
+      "meta": {
+        "sourceWord": "doubt",
+        "generationReason": "spelling-word-doubt"
+      }
+    },
+    {
       "_id": "c-spelling-race",
       "questionType": "SpellingQuestion",
       "data": {
@@ -8046,6 +9473,29 @@
       "meta": {
         "sourceWord": "race",
         "generationReason": "spelling-word-race"
+      }
+    },
+    {
+      "_id": "c-spelling-glass",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "glass"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:g-G",
+        "gpc:exercise:l-L",
+        "gpc:exercise:a-AE",
+        "gpc:exercise:ss-S",
+        "concept:match:simple",
+        "concept:vowel:short",
+        "concept:consonant:doubled"
+      ],
+      "meta": {
+        "sourceWord": "glass",
+        "generationReason": "spelling-word-glass"
       }
     },
     {
@@ -8133,6 +9583,49 @@
       }
     },
     {
+      "_id": "c-spelling-neck",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "neck"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:n-N",
+        "gpc:exercise:e-EH",
+        "gpc:exercise:ck-K",
+        "concept:match:simple",
+        "concept:vowel:short",
+        "concept:consonant:doubled"
+      ],
+      "meta": {
+        "sourceWord": "neck",
+        "generationReason": "spelling-word-neck"
+      }
+    },
+    {
+      "_id": "c-spelling-grow",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "grow"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:g-G",
+        "gpc:exercise:r-R",
+        "gpc:exercise:ow-OW",
+        "concept:match:simple",
+        "concept:vowel:teams"
+      ],
+      "meta": {
+        "sourceWord": "grow",
+        "generationReason": "spelling-word-grow"
+      }
+    },
+    {
       "_id": "c-spelling-wind",
       "questionType": "SpellingQuestion",
       "data": {
@@ -8170,6 +9663,29 @@
       "meta": {
         "sourceWord": "low",
         "generationReason": "spelling-word-low"
+      }
+    },
+    {
+      "_id": "c-spelling-bunch",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "bunch"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:b-B",
+        "gpc:exercise:u-AH",
+        "gpc:exercise:n-N",
+        "gpc:exercise:ch-CH",
+        "concept:match:simple",
+        "concept:vowel:short",
+        "concept:match:digraph"
+      ],
+      "meta": {
+        "sourceWord": "bunch",
+        "generationReason": "spelling-word-bunch"
       }
     },
     {
@@ -8383,6 +9899,28 @@
       }
     },
     {
+      "_id": "c-spelling-worst",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "worst"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:w-W",
+        "gpc:exercise:or-ER",
+        "gpc:exercise:s-S",
+        "gpc:exercise:t-T",
+        "concept:match:simple",
+        "concept:vowel:r_controlled"
+      ],
+      "meta": {
+        "sourceWord": "worst",
+        "generationReason": "spelling-word-worst"
+      }
+    },
+    {
       "_id": "c-spelling-track",
       "questionType": "SpellingQuestion",
       "data": {
@@ -8444,6 +9982,70 @@
       "meta": {
         "sourceWord": "burn",
         "generationReason": "spelling-word-burn"
+      }
+    },
+    {
+      "_id": "c-spelling-aunt",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "aunt"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:au-AE",
+        "gpc:exercise:n-N",
+        "gpc:exercise:t-T",
+        "concept:vowel:teams",
+        "concept:match:simple"
+      ],
+      "meta": {
+        "sourceWord": "aunt",
+        "generationReason": "spelling-word-aunt"
+      }
+    },
+    {
+      "_id": "c-spelling-raise",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "raise"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:r-R",
+        "gpc:exercise:ai-EY",
+        "gpc:exercise:s-Z",
+        "concept:match:simple",
+        "concept:vowel:teams"
+      ],
+      "meta": {
+        "sourceWord": "raise",
+        "generationReason": "spelling-word-raise"
+      }
+    },
+    {
+      "_id": "c-spelling-queen",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "queen"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:qu-K_W",
+        "gpc:exercise:ee-IY",
+        "gpc:exercise:n-N",
+        "concept:match:digraph",
+        "concept:vowel:teams",
+        "concept:match:simple"
+      ],
+      "meta": {
+        "sourceWord": "queen",
+        "generationReason": "spelling-word-queen"
       }
     },
     {
@@ -8512,6 +10114,28 @@
       }
     },
     {
+      "_id": "c-spelling-band",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "band"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:b-B",
+        "gpc:exercise:a-AE",
+        "gpc:exercise:n-N",
+        "gpc:exercise:d-D",
+        "concept:match:simple",
+        "concept:vowel:short"
+      ],
+      "meta": {
+        "sourceWord": "band",
+        "generationReason": "spelling-word-band"
+      }
+    },
+    {
       "_id": "c-spelling-code",
       "questionType": "SpellingQuestion",
       "data": {
@@ -8530,6 +10154,27 @@
       "meta": {
         "sourceWord": "code",
         "generationReason": "spelling-word-code"
+      }
+    },
+    {
+      "_id": "c-spelling-rose",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "rose"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:r-R",
+        "gpc:exercise:o_e-OW",
+        "gpc:exercise:s-Z",
+        "concept:match:simple",
+        "concept:match:split_digraph"
+      ],
+      "meta": {
+        "sourceWord": "rose",
+        "generationReason": "spelling-word-rose"
       }
     },
     {
@@ -8654,6 +10299,27 @@
       "meta": {
         "sourceWord": "keys",
         "generationReason": "spelling-word-keys"
+      }
+    },
+    {
+      "_id": "c-spelling-beg",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "beg"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:b-B",
+        "gpc:exercise:e-EH",
+        "gpc:exercise:g-G",
+        "concept:match:simple",
+        "concept:vowel:short"
+      ],
+      "meta": {
+        "sourceWord": "beg",
+        "generationReason": "spelling-word-beg"
       }
     },
     {
@@ -8827,6 +10493,28 @@
       }
     },
     {
+      "_id": "c-spelling-drug",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "drug"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:d-D",
+        "gpc:exercise:r-R",
+        "gpc:exercise:u-AH",
+        "gpc:exercise:g-G",
+        "concept:match:simple",
+        "concept:vowel:short"
+      ],
+      "meta": {
+        "sourceWord": "drug",
+        "generationReason": "spelling-word-drug"
+      }
+    },
+    {
       "_id": "c-spelling-cake",
       "questionType": "SpellingQuestion",
       "data": {
@@ -8845,6 +10533,26 @@
       "meta": {
         "sourceWord": "cake",
         "generationReason": "spelling-word-cake"
+      }
+    },
+    {
+      "_id": "c-spelling-due",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "due"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:d-D",
+        "gpc:exercise:ue-UW",
+        "concept:match:simple",
+        "concept:vowel:teams"
+      ],
+      "meta": {
+        "sourceWord": "due",
+        "generationReason": "spelling-word-due"
       }
     },
     {
@@ -8954,6 +10662,27 @@
       }
     },
     {
+      "_id": "c-spelling-main",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "main"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:m-M",
+        "gpc:exercise:ai-EY",
+        "gpc:exercise:n-N",
+        "concept:match:simple",
+        "concept:vowel:teams"
+      ],
+      "meta": {
+        "sourceWord": "main",
+        "generationReason": "spelling-word-main"
+      }
+    },
+    {
       "_id": "c-spelling-feed",
       "questionType": "SpellingQuestion",
       "data": {
@@ -8972,6 +10701,28 @@
       "meta": {
         "sourceWord": "feed",
         "generationReason": "spelling-word-feed"
+      }
+    },
+    {
+      "_id": "c-spelling-shame",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "shame"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:sh-SH",
+        "gpc:exercise:a_e-EY",
+        "gpc:exercise:m-M",
+        "concept:match:digraph",
+        "concept:match:split_digraph",
+        "concept:match:simple"
+      ],
+      "meta": {
+        "sourceWord": "shame",
+        "generationReason": "spelling-word-shame"
       }
     },
     {
@@ -9146,6 +10897,28 @@
       }
     },
     {
+      "_id": "c-spelling-hill",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "hill"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:h-HH",
+        "gpc:exercise:i-IH",
+        "gpc:exercise:ll-L",
+        "concept:match:simple",
+        "concept:vowel:short",
+        "concept:consonant:doubled"
+      ],
+      "meta": {
+        "sourceWord": "hill",
+        "generationReason": "spelling-word-hill"
+      }
+    },
+    {
       "_id": "c-spelling-fake",
       "questionType": "SpellingQuestion",
       "data": {
@@ -9251,6 +11024,30 @@
       }
     },
     {
+      "_id": "c-spelling-brings",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "brings"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:b-B",
+        "gpc:exercise:r-R",
+        "gpc:exercise:i-IH",
+        "gpc:exercise:ng-NG",
+        "gpc:exercise:s-Z",
+        "concept:match:simple",
+        "concept:vowel:short",
+        "concept:match:digraph"
+      ],
+      "meta": {
+        "sourceWord": "brings",
+        "generationReason": "spelling-word-brings"
+      }
+    },
+    {
       "_id": "c-spelling-buck",
       "questionType": "SpellingQuestion",
       "data": {
@@ -9291,6 +11088,27 @@
       "meta": {
         "sourceWord": "lane",
         "generationReason": "spelling-word-lane"
+      }
+    },
+    {
+      "_id": "c-spelling-jerk",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "jerk"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:j-JH",
+        "gpc:exercise:er-ER",
+        "gpc:exercise:k-K",
+        "concept:match:simple",
+        "concept:vowel:r_controlled"
+      ],
+      "meta": {
+        "sourceWord": "jerk",
+        "generationReason": "spelling-word-jerk"
       }
     },
     {
@@ -9399,6 +11217,28 @@
       }
     },
     {
+      "_id": "c-spelling-streets",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "streets"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:s-S",
+        "gpc:exercise:t-T",
+        "gpc:exercise:r-R",
+        "gpc:exercise:ee-IY",
+        "concept:match:simple",
+        "concept:vowel:teams"
+      ],
+      "meta": {
+        "sourceWord": "streets",
+        "generationReason": "spelling-word-streets"
+      }
+    },
+    {
       "_id": "c-spelling-matt",
       "questionType": "SpellingQuestion",
       "data": {
@@ -9443,6 +11283,28 @@
       }
     },
     {
+      "_id": "c-spelling-bath",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "bath"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:b-B",
+        "gpc:exercise:a-AE",
+        "gpc:exercise:th-TH",
+        "concept:match:simple",
+        "concept:vowel:short",
+        "concept:match:digraph"
+      ],
+      "meta": {
+        "sourceWord": "bath",
+        "generationReason": "spelling-word-bath"
+      }
+    },
+    {
       "_id": "c-spelling-shape",
       "questionType": "SpellingQuestion",
       "data": {
@@ -9484,6 +11346,26 @@
       "meta": {
         "sourceWord": "shock",
         "generationReason": "spelling-word-shock"
+      }
+    },
+    {
+      "_id": "c-spelling-pie",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "pie"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:p-P",
+        "gpc:exercise:ie-AY",
+        "concept:match:simple",
+        "concept:vowel:teams"
+      ],
+      "meta": {
+        "sourceWord": "pie",
+        "generationReason": "spelling-word-pie"
       }
     },
     {
@@ -9698,6 +11580,28 @@
       "meta": {
         "sourceWord": "knees",
         "generationReason": "spelling-word-knees"
+      }
+    },
+    {
+      "_id": "c-spelling-golf",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "golf"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:g-G",
+        "gpc:exercise:o-AA",
+        "gpc:exercise:l-L",
+        "gpc:exercise:f-F",
+        "concept:match:simple",
+        "concept:vowel:short"
+      ],
+      "meta": {
+        "sourceWord": "golf",
+        "generationReason": "spelling-word-golf"
       }
     },
     {
@@ -9996,6 +11900,52 @@
       }
     },
     {
+      "_id": "c-spelling-chuck",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "chuck"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:ch-CH",
+        "gpc:exercise:u-AH",
+        "gpc:exercise:ck-K",
+        "concept:match:digraph",
+        "concept:vowel:short",
+        "concept:consonant:doubled"
+      ],
+      "meta": {
+        "sourceWord": "chuck",
+        "generationReason": "spelling-word-chuck"
+      }
+    },
+    {
+      "_id": "c-spelling-stands",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "stands"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:s-S",
+        "gpc:exercise:t-T",
+        "gpc:exercise:a-AE",
+        "gpc:exercise:n-N",
+        "gpc:exercise:d-D",
+        "gpc:exercise:s-Z",
+        "concept:match:simple",
+        "concept:vowel:short"
+      ],
+      "meta": {
+        "sourceWord": "stands",
+        "generationReason": "spelling-word-stands"
+      }
+    },
+    {
       "_id": "c-spelling-route",
       "questionType": "SpellingQuestion",
       "data": {
@@ -10014,6 +11964,27 @@
       "meta": {
         "sourceWord": "route",
         "generationReason": "spelling-word-route"
+      }
+    },
+    {
+      "_id": "c-spelling-wave",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "wave"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:w-W",
+        "gpc:exercise:a_e-EY",
+        "gpc:exercise:v-V",
+        "concept:match:simple",
+        "concept:match:split_digraph"
+      ],
+      "meta": {
+        "sourceWord": "wave",
+        "generationReason": "spelling-word-wave"
       }
     },
     {
@@ -10271,6 +12242,27 @@
       }
     },
     {
+      "_id": "c-spelling-rip",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "rip"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:r-R",
+        "gpc:exercise:i-IH",
+        "gpc:exercise:p-P",
+        "concept:match:simple",
+        "concept:vowel:short"
+      ],
+      "meta": {
+        "sourceWord": "rip",
+        "generationReason": "spelling-word-rip"
+      }
+    },
+    {
       "_id": "c-spelling-zone",
       "questionType": "SpellingQuestion",
       "data": {
@@ -10289,6 +12281,28 @@
       "meta": {
         "sourceWord": "zone",
         "generationReason": "spelling-word-zone"
+      }
+    },
+    {
+      "_id": "c-spelling-bang",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "bang"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:b-B",
+        "gpc:exercise:a-AE",
+        "gpc:exercise:ng-NG",
+        "concept:match:simple",
+        "concept:vowel:short",
+        "concept:match:digraph"
+      ],
+      "meta": {
+        "sourceWord": "bang",
+        "generationReason": "spelling-word-bang"
       }
     },
     {
@@ -10948,6 +12962,27 @@
       "meta": {
         "sourceWord": "log",
         "generationReason": "spelling-word-log"
+      }
+    },
+    {
+      "_id": "c-spelling-hid",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "hid"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:h-HH",
+        "gpc:exercise:i-IH",
+        "gpc:exercise:d-D",
+        "concept:match:simple",
+        "concept:vowel:short"
+      ],
+      "meta": {
+        "sourceWord": "hid",
+        "generationReason": "spelling-word-hid"
       }
     },
     {
@@ -11652,6 +13687,28 @@
       }
     },
     {
+      "_id": "c-spelling-lace",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "lace"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:l-L",
+        "gpc:exercise:a_e-EY",
+        "gpc:exercise:c-S-soft",
+        "concept:match:simple",
+        "concept:match:split_digraph",
+        "concept:consonant:soft"
+      ],
+      "meta": {
+        "sourceWord": "lace",
+        "generationReason": "spelling-word-lace"
+      }
+    },
+    {
       "_id": "c-spelling-mat",
       "questionType": "SpellingQuestion",
       "data": {
@@ -11862,6 +13919,27 @@
       }
     },
     {
+      "_id": "c-spelling-jug",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "jug"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:j-JH",
+        "gpc:exercise:u-AH",
+        "gpc:exercise:g-G",
+        "concept:match:simple",
+        "concept:vowel:short"
+      ],
+      "meta": {
+        "sourceWord": "jug",
+        "generationReason": "spelling-word-jug"
+      }
+    },
+    {
       "_id": "c-spelling-wick",
       "questionType": "SpellingQuestion",
       "data": {
@@ -11986,6 +14064,48 @@
       "meta": {
         "sourceWord": "dire",
         "generationReason": "spelling-word-dire"
+      }
+    },
+    {
+      "_id": "c-spelling-tee",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "tee"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:t-T",
+        "gpc:exercise:ee-IY",
+        "concept:match:simple",
+        "concept:vowel:teams"
+      ],
+      "meta": {
+        "sourceWord": "tee",
+        "generationReason": "spelling-word-tee"
+      }
+    },
+    {
+      "_id": "c-spelling-lice",
+      "questionType": "SpellingQuestion",
+      "data": {
+        "word": "lice"
+      },
+      "tags": [
+        "ui:spelling",
+        "concept:skill:blending",
+        "concept:skill:segmenting",
+        "gpc:exercise:l-L",
+        "gpc:exercise:i_e-AY",
+        "gpc:exercise:c-S-soft",
+        "concept:match:simple",
+        "concept:match:split_digraph",
+        "concept:consonant:soft"
+      ],
+      "meta": {
+        "sourceWord": "lice",
+        "generationReason": "spelling-word-lice"
       }
     },
     {

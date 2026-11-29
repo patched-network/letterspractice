@@ -9,9 +9,9 @@
 
 | State | GPCs | exercise cards | intro cards |
 |---|--:|--:|--:|
-| Active lessons | 109 | 3981 | 55 |
-| Deferred lessons | 108 | 1265 | 2 |
-| Unassigned (parked) | 22 | 104 | 0 |
+| Active lessons | 109 | 4223 | 55 |
+| Deferred lessons | 108 | 1311 | 2 |
+| Unassigned (parked) | 22 | 111 | 0 |
 | Analysis-only (not carded) | 7 | 0 | 0 |
 | **Total** | **246** | — | — |
 
@@ -158,50 +158,50 @@ until released — pedagogically correct (D3/D4/D7).
 
 | GPC | g→p | concept tag(s) | lesson (status) | ex | intro | audio |
 |---|---|---|---|--:|--:|--:|
-| `GPC-ch-CH` | ch→CH | concept:match:digraph | digraphs (active) | 95 | 1 | 22/194 |
+| `GPC-ch-CH` | ch→CH | concept:match:digraph | digraphs (active) | 99 | 1 | 22/194 |
 | `GPC-ch-K` | ch→K | concept:match:digraph | digraphs (active) | 0 | 0 | 0/18 |
 | `GPC-ch-SH` | ch→SH | concept:match:digraph | digraphs (active) | 0 | 0 | 0/8 |
 | `GPC-ng-N_G` | ng→N G | concept:match:digraph | digraphs (active) | 0 | 0 | — |
 | `GPC-ng-N_JH` | ng→N JH | concept:match:digraph | digraphs (active) | 0 | 0 | 1/18 |
-| `GPC-ng-NG` | ng→NG | concept:match:digraph | digraphs (active) | 69 | 1 | 14/125 |
-| `GPC-nk-NG_K` ·fact | nk→NG K | concept:match:digraph | digraphs (active) | 23 | 0 | 5/114 |
+| `GPC-ng-NG` | ng→NG | concept:match:digraph | digraphs (active) | 71 | 1 | 14/125 |
+| `GPC-nk-NG_K` ·fact | nk→NG K | concept:match:digraph | digraphs (active) | 24 | 0 | 5/114 |
 | `GPC-ph-F` | ph→F | concept:match:digraph | digraphs (active) | 6 | 1 | 1/17 |
-| `GPC-qu-K_W` | qu→K W | concept:match:digraph | digraphs (active) | 16 | 1 | 3/67 |
-| `GPC-sh-SH` | sh→SH | concept:match:digraph | digraphs (active) | 104 | 1 | 20/199 |
+| `GPC-qu-K_W` | qu→K W | concept:match:digraph | digraphs (active) | 17 | 1 | 3/67 |
+| `GPC-sh-SH` | sh→SH | concept:match:digraph | digraphs (active) | 107 | 1 | 20/199 |
 | `GPC-th-DH` | th→DH | concept:match:digraph | digraphs (active) | 38 | 1 | 7/31 |
-| `GPC-th-TH` | th→TH | concept:match:digraph | digraphs (active) | 58 | 1 | 13/152 |
+| `GPC-th-TH` | th→TH | concept:match:digraph | digraphs (active) | 60 | 1 | 13/152 |
 | `GPC-wh-HH_W` | wh→HH W | concept:match:digraph | digraphs (active) | 0 | 0 | — |
 | `GPC-e-IY-final` | e→IY | concept:vowel:final_open | final-open-vowels (active) | 17 | 0 | 5/10 |
 | `GPC-i-AY-final` | i→AY | concept:vowel:final_open | final-open-vowels (active) | 3 | 0 | 1/9 |
 | `GPC-o-OW-final` | o→OW | concept:vowel:final_open | final-open-vowels (active) | 13 | 0 | 4/26 |
-| `GPC-a-AE` | a→AE | concept:vowel:short | hello-world (active) | 193 | 1 | 68/652 |
+| `GPC-a-AE` | a→AE | concept:vowel:short | hello-world (active) | 205 | 1 | 68/652 |
 | `GPC-a-AH` | a→AH | concept:vowel:short | hello-world (active) | 0 | 0 | 0/2 |
-| `GPC-b-B` | b→B | concept:match:simple | hello-world (active) | 135 | 1 | 51/638 |
-| `GPC-c-K` | c→K | concept:match:simple | hello-world (active) | 86 | 1 | 31/426 |
-| `GPC-d-D` | d→D | concept:match:simple | hello-world (active) | 211 | 1 | 83/775 |
-| `GPC-e-EH` | e→EH | concept:vowel:short | hello-world (active) | 126 | 1 | 47/469 |
+| `GPC-b-B` | b→B | concept:match:simple | hello-world (active) | 144 | 1 | 51/638 |
+| `GPC-c-K` | c→K | concept:match:simple | hello-world (active) | 91 | 1 | 31/426 |
+| `GPC-d-D` | d→D | concept:match:simple | hello-world (active) | 226 | 1 | 83/775 |
+| `GPC-e-EH` | e→EH | concept:vowel:short | hello-world (active) | 130 | 1 | 47/469 |
 | `GPC-e-IH` | e→IH | concept:vowel:short | hello-world (active) | 0 | 0 | 0/3 |
-| `GPC-f-F` | f→F | concept:match:simple | hello-world (active) | 121 | 1 | 46/452 |
-| `GPC-g-G` | g→G | concept:match:simple | hello-world (active) | 89 | 1 | 31/412 |
-| `GPC-h-HH` | h→HH | concept:match:simple | hello-world (active) | 109 | 1 | 40/254 |
-| `GPC-i-IH` | i→IH | concept:vowel:short | hello-world (active) | 186 | 1 | 69/677 |
-| `GPC-j-JH` | j→JH | concept:match:simple | hello-world (active) | 10 | 1 | 3/97 |
-| `GPC-k-K` | k→K | concept:match:simple | hello-world (active) | 77 | 1 | 29/378 |
-| `GPC-l-L` | l→L | concept:match:simple | hello-world (active) | 157 | 1 | 64/1099 |
-| `GPC-m-M` | m→M | concept:match:simple | hello-world (active) | 147 | 1 | 52/634 |
-| `GPC-n-N` | n→N | concept:match:simple | hello-world (active) | 226 | 1 | 90/882 |
-| `GPC-o-AA` | o→AA | concept:vowel:short | hello-world (active) | 88 | 1 | 30/329 |
+| `GPC-f-F` | f→F | concept:match:simple | hello-world (active) | 127 | 1 | 46/452 |
+| `GPC-g-G` | g→G | concept:match:simple | hello-world (active) | 98 | 1 | 31/412 |
+| `GPC-h-HH` | h→HH | concept:match:simple | hello-world (active) | 111 | 1 | 40/254 |
+| `GPC-i-IH` | i→IH | concept:vowel:short | hello-world (active) | 195 | 1 | 69/677 |
+| `GPC-j-JH` | j→JH | concept:match:simple | hello-world (active) | 15 | 1 | 3/97 |
+| `GPC-k-K` | k→K | concept:match:simple | hello-world (active) | 81 | 1 | 29/378 |
+| `GPC-l-L` | l→L | concept:match:simple | hello-world (active) | 173 | 1 | 64/1099 |
+| `GPC-m-M` | m→M | concept:match:simple | hello-world (active) | 152 | 1 | 52/634 |
+| `GPC-n-N` | n→N | concept:match:simple | hello-world (active) | 243 | 1 | 90/882 |
+| `GPC-o-AA` | o→AA | concept:vowel:short | hello-world (active) | 90 | 1 | 30/329 |
 | `GPC-o-AH` | o→AH | concept:vowel:short | hello-world (active) | 0 | 0 | 0/6 |
 | `GPC-o-AO` | o→AO | concept:vowel:short | hello-world (active) | 22 | 1 | 9/87 |
-| `GPC-p-P` | p→P | concept:match:simple | hello-world (active) | 160 | 1 | 63/868 |
+| `GPC-p-P` | p→P | concept:match:simple | hello-world (active) | 172 | 1 | 63/868 |
 | `GPC-q-K` | q→K | concept:match:simple | hello-world (active) | 0 | 0 | 0/2 |
-| `GPC-r-R` | r→R | concept:match:simple | hello-world (active) | 128 | 1 | 51/969 |
-| `GPC-s-S` | s→S | concept:match:simple | hello-world (active) | 190 | 1 | 79/1775 |
-| `GPC-s-Z` | s→Z | concept:match:simple | hello-world (active) | 48 | 0 | 21/891 |
-| `GPC-t-T` | t→T | concept:match:simple | hello-world (active) | 373 | 1 | 159/1419 |
-| `GPC-u-AH` | u→AH | concept:vowel:short | hello-world (active) | 104 | 1 | 38/445 |
-| `GPC-v-V` | v→V | concept:match:simple | hello-world (active) | 22 | 1 | 6/146 |
-| `GPC-w-W` | w→W | concept:match:simple | hello-world (active) | 100 | 1 | 36/254 |
+| `GPC-r-R` | r→R | concept:match:simple | hello-world (active) | 142 | 1 | 51/969 |
+| `GPC-s-S` | s→S | concept:match:simple | hello-world (active) | 205 | 1 | 79/1775 |
+| `GPC-s-Z` | s→Z | concept:match:simple | hello-world (active) | 55 | 0 | 21/891 |
+| `GPC-t-T` | t→T | concept:match:simple | hello-world (active) | 390 | 1 | 159/1419 |
+| `GPC-u-AH` | u→AH | concept:vowel:short | hello-world (active) | 113 | 1 | 38/445 |
+| `GPC-v-V` | v→V | concept:match:simple | hello-world (active) | 24 | 1 | 6/146 |
+| `GPC-w-W` | w→W | concept:match:simple | hello-world (active) | 103 | 1 | 36/254 |
 | `GPC-x-G_Z` | x→G Z | concept:match:simple | hello-world (active) | 0 | 0 | — |
 | `GPC-x-K_S` | x→K S | concept:match:simple | hello-world (active) | 18 | 1 | 6/50 |
 | `GPC-x-Z` | x→Z | concept:match:simple | hello-world (active) | 0 | 0 | — |
@@ -212,59 +212,59 @@ until released — pedagogically correct (D3/D4/D7).
 | `GPC-WORD-are` | are→AA R | concept:match:whole_word | sight-words (active) | 3 | 1 | 1/1 |
 | `GPC-WORD-been` | been→B IH N | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
 | `GPC-WORD-buy` | buy→B AY | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
-| `GPC-WORD-come` | come→K AH M | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
+| `GPC-WORD-come` | come→K AH M | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
 | `GPC-WORD-could` | could→K UH D | concept:match:whole_word | sight-words (active) | 3 | 1 | 1/1 |
-| `GPC-WORD-do` | do→D UW | concept:match:whole_word | sight-words (active) | 3 | 1 | 1/1 |
+| `GPC-WORD-do` | do→D UW | concept:match:whole_word | sight-words (active) | 2 | 1 | 1/1 |
 | `GPC-WORD-does` | does→D AH Z | concept:match:whole_word | sight-words (active) | 4 | 1 | 1/1 |
-| `GPC-WORD-done` | done→D AH N | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
-| `GPC-WORD-eight` | eight→EY T | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
+| `GPC-WORD-done` | done→D AH N | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
+| `GPC-WORD-eight` | eight→EY T | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
 | `GPC-WORD-eye` | eye→AY | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
-| `GPC-WORD-eyes` | eyes→AY Z | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
+| `GPC-WORD-eyes` | eyes→AY Z | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
 | `GPC-WORD-four` | four→F AO R | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
 | `GPC-WORD-friend` | friend→F R EH N D | concept:match:whole_word | sight-words (active) | 2 | 1 | 1/1 |
-| `GPC-WORD-from` | from→F R AH M | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
-| `GPC-WORD-give` | give→G IH V | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
-| `GPC-WORD-half` | half→HH AE F | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
+| `GPC-WORD-from` | from→F R AH M | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
+| `GPC-WORD-give` | give→G IH V | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
+| `GPC-WORD-half` | half→HH AE F | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
 | `GPC-WORD-have` | have→HH AE V | concept:match:whole_word | sight-words (active) | 1 | 1 | 1/1 |
-| `GPC-WORD-heart` | heart→HH AA R T | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
+| `GPC-WORD-heart` | heart→HH AA R T | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
 | `GPC-WORD-live` | live→L IH V | concept:match:whole_word | sight-words (active) | 1 | 1 | 1/1 |
-| `GPC-WORD-love` | love→L AH V | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
+| `GPC-WORD-love` | love→L AH V | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
 | `GPC-WORD-many` | many→M EH N IY | concept:match:whole_word | sight-words (active) | 0 | 0 | — |
-| `GPC-WORD-move` | move→M UW V | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
-| `GPC-WORD-my` | my→M AY | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
-| `GPC-WORD-none` | none→N AH N | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
+| `GPC-WORD-move` | move→M UW V | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
+| `GPC-WORD-my` | my→M AY | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
+| `GPC-WORD-none` | none→N AH N | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
 | `GPC-WORD-of` | of→AH V | concept:match:whole_word | sight-words (active) | 5 | 1 | 1/1 |
-| `GPC-WORD-oh` | oh→OW | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
-| `GPC-WORD-once` | once→W AH N S | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
+| `GPC-WORD-oh` | oh→OW | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
+| `GPC-WORD-once` | once→W AH N S | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
 | `GPC-WORD-one` | one→W AH N | concept:match:whole_word | sight-words (active) | 4 | 1 | 1/1 |
 | `GPC-WORD-only` | only→OW N L IY | concept:match:whole_word | sight-words (active) | 0 | 0 | — |
 | `GPC-WORD-other` | other→AH DH ER | concept:match:whole_word | sight-words (active) | 0 | 0 | — |
 | `GPC-WORD-said` | said→S EH D | concept:match:whole_word | sight-words (active) | 3 | 1 | 1/1 |
-| `GPC-WORD-says` | says→S EH Z | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
+| `GPC-WORD-says` | says→S EH Z | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
 | `GPC-WORD-should` | should→SH UH D | concept:match:whole_word | sight-words (active) | 2 | 1 | 1/1 |
-| `GPC-WORD-some` | some→S AH M | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
+| `GPC-WORD-some` | some→S AH M | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
 | `GPC-WORD-son` | son→S AH N | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
-| `GPC-WORD-sure` | sure→SH UH R | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
+| `GPC-WORD-sure` | sure→SH UH R | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
 | `GPC-WORD-the` | the→DH AH | concept:match:whole_word | sight-words (active) | 2 | 1 | 1/1 |
 | `GPC-WORD-their` | their→DH EH R | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
 | `GPC-WORD-there` | there→DH EH R | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
-| `GPC-WORD-they` | they→DH EY | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
+| `GPC-WORD-they` | they→DH EY | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
 | `GPC-WORD-to` | to→T UW | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
 | `GPC-WORD-two` | two→T UW | concept:match:whole_word | sight-words (active) | 2 | 1 | 1/1 |
 | `GPC-WORD-was` | was→W AH Z | concept:match:whole_word | sight-words (active) | 3 | 1 | 1/1 |
-| `GPC-WORD-were` | were→W ER | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
-| `GPC-WORD-what` | what→W AH T | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
+| `GPC-WORD-were` | were→W ER | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
+| `GPC-WORD-what` | what→W AH T | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
 | `GPC-WORD-where` | where→W EH R | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
 | `GPC-WORD-who` | who→HH UW | concept:match:whole_word | sight-words (active) | 5 | 1 | 1/1 |
 | `GPC-WORD-whole` | whole→HH OW L | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
 | `GPC-WORD-won` | won→W AH N | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
 | `GPC-WORD-would` | would→W UH D | concept:match:whole_word | sight-words (active) | 3 | 1 | 1/1 |
 | `GPC-WORD-you` | you→Y UW | concept:match:whole_word | sight-words (active) | 3 | 1 | 1/1 |
-| `GPC-WORD-your` | your→Y AO R | concept:match:whole_word | sight-words (active) | 0 | 0 | 0/1 |
-| `GPC-a_e-EY` | a_e→EY | concept:match:split_digraph | split-digraphs (active) | 115 | 1 | 35/187 |
-| `GPC-e_e-IY` | e_e→IY | concept:match:split_digraph | split-digraphs (active) | 16 | 1 | 4/23 |
-| `GPC-i_e-AY` | i_e→AY | concept:match:split_digraph | split-digraphs (active) | 104 | 1 | 29/147 |
-| `GPC-o_e-OW` | o_e→OW | concept:match:split_digraph | split-digraphs (active) | 79 | 1 | 21/110 |
+| `GPC-WORD-your` | your→Y AO R | concept:match:whole_word | sight-words (active) | 1 | 0 | 0/1 |
+| `GPC-a_e-EY` | a_e→EY | concept:match:split_digraph | split-digraphs (active) | 119 | 1 | 35/187 |
+| `GPC-e_e-IY` | e_e→IY | concept:match:split_digraph | split-digraphs (active) | 17 | 1 | 4/23 |
+| `GPC-i_e-AY` | i_e→AY | concept:match:split_digraph | split-digraphs (active) | 106 | 1 | 29/147 |
+| `GPC-o_e-OW` | o_e→OW | concept:match:split_digraph | split-digraphs (active) | 82 | 1 | 21/110 |
 | `GPC-u_e-UW` | u_e→UW | concept:match:split_digraph | split-digraphs (active) | 16 | 1 | 4/38 |
 | `GPC-u_e-Y_UW` | u_e→Y UW | concept:match:split_digraph | split-digraphs (active) | 0 | 0 | — |
 
@@ -275,16 +275,16 @@ until released — pedagogically correct (D3/D4/D7).
 | `GPC-bb-B` | bb→B | concept:consonant:doubled | doubled-consonants (deferred) | 0 | 0 | 0/7 |
 | `GPC-cc-K` | cc→K | concept:consonant:doubled | doubled-consonants (deferred) | 0 | 0 | — |
 | `GPC-cc-K_S` | cc→K S | concept:consonant:doubled | doubled-consonants (deferred) | 0 | 0 | — |
-| `GPC-ck-K` | ck→K | concept:consonant:doubled | doubled-consonants (deferred) | 123 | 1 | 26/184 |
+| `GPC-ck-K` | ck→K | concept:consonant:doubled | doubled-consonants (deferred) | 127 | 1 | 26/184 |
 | `GPC-dd-D` | dd→D | concept:consonant:doubled | doubled-consonants (deferred) | 5 | 0 | 1/9 |
 | `GPC-ff-F` | ff→F | concept:consonant:doubled | doubled-consonants (deferred) | 13 | 0 | 3/54 |
 | `GPC-gg-G` | gg→G | concept:consonant:doubled | doubled-consonants (deferred) | 0 | 0 | 0/3 |
-| `GPC-ll-L` | ll→L | concept:consonant:doubled | doubled-consonants (deferred) | 44 | 0 | 9/116 |
+| `GPC-ll-L` | ll→L | concept:consonant:doubled | doubled-consonants (deferred) | 48 | 0 | 9/116 |
 | `GPC-mm-M` | mm→M | concept:consonant:doubled | doubled-consonants (deferred) | 0 | 0 | 0/7 |
 | `GPC-nn-N` | nn→N | concept:consonant:doubled | doubled-consonants (deferred) | 0 | 0 | 0/17 |
 | `GPC-pp-P` | pp→P | concept:consonant:doubled | doubled-consonants (deferred) | 0 | 0 | 0/8 |
 | `GPC-rr-R` | rr→R | concept:consonant:doubled | doubled-consonants (deferred) | 0 | 0 | 0/4 |
-| `GPC-ss-S` | ss→S | concept:consonant:doubled | doubled-consonants (deferred) | 34 | 0 | 7/68 |
+| `GPC-ss-S` | ss→S | concept:consonant:doubled | doubled-consonants (deferred) | 36 | 0 | 7/68 |
 | `GPC-tt-T` | tt→T | concept:consonant:doubled | doubled-consonants (deferred) | 10 | 0 | 2/19 |
 | `GPC-zz-T_S` | zz→T S | concept:consonant:doubled | doubled-consonants (deferred) | 0 | 0 | — |
 | `GPC-zz-Z` | zz→Z | concept:consonant:doubled | doubled-consonants (deferred) | 5 | 0 | 1/5 |
@@ -301,8 +301,8 @@ until released — pedagogically correct (D3/D4/D7).
 | `GPC-are-EH_R` | are→EH R | concept:vowel:r_controlled | r-controlled (deferred) | 18 | 0 | 3/48 |
 | `GPC-ear-EH_R` | ear→EH R | concept:vowel:r_controlled | r-controlled (deferred) | 0 | 0 | 3/10 |
 | `GPC-ear-ER` | ear→ER | concept:vowel:r_controlled | r-controlled (deferred) | 16 | 0 | 3/19 |
-| `GPC-ear-IH_R` | ear→IH R | concept:vowel:r_controlled | r-controlled (deferred) | 29 | 0 | 5/25 |
-| `GPC-er-ER` | er→ER | concept:vowel:r_controlled | r-controlled (deferred) | 7 | 0 | 1/78 |
+| `GPC-ear-IH_R` | ear→IH R | concept:vowel:r_controlled | r-controlled (deferred) | 30 | 0 | 5/25 |
+| `GPC-er-ER` | er→ER | concept:vowel:r_controlled | r-controlled (deferred) | 8 | 0 | 1/78 |
 | `GPC-ir-ER` | ir→ER | concept:vowel:r_controlled | r-controlled (deferred) | 18 | 0 | 4/59 |
 | `GPC-ire-AY_ER` | ire→AY ER | concept:vowel:r_controlled | r-controlled (deferred) | 0 | 0 | — |
 | `GPC-ire-AY_R` | ire→AY R | concept:vowel:r_controlled | r-controlled (deferred) | 0 | 0 | 0/3 |
@@ -310,7 +310,7 @@ until released — pedagogically correct (D3/D4/D7).
 | `GPC-oor-AO_R` | oor→AO R | concept:vowel:r_controlled | r-controlled (deferred) | 11 | 0 | 2/4 |
 | `GPC-oor-UH_R` | oor→UH R | concept:vowel:r_controlled | r-controlled (deferred) | 0 | 0 | 0/6 |
 | `GPC-or-AO_R` | or→AO R | concept:vowel:r_controlled | r-controlled (deferred) | 0 | 0 | 6/97 |
-| `GPC-or-ER` | or→ER | concept:vowel:r_controlled | r-controlled (deferred) | 19 | 0 | 4/13 |
+| `GPC-or-ER` | or→ER | concept:vowel:r_controlled | r-controlled (deferred) | 21 | 0 | 4/13 |
 | `GPC-ore-AO_R` | ore→AO R | concept:vowel:r_controlled | r-controlled (deferred) | 24 | 0 | 4/34 |
 | `GPC-our-AO_R` | our→AO R | concept:vowel:r_controlled | r-controlled (deferred) | 12 | 0 | 2/16 |
 | `GPC-our-AW_R` | our→AW R | concept:vowel:r_controlled | r-controlled (deferred) | 0 | 0 | 0/1 |
@@ -319,25 +319,25 @@ until released — pedagogically correct (D3/D4/D7).
 | `GPC-ure-ER` | ure→ER | concept:vowel:r_controlled | r-controlled (deferred) | 0 | 0 | — |
 | `GPC-ure-UH_R` | ure→UH R | concept:vowel:r_controlled | r-controlled (deferred) | 0 | 0 | 0/3 |
 | `GPC-ure-Y_UH_R` | ure→Y UH R | concept:vowel:r_controlled | r-controlled (deferred) | 6 | 0 | 1/4 |
-| `GPC-bt-T` | bt→T | concept:match:silent | silent-letters (deferred) | 0 | 0 | 0/4 |
+| `GPC-bt-T` | bt→T | concept:match:silent | silent-letters (deferred) | 1 | 0 | 0/4 |
 | `GPC-gh-` | gh→∅ | concept:match:silent | silent-letters (deferred) | 1 | 0 | 1/6 |
 | `GPC-gh-F` | gh→F | concept:match:silent | silent-letters (deferred) | 0 | 0 | — |
 | `GPC-gn-N-initial` | gn→N | concept:match:silent | silent-letters (deferred) | 0 | 0 | 0/6 |
 | `GPC-gu-G` | gu→G | concept:match:silent | silent-letters (deferred) | 10 | 0 | 3/12 |
-| `GPC-kn-N-initial` | kn→N | concept:match:silent | silent-letters (deferred) | 27 | 0 | 6/29 |
+| `GPC-kn-N-initial` | kn→N | concept:match:silent | silent-letters (deferred) | 28 | 0 | 6/29 |
 | `GPC-mb-M` | mb→M | concept:match:silent | silent-letters (deferred) | 0 | 0 | 0/16 |
 | `GPC-mn-M` | mn→M | concept:match:silent | silent-letters (deferred) | 0 | 0 | 0/2 |
 | `GPC-pn-N-initial` | pn→N | concept:match:silent | silent-letters (deferred) | 0 | 0 | — |
 | `GPC-ps-S-initial` | ps→S | concept:match:silent | silent-letters (deferred) | 0 | 0 | 0/3 |
 | `GPC-rh-R-initial` | rh→R | concept:match:silent | silent-letters (deferred) | 0 | 0 | 0/2 |
-| `GPC-sc-S` | sc→S | concept:match:silent | silent-letters (deferred) | 0 | 0 | 0/4 |
+| `GPC-sc-S` | sc→S | concept:match:silent | silent-letters (deferred) | 1 | 0 | 0/4 |
 | `GPC-wh-W` | wh→W | concept:match:silent | silent-letters (deferred) | 32 | 1 | 6/39 |
 | `GPC-wr-R-initial` | wr→R | concept:match:silent | silent-letters (deferred) | 15 | 0 | 3/30 |
-| `GPC-c-S-soft` | c→S | concept:consonant:soft | soft-consonants (deferred) | 27 | 0 | 11/91 |
+| `GPC-c-S-soft` | c→S | concept:consonant:soft | soft-consonants (deferred) | 31 | 0 | 11/91 |
 | `GPC-g-JH-soft` | g→JH | concept:consonant:soft | soft-consonants (deferred) | 9 | 0 | 4/50 |
 | `GPC-ai-EH` | ai→EH | concept:vowel:teams | vowel-teams (deferred) | 0 | 0 | — |
-| `GPC-ai-EY` | ai→EY | concept:vowel:teams | vowel-teams (deferred) | 16 | 0 | 3/132 |
-| `GPC-au-AE` | au→AE | concept:vowel:teams | vowel-teams (deferred) | 0 | 0 | 0/2 |
+| `GPC-ai-EY` | ai→EY | concept:vowel:teams | vowel-teams (deferred) | 20 | 0 | 3/132 |
+| `GPC-au-AE` | au→AE | concept:vowel:teams | vowel-teams (deferred) | 1 | 0 | 0/2 |
 | `GPC-au-AO` | au→AO | concept:vowel:teams | vowel-teams (deferred) | 8 | 0 | 2/43 |
 | `GPC-augh-AE_F` | augh→AE F | concept:vowel:teams | vowel-teams (deferred) | 0 | 0 | 1/4 |
 | `GPC-augh-AO` | augh→AO | concept:vowel:teams | vowel-teams (deferred) | 0 | 0 | 0/5 |
@@ -345,8 +345,8 @@ until released — pedagogically correct (D3/D4/D7).
 | `GPC-ay-EY` | ay→EY | concept:vowel:teams | vowel-teams (deferred) | 58 | 0 | 12/56 |
 | `GPC-ea-EH` | ea→EH | concept:vowel:teams | vowel-teams (deferred) | 21 | 0 | 4/38 |
 | `GPC-ea-EY` | ea→EY | concept:vowel:teams | vowel-teams (deferred) | 8 | 0 | 2/10 |
-| `GPC-ea-IY` | ea→IY | concept:vowel:teams | vowel-teams (deferred) | 106 | 0 | 21/178 |
-| `GPC-ee-IY` | ee→IY | concept:vowel:teams | vowel-teams (deferred) | 76 | 0 | 16/215 |
+| `GPC-ea-IY` | ea→IY | concept:vowel:teams | vowel-teams (deferred) | 107 | 0 | 21/178 |
+| `GPC-ee-IY` | ee→IY | concept:vowel:teams | vowel-teams (deferred) | 82 | 0 | 16/215 |
 | `GPC-ei-AY` | ei→AY | concept:vowel:teams | vowel-teams (deferred) | 0 | 0 | 0/6 |
 | `GPC-ei-EY` | ei→EY | concept:vowel:teams | vowel-teams (deferred) | 0 | 0 | 0/11 |
 | `GPC-ei-IY` | ei→IY | concept:vowel:teams | vowel-teams (deferred) | 0 | 0 | 0/7 |
@@ -359,26 +359,26 @@ until released — pedagogically correct (D3/D4/D7).
 | `GPC-ew-Y_UW` | ew→Y UW | concept:vowel:teams | vowel-teams (deferred) | 5 | 0 | 1/10 |
 | `GPC-ey-EY` | ey→EY | concept:vowel:teams | vowel-teams (deferred) | 6 | 0 | 1/13 |
 | `GPC-ey-IY` | ey→IY | concept:vowel:teams | vowel-teams (deferred) | 9 | 0 | 2/2 |
-| `GPC-ie-AY` | ie→AY | concept:vowel:teams | vowel-teams (deferred) | 15 | 0 | 3/35 |
+| `GPC-ie-AY` | ie→AY | concept:vowel:teams | vowel-teams (deferred) | 18 | 0 | 3/35 |
 | `GPC-ie-IH` | ie→IH | concept:vowel:teams | vowel-teams (deferred) | 0 | 0 | 0/5 |
 | `GPC-ie-IY` | ie→IY | concept:vowel:teams | vowel-teams (deferred) | 12 | 0 | 3/44 |
 | `GPC-oa-OW` | oa→OW | concept:vowel:teams | vowel-teams (deferred) | 12 | 0 | 2/77 |
-| `GPC-oi-OY` | oi→OY | concept:vowel:teams | vowel-teams (deferred) | 4 | 0 | 1/44 |
-| `GPC-oo-UH` | oo→UH | concept:vowel:teams | vowel-teams (deferred) | 25 | 0 | 6/37 |
+| `GPC-oi-OY` | oi→OY | concept:vowel:teams | vowel-teams (deferred) | 6 | 0 | 1/44 |
+| `GPC-oo-UH` | oo→UH | concept:vowel:teams | vowel-teams (deferred) | 26 | 0 | 6/37 |
 | `GPC-oo-UW` | oo→UW | concept:vowel:teams | vowel-teams (deferred) | 43 | 0 | 10/159 |
 | `GPC-ou-AH` | ou→AH | concept:vowel:teams | vowel-teams (deferred) | 9 | 0 | 2/3 |
-| `GPC-ou-AW` | ou→AW | concept:vowel:teams | vowel-teams (deferred) | 22 | 0 | 5/93 |
-| `GPC-ou-OW` | ou→OW | concept:vowel:teams | vowel-teams (deferred) | 0 | 0 | 0/4 |
+| `GPC-ou-AW` | ou→AW | concept:vowel:teams | vowel-teams (deferred) | 24 | 0 | 5/93 |
+| `GPC-ou-OW` | ou→OW | concept:vowel:teams | vowel-teams (deferred) | 1 | 0 | 0/4 |
 | `GPC-ou-UW` | ou→UW | concept:vowel:teams | vowel-teams (deferred) | 12 | 0 | 3/22 |
 | `GPC-ough-AH_F` | ough→AH F | concept:vowel:teams | vowel-teams (deferred) | 0 | 0 | 1/5 |
-| `GPC-ough-AO` | ough→AO | concept:vowel:teams | vowel-teams (deferred) | 20 | 0 | 3/7 |
+| `GPC-ough-AO` | ough→AO | concept:vowel:teams | vowel-teams (deferred) | 21 | 0 | 3/7 |
 | `GPC-ough-AO_F` | ough→AO F | concept:vowel:teams | vowel-teams (deferred) | 0 | 0 | — |
 | `GPC-ough-OW` | ough→OW | concept:vowel:teams | vowel-teams (deferred) | 0 | 0 | 0/2 |
 | `GPC-ough-UW` | ough→UW | concept:vowel:teams | vowel-teams (deferred) | 0 | 0 | 1/1 |
 | `GPC-ow-AW` | ow→AW | concept:vowel:teams | vowel-teams (deferred) | 36 | 0 | 7/55 |
-| `GPC-ow-OW` | ow→OW | concept:vowel:teams | vowel-teams (deferred) | 31 | 0 | 6/45 |
+| `GPC-ow-OW` | ow→OW | concept:vowel:teams | vowel-teams (deferred) | 33 | 0 | 6/45 |
 | `GPC-oy-OY` | oy→OY | concept:vowel:teams | vowel-teams (deferred) | 10 | 0 | 2/21 |
-| `GPC-ue-UW` | ue→UW | concept:vowel:teams | vowel-teams (deferred) | 5 | 0 | 1/18 |
+| `GPC-ue-UW` | ue→UW | concept:vowel:teams | vowel-teams (deferred) | 6 | 0 | 1/18 |
 | `GPC-ue-Y_UW` | ue→Y UW | concept:vowel:teams | vowel-teams (deferred) | 0 | 0 | 0/7 |
 
 ## Unassigned (parked)
@@ -390,7 +390,7 @@ until released — pedagogically correct (D3/D4/D7).
 | `GPC-a-AH-final` | a→AH | concept:unassigned | unassigned | 0 | 0 | 0/2 |
 | `GPC-al-AH_L` | al→AH L | concept:unassigned | unassigned | 0 | 0 | — |
 | `GPC-an-AH_N` | an→AH N | concept:unassigned | unassigned | 0 | 0 | — |
-| `GPC-dge-JH` | dge→JH | concept:unassigned | unassigned | 0 | 0 | 0/43 |
+| `GPC-dge-JH` | dge→JH | concept:unassigned | unassigned | 1 | 0 | 0/43 |
 | `GPC-el-AH_L` | el→AH L | concept:unassigned | unassigned | 0 | 0 | — |
 | `GPC-en-AH_N` | en→AH N | concept:unassigned | unassigned | 0 | 0 | — |
 | `GPC-gu-G_W` | gu→G W | concept:unassigned | unassigned | 0 | 0 | — |
@@ -404,8 +404,8 @@ until released — pedagogically correct (D3/D4/D7).
 | `GPC-sch-S_K` | sch→S K | concept:unassigned | unassigned | 0 | 0 | 1/3 |
 | `GPC-sch-SH` | sch→SH | concept:unassigned | unassigned | 0 | 0 | 0/18 |
 | `GPC-tch-CH` | tch→CH | concept:unassigned | unassigned | 23 | 0 | 4/37 |
-| `GPC-u-UH` | u→UH | concept:unassigned | unassigned | 2 | 0 | 1/13 |
-| `GPC-y-AY-final` | y→AY | concept:unassigned | unassigned | 12 | 0 | 4/21 |
+| `GPC-u-UH` | u→UH | concept:unassigned | unassigned | 6 | 0 | 1/13 |
+| `GPC-y-AY-final` | y→AY | concept:unassigned | unassigned | 14 | 0 | 4/21 |
 | `GPC-y-IY-final` | y→IY | concept:unassigned | unassigned | 0 | 0 | — |
 
 ## Analysis-only (not carded)

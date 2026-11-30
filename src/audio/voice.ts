@@ -31,14 +31,8 @@ export type { Voice, VoiceContext };
 export type PlayContext = VoiceContext | 'audition';
 export const VOICES: readonly Voice[] = VOICE_IDS;
 
-export interface AudioTimingMs {
-  /** Total duration of the audio file in milliseconds */
-  fileDuration: number;
-  /** Milliseconds from file start to speech onset */
-  speechStart: number;
-  /** Milliseconds from file start to speech end */
-  speechEnd: number;
-}
+// Speech timings (getAudioTiming) live in ./voiceTiming, apart: this module is in
+// the entry chunk and the timing table isn't needed there.
 
 type Kind = 'words' | 'arpa' | 'phonemes';
 
@@ -46,7 +40,7 @@ const sets: Record<Voice, Record<Kind, Set<string>>> = Object.fromEntries(
   VOICES.map((v) => [
     v,
     {
-      words: new Set(Object.keys(VOICE_FILES[v].words)),
+      words: new Set(VOICE_FILES[v].words),
       arpa: new Set(VOICE_FILES[v].arpa),
       phonemes: new Set(VOICE_FILES[v].phonemes),
     },
@@ -166,15 +160,4 @@ export function resolveAudioUrls<T extends string | string[]>(
   ctx: PlayContext = currentContext(),
 ): T {
   return (Array.isArray(urls) ? urls.map((u) => resolveAudioUrl(u, voice, ctx)) : resolveAudioUrl(urls, voice, ctx)) as T;
-}
-
-/** Where the speech sits in `word`'s file, in the voice that will play it. */
-export function getAudioTiming(
-  word: string,
-  voice: Voice = currentVoice(),
-  ctx: PlayContext = currentContext(),
-): AudioTimingMs | undefined {
-  const v = effectiveVoice('words', word, voice, ctx);
-  const t = v && VOICE_FILES[v].words[word];
-  return t ? { fileDuration: t[0], speechStart: t[1], speechEnd: t[2] } : undefined;
 }

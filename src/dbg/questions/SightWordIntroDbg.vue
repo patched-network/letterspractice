@@ -158,7 +158,7 @@
 </template>
 
 <script setup lang="ts">
-import { getAudioTiming } from '../../audio/voice';
+import { getAudioTiming } from '../../audio/voiceTiming';
 import { ref, computed, watch } from "vue";
 import QuestionTypeLayout from "./QuestionTypeLayout.vue";
 import SightWordIntroView from "../../questions/SightWordIntroView.vue";

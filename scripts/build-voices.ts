@@ -7,7 +7,8 @@
  *
  * Reads   public/audio/voices.json (put there by scripts/setup-audio.sh; or
  *         $AUDIO_SOURCE/voices.json, a checkout of the audio repo)
- * Writes  src/audio/voices.generated.ts  per voice: words (with speech timings), arpa, phonemes
+ * Writes  src/audio/voices.generated.ts  per voice: which words, arpa and phonemes it has
+ *         src/audio/voice-timings.generated.ts  per voice: each word's speech timings
  *         src/audio/word-list.ts         every word with audio in at least one voice,
  *                                        less EXCLUDED_WORDS
  *
@@ -27,6 +28,7 @@ import { voiceUse, type VoiceContext } from '../src/audio/voice-policy.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const OUT_VOICES = path.join(ROOT, 'src/audio/voices.generated.ts');
+const OUT_TIMINGS = path.join(ROOT, 'src/audio/voice-timings.generated.ts');
 const OUT_WORDS = path.join(ROOT, 'src/audio/word-list.ts');
 
 interface Timing { fileDuration: number; speechStart: number; speechEnd: number }
@@ -60,12 +62,7 @@ function voicesSource(m: Manifest, from: string): string {
   for (const v of voices) {
     const { words, arpa, phonemes = [] } = m.voices[v];
     lines.push(`  ${JSON.stringify(v)}: {`);
-    lines.push('    words: {');
-    for (const w of Object.keys(words).sort(byName)) {
-      const t = words[w];
-      lines.push(`      ${JSON.stringify(w)}: [${t.fileDuration}, ${t.speechStart}, ${t.speechEnd}],`);
-    }
-    lines.push('    },');
+    lines.push(`    words: ${JSON.stringify(Object.keys(words).sort(byName))},`);
     lines.push(`    arpa: ${JSON.stringify([...arpa].sort(byName))},`);
     lines.push(`    phonemes: ${JSON.stringify([...phonemes].sort(byName))},`);
     lines.push('  },');
@@ -74,21 +71,51 @@ function voicesSource(m: Manifest, from: string): string {
  * Auto-generated: DO NOT EDIT. Run \`yarn build:voices\` (scripts/build-voices.ts).
  * Source: the audio pack's voices.json (${from}).
  *
- * Per voice: its words, each as [fileDuration, speechStart, speechEnd] in ms
- * (where the speech sits in the file), and its arpa/ and phonemes/ clips.
- * Read it through src/audio/voice.ts.
+ * Per voice: the words, arpa/ and phonemes/ clips it has. Read it through
+ * src/audio/voice.ts. The speech timings are in voice-timings.generated.ts,
+ * apart, so they stay out of the landing page's entry chunk.
  */
 
 export const VOICE_IDS = ${JSON.stringify(voices)} as const;
 export type Voice = (typeof VOICE_IDS)[number];
 
 export interface VoiceFiles {
-  words: Record<string, readonly [number, number, number]>;
+  words: readonly string[];
   arpa: readonly string[];
   phonemes: readonly string[];
 }
 
 export const VOICE_FILES: Record<Voice, VoiceFiles> = {
+${lines.join('\n')}
+};
+`;
+}
+
+function timingsSource(m: Manifest, from: string): string {
+  const voices = Object.keys(m.voices).sort(byName);
+  const lines: string[] = [];
+  for (const v of voices) {
+    const { words } = m.voices[v];
+    lines.push(`  ${JSON.stringify(v)}: {`);
+    for (const w of Object.keys(words).sort(byName)) {
+      const t = words[w];
+      lines.push(`    ${JSON.stringify(w)}: [${t.fileDuration}, ${t.speechStart}, ${t.speechEnd}],`);
+    }
+    lines.push('  },');
+  }
+  return `/**
+ * Auto-generated: DO NOT EDIT. Run \`yarn build:voices\` (scripts/build-voices.ts).
+ * Source: the audio pack's voices.json (${from}).
+ *
+ * Per voice, per word: [fileDuration, speechStart, speechEnd] in ms (where the
+ * speech sits in the file). Read it through src/audio/voiceTiming.ts. Kept apart
+ * from voices.generated.ts so only lesson-time code pulls it in: the entry chunk
+ * (landing page) needs which voice has a clip, not where its speech sits.
+ */
+
+import type { Voice } from './voices.generated';
+
+export const VOICE_TIMINGS: Record<Voice, Record<string, readonly [number, number, number]>> = {
 ${lines.join('\n')}
 };
 `;
@@ -152,6 +179,7 @@ function main() {
   const from = path.relative(ROOT, file).startsWith('..') ? 'AUDIO_SOURCE' : 'public/audio/voices.json';
   const outputs: [string, string][] = [
     [OUT_VOICES, voicesSource(m, from)],
+    [OUT_TIMINGS, timingsSource(m, from)],
     [OUT_WORDS, wordListSource(m)],
   ];
   let stale = 0;

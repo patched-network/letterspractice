@@ -262,7 +262,7 @@ const voice = ref<Voice>(currentVoice());
 const VOICE_NAMES: Record<string, string> = { c: "Colin", r: "Rebecca" };
 const voiceName = (v: Voice) => VOICE_NAMES[v] ?? v;
 const counts = Object.fromEntries(
-    VOICES.map((v) => [v, { words: Object.keys(VOICE_FILES[v].words).length, arpa: VOICE_FILES[v].arpa.length }]),
+    VOICES.map((v) => [v, { words: VOICE_FILES[v].words.length, arpa: VOICE_FILES[v].arpa.length }]),
 ) as Record<Voice, { words: number; arpa: number }>;
 
 /** What voice-policy.ts keeps the chosen voice's clips out of, one line each. */

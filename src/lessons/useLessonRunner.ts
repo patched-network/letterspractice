@@ -44,7 +44,7 @@ import { colorToOklch, oklch } from '../letterpeople/util/color';
 import { createAudioPrefetch } from '../services/audioPrefetch';
 import { getPhonemeAudioUrl, getPhonetics } from '../services/phonetics';
 import { computeSpeakerTimingsForWord } from '../services/phonetics/speakerTimings';
-import { getAudioTiming } from '../audio/voice';
+import { getAudioTiming } from '../audio/voiceTiming';
 
 // ---------------------------------------------------------------------------
 // Types

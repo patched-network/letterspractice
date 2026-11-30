@@ -131,7 +131,8 @@
 </template>
 
 <script setup lang="ts">
-import { getAudioTiming, resolveAudioUrl } from '../audio/voice';
+import { resolveAudioUrl } from '../audio/voice';
+import { getAudioTiming } from '../audio/voiceTiming';
 /**
  * /dbg/lesson/gesture — tune how a finger across a word is read
  * (lessons/touchGesture.ts, used by useLessonRunner's touch replay).

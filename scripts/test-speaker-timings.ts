@@ -10,7 +10,7 @@
 
 import { computeSpeakerTimingsForWord } from '../src/services/phonetics/speakerTimings';
 import { PHONETIC_INDEX } from '../src/services/phonetics.generated';
-import { getAudioTiming } from '../src/audio/voice';
+import { getAudioTiming } from '../src/audio/voiceTiming';
 
 // Timings in the default voice (the first in voices.generated.ts)
 

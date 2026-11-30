@@ -131,7 +131,8 @@ interface PhoneticChunk {
      `src/audio/voices.generated.ts`) from the audio pack's `voices.json` by
      `scripts/build-voices.ts`; don't hand-edit it
    - Strongly-typed: `export type WordKey = typeof WORD_LIST[number]`
-   - Voices, per-voice speech timings and URL mapping: `src/audio/voice.ts`.
+   - Voices and URL mapping: `src/audio/voice.ts`. Per-voice speech timings:
+     `src/audio/voiceTiming.ts` (kept apart so they stay out of the entry chunk).
      URLs stay canonical (`/audio/words/x.mp3`) in data and code; play sites
      pass them through `resolveAudioUrl` (current card's voice, with per-clip
      fallback)

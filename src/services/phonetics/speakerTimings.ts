@@ -18,7 +18,8 @@
  */
 
 import type { PhoneticChunk } from '../phonetics.generated';
-import { getAudioTiming, type AudioTimingMs, type Voice } from '../../audio/voice';
+import type { Voice } from '../../audio/voice';
+import { getAudioTiming, type AudioTimingMs } from '../../audio/voiceTiming';
 import type { LetterEffect } from '../../letterpeople/vue/types';
 
 // ---------------------------------------------------------------------------

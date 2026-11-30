@@ -8,11 +8,11 @@
  *
  * This file contains phonetic breakdowns for all words with recorded audio.
  * Phonemes are from CMUdict, aligned to graphemes using the GPC alignment engine.
- * Audio timings are per voice: src/audio/voice.ts (getAudioTiming).
+ * Audio timings are per voice: src/audio/voiceTiming.ts (getAudioTiming).
  */
 
 import type { ArpabetPhoneme } from './phonetics/arpabet';
-export type { AudioTimingMs } from '../audio/voice';
+export type { AudioTimingMs } from '../audio/voiceTiming';
 
 export interface PhoneticChunk {
   letters: { [index: number]: string | string[] };

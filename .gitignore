@@ -83,6 +83,7 @@ dist
 public/audio/**/*.mp3
 public/audio/voices/
 public/audio/voices.json
+public/audio/.pack-commit
 
 # The maintainer's working docs: a symlink to a private checkout
 # (agent/<topic>/... in comments points there).

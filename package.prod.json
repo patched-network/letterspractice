@@ -56,6 +56,7 @@
     "@vue-skuilder/courseware": "0.3.10",
     "@vue-skuilder/db": "0.3.10",
     "animejs": "4.2.0",
+    "button-sounds": "1.0.0",
     "events": "^3.3.0",
     "marked": "^15.0.6",
     "pinia": "^2.3.0",

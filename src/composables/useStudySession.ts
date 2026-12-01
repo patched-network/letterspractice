@@ -26,6 +26,7 @@ import { useSessionTracker } from '../stores/sessionTracker';
 import { ENTITLEMENT_COURSE_ID } from '../services/courseEntitlement';
 import { conceptBackoff, introBackoff } from '../services/sessionManagement';
 import { captureSessionStateSnapshot } from '../services/sessionSnapshot';
+import { holdUnloadFor } from '../services/sessionCloseGate';
 import { startCourseSync } from '../services/courseSync';
 
 // ---------------------------------------------------------------------------
@@ -241,6 +242,15 @@ export function useStudySession(): UseStudySessionReturn {
 
   const handleSessionFinished = () => {
     sessionFinished.value = true;
+    // The end screen is up but the session's record may still be writing; an
+    // app-update reload must wait for it (see sessionCloseGate).
+    // TODO(next fw bump): ActiveSessionHandle gains whenSessionRecordClosed
+    // (fw branch active-handle-close); drop this cast and the `?.` on the call.
+    const controller = getActiveController() as
+      | { whenSessionRecordClosed?: () => Promise<void> }
+      | null;
+    const closing = controller?.whenSessionRecordClosed?.();
+    if (closing) holdUnloadFor(closing);
     // Clear consumed init hints HERE (when the session that consumed them
     // ends) rather than in resetSession(). resetSession runs at the *start* of
     // the next initStudySession — after StudyPracticeView has already called

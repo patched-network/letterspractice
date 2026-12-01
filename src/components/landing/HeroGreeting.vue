@@ -49,6 +49,12 @@
                         <p v-if="pitch && !androidApp" class="hero-pricing text-h6 text-md-h5 mb-6 text-medium-emphasis">
                             {{ pitch.pricing }} <b>{{ pitch.pricingHighlight }}</b>.
                         </p>
+                        <!-- The deployment's promo, if one is running (deployment/pitch.ts).
+                             Same rule as the pricing line: not in the Play Store app. -->
+                        <p v-if="promo && !androidApp" class="hero-promo text-body-1 mb-6 text-medium-emphasis">
+                            {{ promo.text }}
+                            <RouterLink :to="promo.path" class="hero-promo__link" data-track="cta:hero-promo">{{ promo.linkText }} →</RouterLink>
+                        </p>
                     </div>
                 </v-col>
             </v-row>
@@ -128,8 +134,10 @@ import { landingPageCopy } from "../../content/landingPageCopy";
 import { renderInline } from "./inlineMarkup";
 import { isAndroidApp } from "../../services/androidApp";
 import { pitch } from "../../deployment";
+import { activePromo } from "../../deployment/pitch";
 
 const androidApp = isAndroidApp();
+const promo = activePromo(pitch);
 
 const copy = landingPageCopy.hero;
 
@@ -221,6 +229,21 @@ const heroSection = ref<HTMLElement | null>(null);
    off-screen with it. */
 .hero-greeting :deep(.v-col) {
     min-width: 0;
+}
+
+.hero-promo {
+    /* Sits under the pricing line; pulled up so the two read as one block. */
+    margin-top: -12px;
+}
+
+.hero-promo__link {
+    font-weight: 600;
+    color: rgb(var(--v-theme-primary));
+    text-decoration: none;
+}
+
+.hero-promo__link:hover {
+    text-decoration: underline;
 }
 
 .hero-copy {

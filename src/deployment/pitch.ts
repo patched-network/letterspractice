@@ -28,6 +28,20 @@ export interface Pitch {
     contactEmail?: string;
     /** The footer's social profiles; also the home page's structured-data `sameAs`. */
     social?: SocialLink[];
+    /** A short promotion under the landing hero's pricing line, e.g. a seasonal offer. */
+    promo?: Promo;
+}
+
+/** One line of copy and a link: "{text} [{linkText}]({path})". */
+export interface Promo {
+    /** Lead-in, e.g. "Giving it this Christmas?". */
+    text: string;
+    /** The link's words, e.g. "Gift a copy". */
+    linkText: string;
+    /** App path the link goes to. */
+    path: string;
+    /** Last day shown, YYYY-MM-DD in the visitor's local time. Absent: no end. */
+    until?: string;
 }
 
 /** The home page's meta: the site-wide one plus the deployment's tagline, if any. */
@@ -43,4 +57,16 @@ export function socialUrls(pitch: Pitch | null): string[] {
 /** The pricing line as one sentence (llms.txt), or null without a pitch. */
 export function pricingSentence(pitch: Pitch | null): string | null {
     return pitch ? `${pitch.pricing} ${pitch.pricingHighlight}.` : null;
+}
+
+/** The promo to show at `now`, or null: none set, or past its `until` day. */
+export function activePromo(pitch: Pitch | null, now: Date = new Date()): Promo | null {
+    const promo = pitch?.promo;
+    if (!promo) return null;
+    if (promo.until) {
+        const [y, m, d] = promo.until.split("-").map(Number);
+        // Through the end of that local day.
+        if (now >= new Date(y, m - 1, d + 1)) return null;
+    }
+    return promo;
 }

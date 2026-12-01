@@ -187,6 +187,25 @@
                             hide-details
                         />
 
+                        <!-- Key clicks (on-screen presses only) -->
+                        <v-select
+                            v-model="keySoundSettings.sound"
+                            :items="keySoundItems"
+                            label="Key click sound"
+                            density="compact"
+                            variant="outlined"
+                            hide-details
+                        />
+                        <v-slider
+                            v-model="keySoundSettings.volume"
+                            :min="0"
+                            :max="1"
+                            :step="0.05"
+                            :label="`Click volume ${Math.round(keySoundSettings.volume * 100)}%`"
+                            density="compact"
+                            hide-details
+                        />
+
                         <v-switch
                             v-model="enableChords"
                             label="Enable Chord Definitions"
@@ -505,6 +524,12 @@ import {
     getKeyDefinition,
 } from "../components/keyboard";
 import type { KeyEvent } from "../components/keyboard";
+import { KEY_SOUNDS, keySoundSettings } from "../components/keyboard/keySounds";
+
+const keySoundItems = [
+    { title: "Off", value: null },
+    ...KEY_SOUNDS.map((s) => ({ title: s, value: s })),
+];
 
 // ============================================================================
 // Types

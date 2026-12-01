@@ -147,6 +147,7 @@ import { generateColorVariants } from "../../letterpeople/util/color";
 import { getPhonemeUrlForLetter } from "@/audio/letterToArpabet";
 import { resolveAudioUrl } from "@/audio/voice";
 import { getDefaultShowShift } from "@/utils/deviceDetection";
+import { keyClickPress, keyClickRelease, preloadKeySound } from "./keySounds";
 
 // ============================================================================
 // Props
@@ -280,6 +281,13 @@ interface Props {
     playPhonemeOnRelease?: boolean;
 
     /**
+     * Click sounds for on-screen presses (never physical keys, which click
+     * on their own). Skipped on whichever event plays a phoneme. Sound and
+     * volume are global: see `keySounds.ts`.
+     */
+    keySounds?: boolean;
+
+    /**
      * Multi-letter grapheme chords the keyboard recognises.
      * Map of grapheme string → audio URL, e.g.:
      *   { 'sh': '/audio/arpa/SH.mp3', 'a_e': '/audio/arpa/EY.mp3' }
@@ -332,6 +340,7 @@ const props = withDefaults(defineProps<Props>(), {
     showArrows: false,
     showShift: undefined,
     playPhonemeOnRelease: false,
+    keySounds: true,
     chordDefinitions: () => ({}),
     disableTransitionMs: 400,
     enableTransitionMs: 400,
@@ -1484,6 +1493,8 @@ function handleKeyPress(
     // fires on release so we can detect chords first)
     if (props.playPhonemeOnPress && !props.playPhonemeOnRelease) {
         playPhoneme(normalizedLetter);
+    } else if (props.keySounds && source !== "physical") {
+        keyClickPress();
     }
 
     // Announce for screen readers
@@ -1560,21 +1571,30 @@ function handleKeyRelease(
     }
 
     // --- Play-on-release audio (chord-aware) ---
+    let phonemeOnRelease = false;
     if (props.playPhonemeOnRelease) {
         if (chord) {
             // Mark the partner as consumed so its future release is silent.
             chordConsumedKeys.value.add(chord.partner);
             chordConsumedKeys.value = new Set(chordConsumedKeys.value);
             playChordPhoneme(chord.grapheme);
+            phonemeOnRelease = true;
         } else if (longPress) {
             playChordPhoneme(longPress.grapheme);
+            phonemeOnRelease = true;
         } else if (chordConsumedKeys.value.has(normalizedLetter)) {
             // This key already contributed to a chord — skip solo playback.
             chordConsumedKeys.value.delete(normalizedLetter);
             chordConsumedKeys.value = new Set(chordConsumedKeys.value);
         } else {
             playPhoneme(normalizedLetter);
+            phonemeOnRelease = true;
         }
+    }
+
+    // Release click, unless a phoneme just started on this release.
+    if (props.keySounds && source !== "physical" && !phonemeOnRelease) {
+        keyClickRelease();
     }
 }
 
@@ -2053,6 +2073,7 @@ onMounted(() => {
     nextTick(() => {
         setupAudioListeners();
     });
+    if (props.keySounds) preloadKeySound();
 
     // Observe available width for responsive key sizing. contentRect is the
     // content box (padding already excluded), exactly the keys' budget.

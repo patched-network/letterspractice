@@ -23,6 +23,7 @@
  */
 
 import { registerSW } from "virtual:pwa-register";
+import { whenSafeToUnload } from "./sessionCloseGate";
 
 /** How often an open app asks the server for a newer worker. */
 const UPDATE_CHECK_INTERVAL_MS = 60 * 60 * 1000;
@@ -83,9 +84,13 @@ let reloadPending = false;
 let takeoverTarget: string | null = null;
 let takeoverTimer: ReturnType<typeof setTimeout> | undefined;
 
+/**
+ * Leave for `target` as a full page load: after a just-finished study
+ * session's record is written (sessionCloseGate), or it would stay `open`.
+ */
 function goTo(target: string): void {
   clearTimeout(takeoverTimer);
-  window.location.assign(target);
+  void whenSafeToUnload().then(() => window.location.assign(target));
 }
 
 /**

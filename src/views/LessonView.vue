@@ -57,6 +57,7 @@
     <div v-if="showKeyboard && !(preview && needs3D)" class="keyboard-area">
       <ProgressiveKeyboard
         ref="keyboardRef"
+        grow-with-viewport
         :letters="keyboardLetters"
         :enabled-letters="keyboardEnabledLetters"
         :highlighted-letters="keyboardHighlightedLetters"

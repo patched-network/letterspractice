@@ -140,8 +140,9 @@ export class SpellingQuestion extends Question {
   /**
    * Per-GPC grading lives in spelling/grade.ts (rules there, regression table
    * in spelling/gradeCases.ts). A GPC got right scores the attempt's ceiling
-   * scaled by time, even inside a wrong answer; a GPC missed scores 0. An
-   * unjudged answer records `_global` only.
+   * scaled by time, even inside a wrong answer; a GPC missed scores 0. The
+   * concept tags those GPCs carry are scored the same way (a miss if any of
+   * their GPCs missed). An unjudged answer records `_global` only.
    *
    * A misspelling that reads back as the word ("fone" for "phone"; never a
    * sight word) is correct for the session and SRS, wrong for ELO. It is
@@ -159,8 +160,13 @@ export class SpellingQuestion extends Question {
     const earned = ceiling * timeFraction;
 
     const performance: TaggedPerformance = { _global: grade.correct ? earned : 0 };
-    for (const [tag, verdict] of Object.entries(grade.verdicts)) {
-      performance[tag] = verdict === 'hit' ? earned : 0;
+    // GPC verdicts, then the concept tags those GPCs carry. Without the latter the
+    // framework grades concept tags with `_global`, so "wace" for "wake" (split
+    // digraph right, c/k wrong) dinged concept:match:split_digraph like "wac" did.
+    for (const verdicts of [grade.verdicts, grade.conceptVerdicts]) {
+      for (const [tag, verdict] of Object.entries(verdicts)) {
+        performance[tag] = verdict === 'hit' ? earned : 0;
+      }
     }
     return { isCorrect: grade.correct || grade.phonetic !== null, performance };
   }

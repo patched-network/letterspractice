@@ -31,8 +31,13 @@ export type KeySound = (typeof KEY_SOUNDS)[number];
 export const keySoundSettings = reactive({
     /** null = off */
     sound: "halo-soft" as KeySound | null,
-    /** 0..1. Kept low: clicks sit under speech. */
-    volume: 0.3,
+    /**
+     * 0..1. The recordings are already ~16 dB under the voice audio
+     * (loudest-50 ms RMS: clicks −26..−30 dBFS at 1.0, speech −10..−11), so
+     * 0.7 (−3 dB) keeps them a background sound that's still audible on a
+     * phone speaker.
+     */
+    volume: 0.7,
 });
 
 let pathSet = false;

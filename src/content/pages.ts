@@ -24,6 +24,7 @@
  *
  * Pure (no import.meta.glob), so build scripts can import it under Node.
  */
+import type { FooterIcon } from "./landingPageCopy";
 import { DEFAULT_AGE, lessonsForAge } from "../components/curriculum/curriculumData";
 import {
     OG_CARD_HEIGHT,
@@ -72,6 +73,8 @@ export interface PublicPage extends PageMeta {
     aliases?: string[];
     /** Link text in the landing footer. Used for a deployment's pages (src/deployment/), e.g. its legal pages. */
     footer?: string;
+    /** An icon for that footer link (FooterIcon in content/landingPageCopy.ts). */
+    footerIcon?: FooterIcon;
 }
 
 /** A page title: "<title> - LettersPractice" */

@@ -51,7 +51,13 @@
                         <p class="footer-col-head">Explore</p>
                         <ul class="footer-nav-list" :style="{ '--link-rows': linkRows }">
                             <li v-for="link in links" :key="link.text">
-                                <router-link v-if="link.to" :to="link.to" class="footer-link">
+                                <router-link
+                                    v-if="link.to"
+                                    :to="link.to"
+                                    class="footer-link"
+                                    :class="{ 'footer-link--icon': link.icon }"
+                                >
+                                    <FooterGiftIcon v-if="link.icon === 'gift'" />
                                     {{ link.text }}
                                 </router-link>
                                 <a
@@ -93,6 +99,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import EmailSignupForm from "./EmailSignupForm.vue";
+import FooterGiftIcon from "./FooterGiftIcon.vue";
 import { landingPageCopy, type FooterLink, type SocialLink } from "../../content/landingPageCopy";
 import { deploymentPages, pitch } from "../../deployment";
 import WordDisplay from "../../letterpeople/vue/WordDisplay.vue";
@@ -103,7 +110,9 @@ const year = computed(() => new Date().getFullYear());
 // The app's links, then the deployment's pages that ask for one (e.g. legal).
 const links: FooterLink[] = [
     ...copy.links,
-    ...deploymentPages.flatMap((p) => (p.footer ? [{ text: p.footer, to: p.path }] : [])),
+    ...deploymentPages.flatMap((p) =>
+        p.footer ? [{ text: p.footer, to: p.path, ...(p.footerIcon ? { icon: p.footerIcon } : {}) }] : [],
+    ),
 ];
 // Wide layout runs the links down two columns (see .footer-nav-list).
 const linkRows = Math.ceil(links.length / 2);
@@ -251,6 +260,32 @@ const logoWordOptions = brandWordmarkOptions();
         grid-template-rows: repeat(var(--link-rows), auto);
         grid-auto-flow: column;
         column-gap: 32px;
+    }
+}
+.footer-link--icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+/* Hovering the link re-ties the bow's settle (FooterGiftIcon.vue). */
+.footer-link--icon:hover :deep(.is-tied .bow) {
+    animation: footer-bow-wiggle 0.45s ease-in-out;
+}
+@keyframes footer-bow-wiggle {
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+    30% {
+        transform: rotate(-12deg);
+    }
+    65% {
+        transform: rotate(8deg);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .footer-link--icon:hover :deep(.is-tied .bow) {
+        animation: none;
     }
 }
 .footer-link {

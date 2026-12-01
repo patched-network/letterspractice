@@ -13,7 +13,12 @@ export interface FooterLink {
   href?: string;
   /** Open in a new tab + show the ↗ affordance. */
   external?: boolean;
+  /** A small animated icon before the text, from the footer's own set. */
+  icon?: FooterIcon;
 }
+
+/** Icons the landing footer can draw before a link (LandingFooter.vue). */
+export type FooterIcon = "gift";
 
 /** A footer social profile (a deployment's, deployment/pitch.ts). `network`
  *  picks its icon in LandingFooter, which must have one for every network

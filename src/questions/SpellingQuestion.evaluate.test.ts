@@ -524,3 +524,25 @@ describe('Phonetic misspellings — correct for SRS, wrong for ELO (curriculum-l
     expect(perf(result)['gpc:exercise:WORD-was']).toBe(0);
   });
 });
+
+describe('Concept tags follow their GPCs', () => {
+  const SPLIT = 'concept:match:split_digraph';
+
+  it('"wake" → "wace": split digraph right, so its concept is credited', () => {
+    const p = perf(makeQuestion('wake').evaluate('wace', FAST_TIME));
+    expect(p._global).toBe(0);
+    expect(p['gpc:exercise:a_e-EY']).toBeGreaterThan(0);
+    expect(p[SPLIT]).toBeCloseTo(p['gpc:exercise:a_e-EY'] as number, 5);
+  });
+
+  it('"wake" → "wac": silent e left out, so its concept misses', () => {
+    const p = perf(makeQuestion('wake').evaluate('wac', FAST_TIME));
+    expect(p['gpc:exercise:a_e-EY']).toBe(0);
+    expect(p[SPLIT]).toBe(0);
+  });
+
+  it('a skill tag with no chunk behind it is left to the framework', () => {
+    const p = perf(makeQuestion('wake').evaluate('wace', FAST_TIME));
+    expect('concept:skill:segmenting' in p).toBe(false);
+  });
+});

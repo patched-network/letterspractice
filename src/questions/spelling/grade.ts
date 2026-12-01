@@ -32,7 +32,14 @@
 
 import type { WordPhonetics } from '@/services/phonetics';
 import { isVowel, type ArpabetWithStress } from '@/services/phonetics/arpabet';
-import { exactGraphemeToGpcId, gpcTag, sightWordGpcId } from '@/services/tags';
+import {
+  conceptTagsForGpc,
+  exactGraphemeToGpcId,
+  getGpcEntry,
+  gpcTag,
+  parseGpcTag,
+  sightWordGpcId,
+} from '@/services/tags';
 import { phoneticMatch, type PhoneticMatch } from './phoneticMatch';
 
 /** Answers longer than this multiple of the word's length aren't aligned. */
@@ -77,6 +84,14 @@ export interface SpellingGrade {
   chunks: GradedChunk[];
   /** Per-GPC verdicts keyed by exercise tag. Empty when unjudged. */
   verdicts: Record<string, Verdict>;
+  /**
+   * Verdicts for the concept tags the graded GPCs carry (`concept:match:split_digraph`,
+   * `concept:vowel:short`, …), each a miss if any GPC carrying it missed. So "wace"
+   * for "wake" credits split_digraph (the a_e is right) and "wac" misses it. Empty
+   * when unjudged. Skill and UI tags (segmenting, `ui:spelling`) have no chunk
+   * behind them and aren't judged here.
+   */
+  conceptVerdicts: Record<string, Verdict>;
   /** Grade-level remarks: uncharged insertions, the whole-word sight-word rule. */
   notes: string[];
   /** Wrong, but reads back as the word (rule 0). Null otherwise, and when
@@ -208,6 +223,7 @@ export function gradeSpelling(
     alignment: [],
     chunks: [],
     verdicts: {},
+    conceptVerdicts: {},
     notes: [],
     phonetic: null,
   };
@@ -313,6 +329,23 @@ export function gradeSpelling(
   if (!correct && !Object.values(grade.verdicts).includes('miss')) {
     grade.unjudged = 'nothing-to-blame';
     grade.verdicts = {};
+    return grade;
   }
+
+  grade.conceptVerdicts = conceptVerdicts(grade.verdicts);
   return grade;
+}
+
+/** Concept-tag verdicts from GPC verdicts: a concept misses if any of its GPCs did. */
+function conceptVerdicts(verdicts: Record<string, Verdict>): Record<string, Verdict> {
+  const out: Record<string, Verdict> = {};
+  for (const [tag, verdict] of Object.entries(verdicts)) {
+    const gpcId = parseGpcTag(tag)?.gpcId;
+    const entry = gpcId ? getGpcEntry(gpcId) : undefined;
+    if (!entry) continue;
+    for (const concept of conceptTagsForGpc(entry)) {
+      if (verdict === 'miss' || !(concept in out)) out[concept] = verdict;
+    }
+  }
+  return out;
 }

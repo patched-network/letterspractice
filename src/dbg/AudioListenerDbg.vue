@@ -194,13 +194,18 @@
                     only words {{ voiceName(voice) }} has
                 </label>
             </p>
+            <div v-if="selectedWord" class="inspector-slot">
+                <WordTimingInspector :word="selectedWord" :voice="voice" :voice-name="voiceName" />
+                <button type="button" class="close-inspector" title="Close" @click="selectedWord = null">✕</button>
+            </div>
+            <p v-else class="meta">Click a word to inspect its timings: letter-people + waveform.</p>
             <div class="btn-row word-row">
                 <a
                     v-for="w in filteredWords"
                     :key="w"
                     href="#"
                     class="word-btn"
-                    :class="{ missing: !voiceHas(voice, 'words', w) }"
+                    :class="{ missing: !voiceHas(voice, 'words', w), selected: w === selectedWord }"
                     :title="fallbackTitle('words', w)"
                     @click.prevent="playWord(w)"
                     >{{ w }}</a
@@ -243,6 +248,7 @@ import {
 } from "@/services/phonetics/phonemeCache";
 import { WORD_LIST, type WordKey } from "@/audio/word-list";
 import { getWordAudio } from "@/audio/words";
+import WordTimingInspector from "./audio/WordTimingInspector.vue";
 
 const monophthongs = MONOPHTHONGS;
 const diphthongs = DIPHTHONGS;
@@ -328,12 +334,45 @@ function playPhoneme(p: PhonemeAudioKey) {
     playUrl(getPhonemeAudioUrl(p), p);
 }
 
+/** The word in the timing inspector, which plays it (with the letters) on select. */
+const selectedWord = ref<WordKey | null>(null);
+
 function playWord(w: WordKey) {
-    playUrl(getWordAudio(w), w);
+    if (currentAudio) currentAudio.pause();
+    if (w === selectedWord.value) {
+        // Re-click: the inspector is already on it; just replay.
+        selectedWord.value = null;
+        void Promise.resolve().then(() => (selectedWord.value = w));
+        return;
+    }
+    selectedWord.value = w;
 }
 </script>
 
 <style scoped>
+.inspector-slot {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin: 8px 0 12px;
+    padding-right: 26px;
+    background: #fff;
+}
+
+.close-inspector {
+    position: absolute;
+    top: 6px;
+    right: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #78909c;
+}
+
+.word-btn.selected {
+    outline: 2px solid #1565c0;
+}
+
 .audio-listener {
     padding: 12px 16px;
     max-width: 1100px;

@@ -61,7 +61,7 @@ export interface SpeakerTimingOptions {
 // ---------------------------------------------------------------------------
 
 /** Default time (ms) from speak-animation trigger to peak mouth openness. */
-const DEFAULT_SPEAK_PEAK_OFFSET_MS = 200;
+export const DEFAULT_SPEAK_PEAK_OFFSET_MS = 200;
 
 /** Default minimum gap (ms) between successive trigger times. */
 const DEFAULT_MINIMUM_CHUNK_GAP_MS = 60;
@@ -76,7 +76,7 @@ const SPEAKING_EFFECTS = new Set(['speak']);
 /**
  * Returns true when at least one letter in `chunk` carries a speaking effect.
  */
-function isSpeakingChunk(chunk: PhoneticChunk): boolean {
+export function isSpeakingChunk(chunk: PhoneticChunk): boolean {
   return Object.values(chunk.letters).some((effect) => {
     if (Array.isArray(effect)) {
       return effect.some((e) => SPEAKING_EFFECTS.has(e as string));

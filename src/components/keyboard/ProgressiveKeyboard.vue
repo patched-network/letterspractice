@@ -188,9 +188,17 @@ interface Props {
     minKeySize?: number;
 
     /**
-     * Maximum key size in pixels.
+     * Maximum key size in pixels. Halved internally (and capped at 60): the
+     * default 96 gives 48px keys. Ignored with {@link growWithViewport}.
      */
     maxKeySize?: number;
+
+    /**
+     * Let keys grow past the 48px author size on tall viewports (the in-app
+     * study surfaces). See viewportKeyCap. Default false: landing/embedded
+     * keyboards keep the fixed cap.
+     */
+    growWithViewport?: boolean;
 
     /**
      * Whether to capture physical keyboard input.
@@ -312,6 +320,7 @@ const props = withDefaults(defineProps<Props>(), {
     playPhonemeOnPress: false,
     minKeySize: 48,
     maxKeySize: 96,
+    growWithViewport: false,
     captureKeyboard: true,
     ariaLabel: "Progressive Keyboard",
     keyColors: () => ({}),
@@ -461,6 +470,14 @@ const shiftActive = ref<boolean>(false);
 // Infinity until measured → first render uses the full author size.
 const availableWidth = ref<number>(Number.POSITIVE_INFINITY);
 let resizeObserver: ResizeObserver | null = null;
+
+// Window height, for growWithViewport.
+const viewportHeight = ref<number>(
+    typeof window !== "undefined" ? window.innerHeight : 0,
+);
+function onWindowResize(): void {
+    viewportHeight.value = window.innerHeight;
+}
 
 // ============================================================================
 // Layout Constants
@@ -927,14 +944,48 @@ const keysBounds = computed(() => {
 const GAP_RATIO = 1 / 6;
 
 /**
+ * Most of the window height the keyboard may take with growWithViewport. The
+ * one dial for in-app keyboard size: raise for bigger keys, lower for smaller.
+ * At 0.28: 48px keys up to a ~886px-tall window, ~52 at 950, ~63 at 1127,
+ * ~76 at 1335, the 88 ceiling from ~1530.
+ */
+const KBD_MAX_WINDOW_SHARE = 0.28;
+
+/**
+ * Key size cap for growWithViewport: the key size at which the keyboard is
+ * KBD_MAX_WINDOW_SHARE of the window, clamped 48-88px. The keyboard is
+ * 4.5 key-heights (4 rows, 3 gaps at GAP_RATIO) plus 32px padding tall.
+ *
+ * Doesn't take height the spelling letters could use. SpellingBlanks /
+ * MissingLetters size their slots as clamp(80, 100dvh - 580 (chrome incl. a
+ * 48px-key keyboard), 240). Growing keys past 48 costs 4.5 * (key - 48) of
+ * that, which leaves the letters (1 - share) * vh - 332 (at 0.28: 0.72vh -
+ * 332), still >= their 240 cap whenever the keys are above 48. Recheck if the
+ * share goes past ~0.33. Questions sized by useScaleToFit (WhoSaidThat,
+ * WordSelection) measure the room they're given, so they do give some up.
+ */
+const VIEWPORT_KEY_MIN = 48;
+const VIEWPORT_KEY_MAX = 88;
+const KBD_PADDING_Y = 32; // .progressive-keyboard's 16px padding, top + bottom
+const viewportKeyCap = computed((): number => {
+    const h = viewportHeight.value;
+    if (!(h > 0)) return VIEWPORT_KEY_MIN;
+    const rowsTall = 4 + 3 * GAP_RATIO; // 4.5
+    const fit = (h * KBD_MAX_WINDOW_SHARE - KBD_PADDING_Y) / rowsTall;
+    return Math.max(VIEWPORT_KEY_MIN, Math.min(VIEWPORT_KEY_MAX, Math.floor(fit)));
+});
+
+/**
  * Calculate key size based on layout mode
  * Uses STABLE sizing to prevent container changes when keys are added/removed
  */
 const keySize = computed((): number => {
-    // Author/desktop size — the cap we never exceed (preserves the original
-    // look on roomy screens). Stable across question types: only the available
-    // width changes it, not which keys are active.
-    const maxSize = Math.min(props.maxKeySize * 0.5, 60);
+    // The cap we never exceed: the author size (48px by default), or with
+    // growWithViewport a size from the window height. Stable across question
+    // types: only the window changes it, not which keys are active.
+    const maxSize = props.growWithViewport
+        ? viewportKeyCap.value
+        : Math.min(props.maxKeySize * 0.5, 60);
 
     const avail = availableWidth.value;
     if (!Number.isFinite(avail) || avail <= 0) return maxSize;
@@ -2022,6 +2073,10 @@ onMounted(() => {
         }
     }
 
+    // Cheap, and lets growWithViewport be toggled live (the debug pages).
+    onWindowResize();
+    window.addEventListener("resize", onWindowResize);
+
     // Set up global keyboard capture if enabled
     if (props.captureKeyboard) {
         // Create handler functions
@@ -2062,6 +2117,7 @@ onBeforeUnmount(() => {
     }
 
     window.removeEventListener("blur", handleWindowBlur);
+    window.removeEventListener("resize", onWindowResize);
 });
 
 // Watch for letter changes and update audio listeners

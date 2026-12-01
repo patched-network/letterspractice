@@ -212,6 +212,7 @@
         <div class="keyboard-area">
             <ProgressiveKeyboard
                 ref="keyboardRef"
+                grow-with-viewport
                 :letters="keyboardLetters"
                 :enabled-letters="keyboardEnabledLetters"
                 :highlighted-letters="keyboardHighlightedLetters"

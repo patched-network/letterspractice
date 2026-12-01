@@ -3306,18 +3306,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vue-skuilder/cli@npm:0.3.8":
-  version: 0.3.8
-  resolution: "@vue-skuilder/cli@npm:0.3.8"
+"@vue-skuilder/cli@npm:0.3.10":
+  version: 0.3.10
+  resolution: "@vue-skuilder/cli@npm:0.3.10"
   dependencies:
     "@mdi/font": "npm:^7.3.67"
-    "@vue-skuilder/common": "npm:0.3.8"
-    "@vue-skuilder/common-ui": "npm:0.3.8"
-    "@vue-skuilder/courseware": "npm:0.3.8"
-    "@vue-skuilder/db": "npm:0.3.8"
-    "@vue-skuilder/edit-ui": "npm:0.3.8"
-    "@vue-skuilder/express": "npm:0.3.8"
-    "@vue-skuilder/mcp": "npm:0.3.8"
+    "@vue-skuilder/common": "npm:0.3.10"
+    "@vue-skuilder/common-ui": "npm:0.3.10"
+    "@vue-skuilder/courseware": "npm:0.3.10"
+    "@vue-skuilder/db": "npm:0.3.10"
+    "@vue-skuilder/edit-ui": "npm:0.3.10"
+    "@vue-skuilder/express": "npm:0.3.10"
+    "@vue-skuilder/mcp": "npm:0.3.10"
     chalk: "npm:^5.3.0"
     commander: "npm:^11.0.0"
     fs-extra: "npm:^11.2.0"
@@ -3331,19 +3331,19 @@ __metadata:
     vuetify: "npm:^3.7.0"
   bin:
     skuilder: ./dist/cli.js
-  checksum: 10c0/f8d2cb54edd766845dc9ea2e5ad2055619c3acf3552c68bd0af74cd523ed8907cbe2331e0f73cb22cde9c75326352d89710df42b3d82ce9d52aefef997bc03ad
+  checksum: 10c0/33f61062b833648c50ac8e55050598991ed8724b705840ac7552b7fb24a2e5991682e7b7c2b621ff2637d32e0f69c106b95e79b7a32bdcb41607fbc75914a561
   languageName: node
   linkType: hard
 
-"@vue-skuilder/common-ui@npm:0.3.8":
-  version: 0.3.8
-  resolution: "@vue-skuilder/common-ui@npm:0.3.8"
+"@vue-skuilder/common-ui@npm:0.3.10":
+  version: 0.3.10
+  resolution: "@vue-skuilder/common-ui@npm:0.3.10"
   dependencies:
     "@highlightjs/vue-plugin": "npm:^2.1.2"
     "@mdi/font": "npm:^7.3.67"
     "@vojtechlanka/vue-tags-input": "npm:^3"
-    "@vue-skuilder/common": "npm:0.3.8"
-    "@vue-skuilder/db": "npm:0.3.8"
+    "@vue-skuilder/common": "npm:0.3.10"
+    "@vue-skuilder/db": "npm:0.3.10"
     canvas-confetti: "npm:^1.9.3"
     echarts: "npm:6.1.0"
     highlight.js: "npm:^11.0.1"
@@ -3357,61 +3357,61 @@ __metadata:
     vue: ^3.2.0
     vue-router: ^4.0.0
     vuetify: ^3.0.0
-  checksum: 10c0/0650d24bb0b0f0fb34c5025ad02f0097cb03cb996629d55efe24052067a4dcbc165d4582e7248a82378f0918157f3014242041cd703ec9b2863fedf78edc95e4
+  checksum: 10c0/9dc5da5d60519bf7b507e18da4ab17e1277496855a6ff4245d6bc0bf4c26a6d05fed5678dbfd07599287bcd90ff37bbfb1f69b3db97a63d47deff3d43aaaefad
   languageName: node
   linkType: hard
 
-"@vue-skuilder/common@npm:0.3.8, @vue-skuilder/common@npm:^0.3.8":
-  version: 0.3.8
-  resolution: "@vue-skuilder/common@npm:0.3.8"
+"@vue-skuilder/common@npm:0.3.10, @vue-skuilder/common@npm:^0.3.10":
+  version: 0.3.10
+  resolution: "@vue-skuilder/common@npm:0.3.10"
   dependencies:
     moment: "npm:^2.30.1"
     zod: "npm:^3.23.8"
     zod-to-json-schema: "npm:^3.23.5"
-  checksum: 10c0/805716f5434f45e50cf31427c8565f9cb32405f46b89d55f65822a5082abb5c591d557263e9e25741ec83c806dfeaca5477d17681194957515f699450033efac
+  checksum: 10c0/0958872789a8af5b65a732db8a1758b56d10229648ab62d98b0914ada18c82671b460812a081f2480e71ddb477c53df4ce20ca4c93df8e9fb3671370ecba8e63
   languageName: node
   linkType: hard
 
-"@vue-skuilder/courseware@npm:0.3.8":
-  version: 0.3.8
-  resolution: "@vue-skuilder/courseware@npm:0.3.8"
+"@vue-skuilder/courseware@npm:0.3.10":
+  version: 0.3.10
+  resolution: "@vue-skuilder/courseware@npm:0.3.10"
   dependencies:
-    "@vue-skuilder/common": "npm:0.3.8"
-    "@vue-skuilder/common-ui": "npm:0.3.8"
-    "@vue-skuilder/db": "npm:0.3.8"
+    "@vue-skuilder/common": "npm:0.3.10"
+    "@vue-skuilder/common-ui": "npm:0.3.10"
+    "@vue-skuilder/db": "npm:0.3.10"
     moment: "npm:^2.29.4"
     paper: "npm:^0.12.3"
     vue: "npm:^3.5.13"
   peerDependencies:
     vue: ^3.2.0
-  checksum: 10c0/607d6dd1e855d527458befa835f8fa7610976f5bbfbf622356885db2614e5d1079ba9a2be57237a672b3665da4d5db0bdd3d22921e9ccbf7ff6824fcc39de06c
+  checksum: 10c0/50c8602da884d0ea189a36b81db8fa9744d2963cb98926c8635504fc02910431f23ef804ce7085293df33908f4130d221d9faeea1bcaa5a0629d60a7d8685aea
   languageName: node
   linkType: hard
 
-"@vue-skuilder/db@npm:0.3.8, @vue-skuilder/db@npm:^0.3.8":
-  version: 0.3.8
-  resolution: "@vue-skuilder/db@npm:0.3.8"
+"@vue-skuilder/db@npm:0.3.10, @vue-skuilder/db@npm:^0.3.10":
+  version: 0.3.10
+  resolution: "@vue-skuilder/db@npm:0.3.10"
   dependencies:
     "@nilock2/pouchdb-authentication": "npm:^1.0.2"
-    "@vue-skuilder/common": "npm:0.3.8"
+    "@vue-skuilder/common": "npm:0.3.10"
     cross-fetch: "npm:^4.1.0"
     moment: "npm:^2.29.4"
     pouchdb: "npm:^9.0.0"
     pouchdb-find: "npm:^9.0.0"
     process: "npm:^0.11.10"
     uuid: "npm:^11.1.0"
-  checksum: 10c0/12f025a7c30db7c2643f0ae791808214ab6a5e41ec17330f2961a5031a6c51696004ddfe7bf518dc1374e7fe29a610be9eb89dc4658aecbe142147274c2f85f9
+  checksum: 10c0/843577dc364b312d3cf3a54dd4561f329659f3f489a4303a7d75192e131dd887b4d0d47a213a4152eec776aff1094ff56219a6fcd017ec2714734066767f018b
   languageName: node
   linkType: hard
 
-"@vue-skuilder/edit-ui@npm:0.3.8":
-  version: 0.3.8
-  resolution: "@vue-skuilder/edit-ui@npm:0.3.8"
+"@vue-skuilder/edit-ui@npm:0.3.10":
+  version: 0.3.10
+  resolution: "@vue-skuilder/edit-ui@npm:0.3.10"
   dependencies:
-    "@vue-skuilder/common": "npm:0.3.8"
-    "@vue-skuilder/common-ui": "npm:0.3.8"
-    "@vue-skuilder/courseware": "npm:0.3.8"
-    "@vue-skuilder/db": "npm:0.3.8"
+    "@vue-skuilder/common": "npm:0.3.10"
+    "@vue-skuilder/common-ui": "npm:0.3.10"
+    "@vue-skuilder/courseware": "npm:0.3.10"
+    "@vue-skuilder/db": "npm:0.3.10"
     pinia: "npm:^2.3.0"
     vue: "npm:^3.5.13"
     vuetify: "npm:^3.7.0"
@@ -3419,16 +3419,16 @@ __metadata:
     vue: ^3.2.0
     vue-router: ^4.0.0
     vuetify: ^3.0.0
-  checksum: 10c0/a7c2bc4ebfceed4fd5ee80d6ac443ae8d864ac96d29c58e96486d4dd67260346b760c00e3757536b577d556c78db8dfc88404353c69815f31904751a24995c45
+  checksum: 10c0/fc525f6566aea4c21c7cd88c6db05dfa16867e6c6878c10440c0b5b86d38d2fb02a1804bfe18f42fab4d124171b6899b3fadc205fbf9e2b7d12fd1b978acf1ed
   languageName: node
   linkType: hard
 
-"@vue-skuilder/express@npm:0.3.8":
-  version: 0.3.8
-  resolution: "@vue-skuilder/express@npm:0.3.8"
+"@vue-skuilder/express@npm:0.3.10":
+  version: 0.3.10
+  resolution: "@vue-skuilder/express@npm:0.3.10"
   dependencies:
-    "@vue-skuilder/common": "npm:^0.3.8"
-    "@vue-skuilder/db": "npm:^0.3.8"
+    "@vue-skuilder/common": "npm:^0.3.10"
+    "@vue-skuilder/db": "npm:^0.3.10"
     axios: "npm:^1.12.0"
     cookie-parser: "npm:^1.4.7"
     cors: "npm:^2.8.5"
@@ -3443,20 +3443,20 @@ __metadata:
     pouchdb: "npm:9.0.0"
     winston: "npm:^3.17.0"
     winston-daily-rotate-file: "npm:^5.0.0"
-  checksum: 10c0/70b444955cafaed99ac54dbfa863f59b2f28692fc7a8558d545d507b23686453d6e44b09ceea491375ad60afdb6f644b52c2ea071f2c521864b1c0e5bed9ddf8
+  checksum: 10c0/9eecc4a5eb5dcad0bd86a6f423a9f0b6226abd5c2228ab1632ca4f77f013fd98c1e036b37583a6ddd76a6abffbe66bb18d9bdc06ef66be48032c4e19c614d705
   languageName: node
   linkType: hard
 
-"@vue-skuilder/mcp@npm:0.3.8":
-  version: 0.3.8
-  resolution: "@vue-skuilder/mcp@npm:0.3.8"
+"@vue-skuilder/mcp@npm:0.3.10":
+  version: 0.3.10
+  resolution: "@vue-skuilder/mcp@npm:0.3.10"
   dependencies:
     "@modelcontextprotocol/sdk": "npm:^1.25.2"
-    "@vue-skuilder/common": "npm:0.3.8"
-    "@vue-skuilder/courseware": "npm:0.3.8"
-    "@vue-skuilder/db": "npm:0.3.8"
+    "@vue-skuilder/common": "npm:0.3.10"
+    "@vue-skuilder/courseware": "npm:0.3.10"
+    "@vue-skuilder/db": "npm:0.3.10"
     zod: "npm:^3.23.8"
-  checksum: 10c0/5e8733b8024be0a24af5d256e9a6ff98aa01da72d62217f770c78a19cf9b5653fdb227ff5514fae70a9502ba30b58da8bae8f29a5bba5c80dfc4c14c3a6dd1f9
+  checksum: 10c0/89ae85e3bace746a653777131bea573550e4e87fb9ac28c26f5e4458ea285e79d62f643886a604452824c51ba47df30c6eb3eb32a9d7231bad198b122d9a984c
   languageName: node
   linkType: hard
 
@@ -7433,11 +7433,11 @@ __metadata:
     "@types/subset-font": "npm:^2"
     "@types/three": "npm:^0.186.0"
     "@vitejs/plugin-vue": "npm:^5.2.1"
-    "@vue-skuilder/cli": "npm:0.3.8"
-    "@vue-skuilder/common": "npm:0.3.8"
-    "@vue-skuilder/common-ui": "npm:0.3.8"
-    "@vue-skuilder/courseware": "npm:0.3.8"
-    "@vue-skuilder/db": "npm:0.3.8"
+    "@vue-skuilder/cli": "npm:0.3.10"
+    "@vue-skuilder/common": "npm:0.3.10"
+    "@vue-skuilder/common-ui": "npm:0.3.10"
+    "@vue-skuilder/courseware": "npm:0.3.10"
+    "@vue-skuilder/db": "npm:0.3.10"
     animejs: "npm:4.2.0"
     cypress: "npm:14.1.0"
     events: "npm:^3.3.0"

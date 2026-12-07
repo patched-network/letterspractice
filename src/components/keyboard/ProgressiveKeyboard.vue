@@ -1082,6 +1082,21 @@ const backspacePlacement = computed((): "top" | "space-row" => {
 });
 
 /**
+ * Whether the on-screen Enter key is drawn. Not on width-constrained layouts
+ * (the same phones that put backspace on the space row): there Enter sits
+ * just above backspace and beside M, among keys a child is aiming for, and a
+ * stray tap submits. Every consumer that acts on Enter also shows the big
+ * SubmitAnswerButton whenever Enter is enabled, so nothing is lost.
+ *
+ * Drawing only: Enter stays in the active set, so a physical Enter still
+ * submits. Applied in renderedKeys, not allKeysToRender, because this reads
+ * containerDimensions, which is derived from allKeysToRender's bounds.
+ */
+const showEnterKey = computed(
+    (): boolean => backspacePlacement.value === "top",
+);
+
+/**
  * Type for rendered key with pixel positions
  */
 type RenderedKeyWithPosition = KeyDefinition & {
@@ -1110,7 +1125,11 @@ const renderedKeys = computed((): RenderedKeyWithPosition[] => {
     const gap = keyGap.value;
     const containerWidth = containerDimensions.value.width;
 
-    return allKeysToRender.value.map((key) => {
+    const keys = showEnterKey.value
+        ? allKeysToRender.value
+        : allKeysToRender.value.filter((k) => k.letter !== "enter");
+
+    return keys.map((key) => {
         let x: number;
         let y: number;
         let width: number = size;

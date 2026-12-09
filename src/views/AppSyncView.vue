@@ -15,12 +15,11 @@
         />
         <p v-if="updatesOn" class="mt-2">
           The app gets the latest course and teaching improvements from
-          {{ serverHost }}. Sign in to keep progress across devices and to help
-          tune the course.
+          {{ serverHost }}. Sign in to sync progress across devices and to participate in
+          tuning the course.
         </p>
         <p v-else class="mt-2">
-          Works fully offline: the course is the one this version of the app came
-          with, and nothing is sent anywhere. Progress stays on this device.
+            Fully on-device operation using a local snapshot copy of course curriculum, and local storage of user progress.
         </p>
       </v-card-text>
     </v-card>

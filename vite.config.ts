@@ -42,7 +42,13 @@ if (isApp) {
   // they win over any .env file. The static layer also keeps a couch URL in
   // the environment from mattering.
   process.env.VITE_TARGET = "app";
+  // The build's default layer. The app picks its layer at launch: the static
+  // course unless the learner turned on course updates (src/config/appSync.ts).
   process.env.VITE_DATA_LAYER = "static";
+  // The server for course updates and sign-in. Override both to build an app
+  // for another server.
+  process.env.VITE_COUCH_BASE_URL ||= "letterspractice.com/couch/";
+  process.env.VITE_COUCHDB_PROTOCOL ||= "https";
 }
 const isWebLike = buildMode === "webapp" || isApp;
 

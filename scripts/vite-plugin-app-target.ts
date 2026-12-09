@@ -1,14 +1,17 @@
 /**
  * The installed Android app's build (`BUILD_MODE=app`, `yarn build:app`): the
  * open build on the static course, bundled into the APK by Capacitor
- * (capacitor.config.ts). It makes no network requests at all, which is what
- * keeps it free of F-Droid's anti-feature labels (wd: fdroid/a.1.plan.md).
+ * (capacitor.config.ts). It makes no network requests unless the learner turns
+ * on course updates (src/config/appSync.ts), and then only to the course
+ * server; that is what keeps it free of F-Droid's anti-feature labels.
  *
  * This plugin enforces that on index.html:
  *  - removes every `<!-- web-only -->` … `<!-- /web-only -->` block (analytics,
  *    the old Play Store marker): the web build keeps them as they are;
- *  - replaces the Content-Security-Policy with APP_CSP, which allows nothing
- *    but the app's own files. Anything that slips through the source-level
+ *  - replaces the Content-Security-Policy with appCsp(), which allows nothing
+ *    but the app's own files and the course server (connect-src; the app's
+ *    requests are native via CapacitorHttp, so this is a backstop). Anything
+ *    that slips through the source-level
  *    gating (src/config/target.ts) is then blocked by the WebView rather than
  *    sent;
  *  - fails the build if a deployment overlay is present: the app is the open
@@ -18,7 +21,15 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Plugin } from "vite";
 
-/** Only the app's own origin (Capacitor serves the bundle at https://localhost). */
+/**
+ * The app's own origin (Capacitor serves the bundle at https://localhost), and
+ * for connect-src the course server, if any (`https://host`).
+ */
+export function appCsp(courseServer?: string): string {
+    return APP_CSP.replace("connect-src 'self'", courseServer ? `connect-src 'self' ${courseServer}` : "connect-src 'self'");
+}
+
+/** appCsp() without a course server. */
 export const APP_CSP = [
     "default-src 'self'",
     "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
@@ -33,7 +44,7 @@ export const APP_CSP = [
 const WEB_ONLY = /[ \t]*<!-- web-only -->[\s\S]*?<!-- \/web-only -->[ \t]*\n?/g;
 
 /** index.html as the app ships it. Throws if the markers or the CSP tag are missing. */
-export function appIndexHtml(html: string): string {
+export function appIndexHtml(html: string, courseServer?: string): string {
     const blocks = html.match(WEB_ONLY)?.length ?? 0;
     if (!blocks) throw new Error("app-target: index.html has no <!-- web-only --> block (the analytics must be in one)");
     let out = html.replace(WEB_ONLY, "");
@@ -42,7 +53,7 @@ export function appIndexHtml(html: string): string {
     let found = false;
     out = out.replace(/(http-equiv="Content-Security-Policy"\s+content=")[^"]*(")/, (_m, open: string, close: string) => {
         found = true;
-        return `${open}${APP_CSP}${close}`;
+        return `${open}${appCsp(courseServer)}${close}`;
     });
     if (!found) throw new Error("app-target: no CSP meta tag in index.html");
 
@@ -52,10 +63,20 @@ export function appIndexHtml(html: string): string {
     return out;
 }
 
+/** `https://host` of the CouchDB the app syncs with, from the build env; undefined if unset. */
+export function courseServerOrigin(env: Record<string, string | undefined>): string | undefined {
+    const base = env.VITE_COUCH_BASE_URL || env.VITE_COUCHDB_SERVER;
+    if (!base) return undefined;
+    const protocol = env.VITE_COUCHDB_PROTOCOL === "http" ? "http" : "https";
+    return new URL(`${protocol}://${base}`).origin;
+}
+
 export function appTarget(): Plugin {
+    let courseServer: string | undefined;
     return {
         name: "app-target",
         configResolved(config) {
+            courseServer = courseServerOrigin(config.env);
             if (existsSync(join(config.root, "src/deployment/overlay"))) {
                 throw new Error("app-target: src/deployment/overlay/ is present; the app is the open build. Remove it, or build the webapp.");
             }
@@ -66,7 +87,7 @@ export function appTarget(): Plugin {
         transformIndexHtml: {
             // After deployment-csp and site-url-tags, so their additions are replaced too.
             order: "post",
-            handler: appIndexHtml,
+            handler: (html) => appIndexHtml(html, courseServer),
         },
     };
 }

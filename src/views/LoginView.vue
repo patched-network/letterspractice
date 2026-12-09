@@ -113,6 +113,19 @@ import { resolveLoginIdentifier } from '@vue-skuilder/common-ui';
 import { log } from '@vue-skuilder/common';
 import GoogleSignInOption from '../components/auth/GoogleSignInOption.vue';
 import { IS_APP } from '../config/target';
+import ENV from '../ENVIRONMENT_VARS';
+
+const UNREACHABLE = "Couldn't reach the server. Check your connection and try again.";
+
+/** Does the CouchDB server answer at all? Any HTTP response counts. */
+async function serverReachable(): Promise<boolean> {
+  try {
+    await fetch(`${ENV.COUCHDB_SERVER_PROTOCOL}://${ENV.COUCHDB_SERVER_URL}`, { cache: 'no-store' });
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 const router = useRouter();
 const route = useRoute();
@@ -207,6 +220,13 @@ async function handleLogin() {
     const loginResult = await user.login(loginName, password.value);
 
     if (!loginResult.ok) {
+      // The framework reports a bad password and an unreachable server alike
+      // (ok: false), so ask the server whether it answers at all.
+      if (!(await serverReachable())) {
+        log(`Login failed: server unreachable (${loginResult.error})`);
+        loginError.value = UNREACHABLE;
+        return;
+      }
       log('Login attempt failed - incorrect credentials');
       loginError.value = 'Username or password was incorrect.';
       return;
@@ -230,7 +250,7 @@ async function handleLogin() {
     log('Login attempt failed with exception');
     log(`Login error details: ${JSON.stringify(e)}`);
     console.error('Login error:', e);
-    loginError.value = 'An error occurred. Please try again.';
+    loginError.value = (await serverReachable()) ? 'An error occurred. Please try again.' : UNREACHABLE;
   } finally {
     stopPhasePoll();
     submitting.value = false;

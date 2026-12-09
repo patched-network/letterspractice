@@ -25,7 +25,7 @@
         <span class="fridge-nudge__minor">
           <!-- Emailing needs an account (config/accounts.ts). -->
           <v-btn
-            v-if="HAS_ACCOUNTS"
+            v-if="HAS_WEB_ACCOUNTS"
             variant="text"
             size="x-small"
             :loading="emailState === 'sending'"
@@ -56,7 +56,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { HAS_ACCOUNTS } from '../../config/accounts';
+import { HAS_WEB_ACCOUNTS } from '../../config/accounts';
 import {
   describeColourTargets,
   requestFridgeSheetEmail,

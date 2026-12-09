@@ -93,7 +93,7 @@
                   </span>
                 </p>
                 <!-- Emailing needs an account (config/accounts.ts). -->
-                <p v-if="HAS_ACCOUNTS" class="text-body-2">
+                <p v-if="HAS_WEB_ACCOUNTS" class="text-body-2">
                   <a href="#" @click.prevent="emailFridgeSheet">
                     <v-icon icon="mdi-email-outline" size="16" class="mr-1" />Email it to me
                   </a>
@@ -358,7 +358,7 @@ const showOtherTags = ref(false);
 // ---------------------------------------------------------------------------
 
 import { LESSON_CATALOG } from '@/services/lessons';
-import { HAS_ACCOUNTS } from '@/config/accounts';
+import { HAS_WEB_ACCOUNTS } from '@/config/accounts';
 
 /**
  * Build a map of concept tags → the mastery thresholds that reference them

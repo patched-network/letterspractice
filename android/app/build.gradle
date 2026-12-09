@@ -25,6 +25,11 @@ android {
         includeInBundle = false
     }
     buildTypes {
+        debug {
+            // Test builds: Android's app info shows e.g. "1.0.0-probe-3"
+            // (scripts/build-test-apk.sh). Release builds keep the literal above.
+            versionNameSuffix "-" + (project.findProperty("buildLabel") ?: "dev")
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'

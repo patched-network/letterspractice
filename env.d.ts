@@ -3,6 +3,10 @@
 
 /** The git commit this build came from (vite.config.ts `appVersion`). */
 declare const __APP_VERSION__: string
+/** A test build's label (scripts/build-test-apk.sh), or "". */
+declare const __BUILD_LABEL__: string
+/** When the bundle was built (ISO). */
+declare const __BUILD_TIME__: string
 
 interface ImportMetaEnv {
   /**

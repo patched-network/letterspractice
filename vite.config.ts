@@ -388,5 +388,9 @@ export default defineConfig({
     "process.browser": true,
     "process.version": JSON.stringify(process.version),
     __APP_VERSION__: JSON.stringify(appVersion()),
+    // A test build's label (BUILD_LABEL, scripts/build-test-apk.sh), shown as a
+    // badge so a tester can tell builds apart; "" otherwise (no badge).
+    __BUILD_LABEL__: JSON.stringify(process.env.BUILD_LABEL ?? ""),
+    __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
   },
 });

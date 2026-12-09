@@ -99,6 +99,7 @@ import { useRouter } from 'vue-router';
 import { getDataLayer } from '@vue-skuilder/db';
 import { toCourseElo } from '@vue-skuilder/common';
 import { getUserStatus } from '@vue-skuilder/common-ui';
+import { HAS_ACCOUNTS } from '../config/accounts';
 import { useSessionTracker } from '../stores/sessionTracker';
 import { useStudySession } from '../composables/useStudySession';
 import {
@@ -211,8 +212,10 @@ function stopVerificationPoll() {
 // "Funnel user" == GUEST preview visitor: an sk-guest-* user with no account.
 // GUEST_SESSION_LIMIT (see cap tiers above) applies only to these users; a
 // logged-in account is bounded by the word ceiling, not by sessions.
+// Without accounts (the static course: config/accounts.ts) nobody is in the
+// funnel: there's nothing to sign up for, so no cap and no prompts.
 const isFunnelUser = computed(() => {
-  if (!user) return false;
+  if (!HAS_ACCOUNTS || !user) return false;
   return user.getUsername().startsWith('sk-guest-');
 });
 

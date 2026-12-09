@@ -159,6 +159,15 @@ function loadFromStorage(): OnboardingData {
 }
 
 /**
+ * This device has finished onboarding (localStorage only, so it's synchronous).
+ * The Android app opens to /study once it has, /onboarding until then
+ * (router/index.ts).
+ */
+export function onboardingCompletedLocally(): boolean {
+  return loadFromStorage().completed === true;
+}
+
+/**
  * Attempt to load profile data from UserDB (strategy state).
  * Covers the "cleared browser / new device" case for logged-in users.
  *

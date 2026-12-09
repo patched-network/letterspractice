@@ -13,6 +13,7 @@ import { fontFallbacks } from "./scripts/postcss-font-fallbacks";
 import { markdownHtml } from "./scripts/vite-plugin-markdown-html";
 import { deploymentCsp } from "./scripts/vite-plugin-deployment-csp";
 import { siteUrlTags } from "./scripts/vite-plugin-site-url-tags";
+import { appTarget } from "./scripts/vite-plugin-app-target";
 
 // The app's version, stamped on every study session (the data layer's
 // `appVersion`): the git commit, "-dirty" for a build with uncommitted tracked
@@ -27,8 +28,23 @@ function appVersion(): string {
   }
 }
 
-// Determine build mode from environment variable
+// Determine build mode from environment variable:
+//   webapp   the website (default)
+//   app      the Android app (`yarn build:app`): the open build on the static
+//            course, bundled into the APK by Capacitor. No service worker, no
+//            prerender, no network (scripts/vite-plugin-app-target.ts,
+//            src/config/target.ts). Output: dist-app/.
+//   library  the question components, for the framework's studio
 const buildMode = process.env.BUILD_MODE || "webapp";
+const isApp = buildMode === "app";
+if (isApp) {
+  // Read by Vite's env loading (import.meta.env) after this file runs, and
+  // they win over any .env file. The static layer also keeps a couch URL in
+  // the environment from mattering.
+  process.env.VITE_TARGET = "app";
+  process.env.VITE_DATA_LAYER = "static";
+}
+const isWebLike = buildMode === "webapp" || isApp;
 
 // In dev mode, relax CSP to allow direct connections to the dev CouchDB.
 //
@@ -159,7 +175,7 @@ export default defineConfig({
     staticCourse(),
     // Production builds ship only the icons the app names (~225 of ~7,400),
     // not @mdi/font's full stylesheet: scripts/vite-plugin-mdi-subset.ts.
-    ...(buildMode === "webapp" ? [mdiSubset(__dirname)] : []),
+    ...(isWebLike ? [mdiSubset(__dirname)] : []),
     // <link rel="preload"> for the faces the landing page's first screen
     // uses: its headline (Poppins 700), body (Roboto 400, 700) and the app
     // bar's buttons (Roboto 500). scripts/vite-plugin-preload-fonts.ts; main.ts
@@ -167,7 +183,7 @@ export default defineConfig({
     // Also the icon font (the subset, 13 KB): the static hero's CTA buttons
     // carry icons, and unpreloaded it was found only after the stylesheet had
     // been parsed and the page laid out (~0.9 s on lighthouse-metrics' US West).
-    ...(buildMode === "webapp"
+    ...(isWebLike
       ? [
           preloadFonts([
             /roboto-latin-400-normal-/,
@@ -179,12 +195,15 @@ export default defineConfig({
           // The entry script starts after the first paint, so the
           // prerendered hero never waits for the app's evaluation:
           // scripts/vite-plugin-boot-after-paint.ts.
-          bootAfterPaint(),
+          // Not in the app: it has no prerendered page to paint first.
+          ...(isApp ? [] : [bootAfterPaint()]),
         ]
       : []),
     // PWA: web manifest + service worker, for the webapp build only.
     // Registration and the update policy live in src/services/pwa.ts.
     ...(buildMode === "webapp" && !process.env.VITEST ? [pwaPlugin()] : []),
+    // The Android app's index.html: no analytics, an offline-only CSP.
+    ...(isApp ? [appTarget()] : []),
     // Only include dts plugin for library builds
     ...(buildMode === "library"
       ? [
@@ -211,6 +230,10 @@ export default defineConfig({
     alias: [
       // Alias for internal src paths
       { find: "@", replacement: fileURLToPath(new URL("./src", import.meta.url)) },
+      // The app has no service worker, so no vite-plugin-pwa to provide this.
+      ...(isApp
+        ? [{ find: "virtual:pwa-register", replacement: fileURLToPath(new URL("./src/services/pwaRegisterStub.ts", import.meta.url)) }]
+        : []),
       // Add events alias if needed (often required by dependencies)
       { find: "events", replacement: "events" },
       // Bare `vue` → the runtime-only ESM build, which is what ESM imports of
@@ -252,8 +275,8 @@ export default defineConfig({
   },
   server: {
     port: 5173, // Use standard Vite port for standalone projects
-    // android/ is the Play Store app's Gradle project: thousands of generated
-    // files, none of them the web app's.
+    // android/ is the Android app's Gradle project (Capacitor): thousands of
+    // generated files, none of them the web app's.
     watch: { ignored: ["**/android/**"] },
     proxy: {
       // Business backend (payments + mailer)
@@ -328,15 +351,17 @@ export default defineConfig({
           cssCodeSplit: true,
         }
       : {
-          // Webapp build configuration (existing)
-          sourcemap: true,
+          // Webapp build configuration (existing). The app ships without
+          // source maps (~20 MB of the APK otherwise).
+          sourcemap: !isApp,
           target: "es2020",
           minify: "terser",
           terserOptions: {
             keep_classnames: true,
           },
-          // Standard webapp output directory
-          outDir: "dist",
+          // Standard webapp output directory; the Android app's is
+          // capacitor.config.ts's webDir.
+          outDir: isApp ? "dist-app" : "dist",
           // Never inline a font into CSS as base64: the self-hosted fonts'
           // rarely-used subsets are under Vite's 4 KB default, and inlined
           // they'd sit in the render-blocking stylesheet for every visitor.

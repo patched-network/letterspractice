@@ -24,6 +24,7 @@
 
 import { registerSW } from "virtual:pwa-register";
 import { whenSafeToUnload } from "./sessionCloseGate";
+import { IS_APP } from "../config/target";
 
 /** How often an open app asks the server for a newer worker. */
 const UPDATE_CHECK_INTERVAL_MS = 60 * 60 * 1000;
@@ -98,7 +99,8 @@ function goTo(target: string): void {
  * worker, and an old one must not shadow the dev server.
  */
 export function initPwa(): void {
-  if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
+  // The Android app has no service worker (config/target.ts).
+  if (IS_APP || !import.meta.env.PROD || !("serviceWorker" in navigator)) return;
 
   const reloaded = isReloadLoad();
 

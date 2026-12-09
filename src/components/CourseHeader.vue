@@ -76,7 +76,8 @@
                 </v-btn>
             </transition>
 
-            <AuthStatus />
+            <!-- No accounts in the Android app (config/target.ts). -->
+            <AuthStatus v-if="!IS_APP" />
         </v-app-bar>
     </div>
 </template>
@@ -161,6 +162,7 @@ import { useSessionArrival } from "../composables/useSessionArrival";
 import { useLandingCta, resetLandingCta } from "../composables/useLandingCta";
 import { landingPageCopy } from "../content/landingPageCopy";
 import AuthStatus from "./AuthStatus.vue";
+import { IS_APP } from "../config/target";
 import WordDisplay from "../letterpeople/vue/WordDisplay.vue";
 import type { WordDisplayRef } from "@/letterpeople/vue";
 import { brandWordmarkOptions, brandWordmarkTransform } from "./brandWordmark";

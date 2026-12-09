@@ -76,8 +76,18 @@
                 </v-btn>
             </transition>
 
-            <!-- No accounts in the Android app (config/target.ts). -->
-            <AuthStatus v-if="!IS_APP" />
+            <!-- The Android app's account lives behind its course-updates switch
+                 (/sync, config/appSync.ts). -->
+            <v-btn
+                v-if="IS_APP"
+                to="/sync"
+                icon
+                variant="text"
+                :aria-label="courseUpdatesOn ? 'Course updates: on' : 'Course updates: off'"
+            >
+                <v-icon>{{ courseUpdatesOn ? "mdi-cloud-sync-outline" : "mdi-cloud-off-outline" }}</v-icon>
+            </v-btn>
+            <AuthStatus v-else />
         </v-app-bar>
     </div>
 </template>
@@ -163,6 +173,7 @@ import { useLandingCta, resetLandingCta } from "../composables/useLandingCta";
 import { landingPageCopy } from "../content/landingPageCopy";
 import AuthStatus from "./AuthStatus.vue";
 import { IS_APP } from "../config/target";
+import { appCourseUpdatesOn } from "../config/appSync";
 import WordDisplay from "../letterpeople/vue/WordDisplay.vue";
 import type { WordDisplayRef } from "@/letterpeople/vue";
 import { brandWordmarkOptions, brandWordmarkTransform } from "./brandWordmark";
@@ -171,6 +182,7 @@ defineProps<{
     logo?: string;
 }>();
 
+const courseUpdatesOn = appCourseUpdatesOn();
 const authStore = useAuthStore();
 const route = useRoute();
 const { arrivedFromSession, clearSessionArrival } = useSessionArrival();

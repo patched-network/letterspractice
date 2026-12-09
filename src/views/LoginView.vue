@@ -8,14 +8,14 @@
           </v-card-title>
 
           <v-card-text class="text-left">
-            <GoogleSignInOption text="signin_with" :redirect="redirectTarget" @pending="googlePending = $event" />
+            <GoogleSignInOption v-if="!IS_APP" text="signin_with" :redirect="redirectTarget" @pending="googlePending = $event" />
 
             <v-form @submit.prevent="handleLogin">
               <v-text-field
                 v-model="identifier"
                 :autofocus="!identifier"
                 name="username"
-                label="Email address"
+                :label="IS_APP ? 'Username or email' : 'Email address'"
                 hint="Older accounts can still sign in with a username."
                 persistent-hint
                 inputmode="email"
@@ -75,7 +75,12 @@
                 {{ phaseLabel }}
               </p>
 
-              <div class="d-flex flex-column gap-2">
+              <!-- The app has no password reset or sign-up of its own (no website
+                   backend: config/target.ts); both are on the website. -->
+              <p v-if="IS_APP" class="text-caption text-center text-medium-emphasis">
+                New account or forgotten password: use letterspractice.com, then sign in here.
+              </p>
+              <div v-else class="d-flex flex-column gap-2">
                 <div class="text-center">
                   <router-link to="/request-reset" class="text-caption text-decoration-none">
                     Forgot password?
@@ -107,6 +112,7 @@ import { useConfigStore } from '@vue-skuilder/common-ui';
 import { resolveLoginIdentifier } from '@vue-skuilder/common-ui';
 import { log } from '@vue-skuilder/common';
 import GoogleSignInOption from '../components/auth/GoogleSignInOption.vue';
+import { IS_APP } from '../config/target';
 
 const router = useRouter();
 const route = useRoute();
@@ -183,8 +189,11 @@ async function handleLogin() {
     // email, resolve it to the account username first — server-side and gated
     // on the correct password, so it can't enumerate accounts. A plain username
     // passes straight through.
+    // The app can't reach the resolver (it's on the website's own origin), so
+    // it signs in with the identifier as given: a username, or the email that
+    // newer accounts use as their username.
     let loginName = identifier.value;
-    if (identifier.value.includes('@')) {
+    if (identifier.value.includes('@') && !IS_APP) {
       const resolved = await resolveLoginIdentifier(identifier.value, password.value);
       if (!resolved.ok || !resolved.username) {
         log('Email identifier did not resolve (bad credentials)');

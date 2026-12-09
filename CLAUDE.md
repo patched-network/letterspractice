@@ -113,22 +113,32 @@ Key things to know app-side:
 
 `yarn build:app` builds the installed Android app: the **open build on the
 static course**, bundled into the APK by Capacitor (`capacitor.config.ts`,
-Gradle project in `android/`, store listing in `fastlane/`). It runs entirely
-on the device: no server, no accounts, nothing for sale, no analytics, and no
-INTERNET permission. Two build-time flags gate what the web has and the app
-doesn't:
+Gradle project in `android/`, store listing in `fastlane/`). By default it runs
+entirely on the device: no server, no accounts, nothing for sale, no analytics.
+**Course updates** are the one opt-in (`src/config/appSync.ts`, the `/sync`
+screen): from the next launch the app runs on the CouchDB layer against the
+course server (default letterspractice.com, set in `vite.config.ts`), like the
+web, with optional sign-in to an existing account. Build-time and launch-time
+flags gate what the web has and the app doesn't:
 
-- `IS_APP` (`src/config/target.ts`): web-only surfaces (landing page, sign-in,
-  admin, the service worker). The app's router drops account/admin routes, and
-  `/` goes to onboarding, then /study.
-- `HAS_ACCOUNTS` (`src/config/accounts.ts`): false on any static-course build.
-  Guest caps, sign-up prompts and anything that emails need it.
+- `IS_APP` (`src/config/target.ts`): web-only surfaces (landing page, sign-up,
+  admin, the service worker, the website's own backend). The app's router drops
+  account/admin routes except `/login`, adds `/sync`, and sends `/` to
+  onboarding, then /study.
+- `HAS_ACCOUNTS` (`src/config/accounts.ts`): the run is on CouchDB (web, or the
+  app with course updates on). `HAS_WEB_ACCOUNTS`: accounts on the website only,
+  for the guest cap, sign-up prompts and anything emailed.
 
-New UI that talks to a server, links off-site or sells must check one of these.
-`index.html` marks web-only markup with `<!-- web-only -->` blocks; the app
-build strips them and installs an offline-only CSP
+The app's requests are native (CapacitorHttp), so the course server needs no
+CORS; its session cookie is in the native store, invisible to page JS (ask
+`GET _session`). Android 7.0 lacks Let's Encrypt's root:
+`network_security_config.xml` bundles it. New UI that talks to a server, links
+off-site or sells must check one of the flags. `index.html` marks web-only
+markup with `<!-- web-only -->` blocks; the app build strips them and installs
+a CSP that allows only the app and the course server
 (`scripts/vite-plugin-app-target.ts`), and fails if anything off-device is
-still loaded. `yarn android:debug` builds a debug APK (needs the Android SDK).
+still loaded. `yarn android:debug` builds a debug APK (needs the Android SDK);
+`scripts/build-test-apk.sh <label>` a labelled one for testing on a phone.
 
 The old Play Store TWA (`src/services/androidApp.ts`, `isAndroidApp()`) is
 abandoned and due for removal; don't build on it.

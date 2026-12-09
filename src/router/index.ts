@@ -479,17 +479,20 @@ const routes: Array<RouteRecordRaw> = [
   },
 ];
 
-// The Android app (config/target.ts) has no accounts and no server: it drops
-// every route that signs in, signs up, mails or administers, and sends
-// anything unknown (a stale link, a removed route) to its start.
+// The Android app (config/target.ts) has no website backend: it drops every
+// route that signs up, mails or administers, and sends anything unknown (a
+// stale link, a removed route) to its start. It keeps /login (sign-in with an
+// existing account, when course updates are on: config/appSync.ts) and adds
+// /sync, its course-updates switch.
 const APP_DROPPED_ROUTES =
-  /^\/(login|register|goonup|newsletter|join|pei|verify|request-reset|reset-password|account|sync-error|u|admin|tech-demo|logo-export|__letter-export|__cta-export)(\/|$)/;
+  /^\/(register|goonup|newsletter|join|pei|verify|request-reset|reset-password|account|sync-error|u|admin|tech-demo|logo-export|__letter-export|__cta-export)(\/|$)/;
 
 const router = createRouter({
   history: createWebHistory(),
   routes: IS_APP
     ? [
         ...routes.filter((r) => !APP_DROPPED_ROUTES.test(r.path)),
+        { path: "/sync", name: "app-sync", component: () => import("../views/AppSyncView.vue") },
         { path: "/:pathMatch(.*)*", redirect: "/" },
       ]
     : routes,

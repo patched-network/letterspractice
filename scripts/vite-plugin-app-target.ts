@@ -87,7 +87,12 @@ export function appTarget(): Plugin {
         transformIndexHtml: {
             // After deployment-csp and site-url-tags, so their additions are replaced too.
             order: "post",
-            handler: (html) => appIndexHtml(html, courseServer),
+            // The dev server only (ctx.server): let the app frame itself, for
+            // /dbg/app-screens. Builds keep frame-src 'none'.
+            handler: (html, ctx) => {
+                const out = appIndexHtml(html, courseServer);
+                return ctx.server ? out.replace("frame-src 'none'", "frame-src 'self'") : out;
+            },
         },
     };
 }

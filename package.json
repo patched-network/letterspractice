@@ -26,6 +26,7 @@
   "scripts": {
     "predev": "./scripts/setup-audio.sh",
     "dev": "vite",
+    "dev:app": "BUILD_MODE=app vite --mode app",
     "pack:course": "./scripts/pack-course.sh",
     "dev:local": "./scripts/check-local-links.sh && yarn --cwd content/phoneticAnalytics gen:cards && yarn --cwd content/phoneticAnalytics gen:strategies && yarn --cwd content/phoneticAnalytics db:seed && vite",
     "dev:mobile": "./scripts/setup-audio.sh && VITE_COUCH_BASE_URL=$(ip route get 1.1.1.1 | awk '{print $7; exit}'):5984/ vite --host",

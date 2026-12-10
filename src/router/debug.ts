@@ -404,6 +404,14 @@ export const debugRoutes: RouteRecordRaw[] = [
   // Link-preview cards (og:image): the index of all of them, or one lesson's
   // or page's card alone, which scripts/export-og-cards.ts screenshots. Outside
   // DebugLayout and `bare` (no app header), so the page is just the card.
+  // The Android app's screens at phone/tablet sizes, in iframes. Meant for the
+  // app's dev server (`yarn dev:app`); `bare` so the page isn't framed twice.
+  {
+    path: "/dbg/app-screens",
+    name: "app-screens",
+    component: () => import("../dbg/AppScreensDbg.vue"),
+    meta: { bare: true },
+  },
   {
     path: "/dbg/og",
     name: "og-cards",

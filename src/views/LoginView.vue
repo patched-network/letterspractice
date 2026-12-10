@@ -47,6 +47,16 @@
 
               <v-alert v-if="loginError" type="error" variant="tonal" class="mb-3" density="compact">
                 {{ loginError }}
+                <!-- In the app, signing in is optional: offline, the way on
+                     is to keep studying (or turn course updates back off). -->
+                <div v-if="IS_APP && loginError === UNREACHABLE" class="d-flex flex-wrap ga-2 mt-2">
+                  <v-btn size="small" variant="tonal" to="/study" prepend-icon="mdi-book-open-page-variant">
+                    Keep studying
+                  </v-btn>
+                  <v-btn size="small" variant="text" to="/sync" prepend-icon="mdi-cloud-outline">
+                    Course updates
+                  </v-btn>
+                </div>
               </v-alert>
 
               <v-btn
@@ -77,9 +87,13 @@
 
               <!-- The app has no password reset or sign-up of its own (no website
                    backend: config/target.ts); both are on the website. -->
-              <p v-if="IS_APP" class="text-caption text-center text-medium-emphasis">
-                New account or forgotten password: use letterspractice.com, then sign in here.
-              </p>
+              <div v-if="IS_APP" class="text-center text-body-2">
+                <a :href="APP_SIGNUP_URL" target="_blank" rel="noopener">Create an account on letterspractice.com</a>
+                <div class="mt-1">
+                  <a :href="APP_RESET_URL" target="_blank" rel="noopener" class="text-caption">Forgot password?</a>
+                </div>
+                <p class="text-caption text-medium-emphasis mt-1">Opens in your browser; then sign in here.</p>
+              </div>
               <div v-else class="d-flex flex-column gap-2">
                 <div class="text-center">
                   <router-link to="/request-reset" class="text-caption text-decoration-none">
@@ -113,6 +127,7 @@ import { resolveLoginIdentifier } from '@vue-skuilder/common-ui';
 import { log } from '@vue-skuilder/common';
 import GoogleSignInOption from '../components/auth/GoogleSignInOption.vue';
 import { IS_APP } from '../config/target';
+import { APP_RESET_URL, APP_SIGNUP_URL } from '../config/appSync';
 import ENV from '../ENVIRONMENT_VARS';
 
 const UNREACHABLE = "Couldn't reach the server. Check your connection and try again.";

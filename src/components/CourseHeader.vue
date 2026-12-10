@@ -76,17 +76,35 @@
                 </v-btn>
             </transition>
 
-            <!-- The Android app's account lives behind its course-updates switch
+            <!-- The Android app's menu: the web reaches Study and Progress
+                 through AuthStatus's signed-in menu, which the app has no
+                 use for (guests are the default there). The menu says
+                 whether course updates are on (Course updates item); the account lives behind them
                  (/sync, config/appSync.ts). -->
-            <v-btn
-                v-if="IS_APP"
-                to="/sync"
-                icon
-                variant="text"
-                :aria-label="courseUpdatesOn ? 'Course updates: on' : 'Course updates: off'"
-            >
-                <v-icon>{{ courseUpdatesOn ? "mdi-cloud-sync-outline" : "mdi-cloud-off-outline" }}</v-icon>
-            </v-btn>
+            <v-menu v-if="IS_APP" location="bottom end">
+                <template #activator="{ props: menuProps }">
+                    <v-btn
+                        v-bind="menuProps"
+                        icon
+                        variant="text"
+                        aria-label="Menu"
+                    >
+                        <v-icon>mdi-menu</v-icon>
+                    </v-btn>
+                </template>
+                <v-list density="compact">
+                    <v-list-item to="/study" prepend-icon="mdi-book-open-page-variant" title="Study" />
+                    <v-list-item to="/progress" prepend-icon="mdi-chart-line" title="Progress" />
+                    <v-list-item to="/lessons" prepend-icon="mdi-format-list-bulleted" title="Lessons" />
+                    <v-divider class="my-1" />
+                    <v-list-item
+                        to="/sync"
+                        :prepend-icon="courseUpdatesOn ? 'mdi-cloud-sync-outline' : 'mdi-cloud-off-outline'"
+                        title="Course updates"
+                        :subtitle="courseUpdatesOn ? 'On' : 'Off'"
+                    />
+                </v-list>
+            </v-menu>
             <AuthStatus v-else />
         </v-app-bar>
     </div>

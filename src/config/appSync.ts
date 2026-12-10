@@ -39,3 +39,13 @@ export function setAppCourseUpdates(on: boolean, returnTo = "/sync"): void {
   }
   window.location.replace(returnTo);
 }
+
+/**
+ * The course server's website, where accounts are created (the app has no
+ * sign-up of its own: no website backend, see config/target.ts). Built from
+ * the build env rather than ENVIRONMENT_VARS, which imports this file. A link
+ * here leaves the app: Capacitor opens off-app URLs in the system browser.
+ */
+const SITE = `${import.meta.env.VITE_COUCHDB_PROTOCOL === "http" ? "http" : "https"}://${(import.meta.env.VITE_COUCH_BASE_URL ?? "").split("/")[0]}`;
+export const APP_SIGNUP_URL = `${SITE}/signup`;
+export const APP_RESET_URL = `${SITE}/request-reset`;

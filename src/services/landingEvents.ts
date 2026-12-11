@@ -1,13 +1,14 @@
 /**
- * Landing-page events, recorded as GoatCounter events (cookieless; counts only,
- * never linked to a visitor or a session). Written by the landing page
- * (useLandingTracking, SessionVideoSection) and read back by the deployment's landing-insights admin view, if any.
+ * Landing-page events, sent to the deployment's analytics if it has any
+ * (src/deployment/types.ts, Analytics); the open build sends nothing. Written
+ * by the landing page (useLandingTracking, SessionVideoSection) and read back
+ * by the deployment's landing-insights admin view, if any.
  *
- * The names are an API. GoatCounter keys its history by them, so renaming one
- * splits the series. Add names; don't rename them.
- *
- * GoatCounter's count.js ignores localhost, so dev sessions record nothing.
+ * The names are an API. An analytics service keys its history by them, so
+ * renaming one splits the series. Add names; don't rename them.
  */
+import { deployment } from '../deployment';
+
 
 /**
  * Section ids, carried as `data-track-seen` on each landing section's root
@@ -51,14 +52,9 @@ export const landingEvent = {
   signupSubmit: 'signup-submit',
 } as const;
 
-type GoatCounter = {
-  count?: (vars: { path: string; title?: string; event?: boolean }) => void;
-};
-
-/** Record one event. No-op when GoatCounter isn't loaded (blocked, self-hosted without it). */
+/** Record one event. No-op without a deployment's analytics. */
 export function track(name: string): void {
-  // count.js ignores localhost, so this is the only way to see events in dev.
+  // The way to see events in dev (an analytics service may ignore localhost).
   if (import.meta.env.DEV) console.debug('[track]', name);
-  const gc = (window as unknown as { goatcounter?: GoatCounter }).goatcounter;
-  gc?.count?.({ path: name, title: name, event: true });
+  deployment.analytics?.event(name);
 }

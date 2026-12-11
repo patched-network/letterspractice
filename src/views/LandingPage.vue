@@ -63,7 +63,7 @@ import { useLandingTracking } from "../composables/useLandingTracking";
 import { ensureCourseware } from "../services/courseware";
 import { ensureDeferredVuetify } from "../services/vuetifyDeferred";
 
-// Section visibility, CTA/link clicks and signup submits → GoatCounter events.
+// Section visibility, CTA/link clicks and signup submits → analytics events (if the deployment has any).
 // Names and semantics: services/landingEvents.ts.
 const root = ref<HTMLElement | null>(null);
 useLandingTracking(root);

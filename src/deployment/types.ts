@@ -23,4 +23,22 @@ export interface Deployment {
     adminPanels?: AdminPanel[];
     /** Rendered at the top of the admin index, e.g. alarms. No props. */
     adminWidgets?: Component[];
+    /** Usage counting. Without one, nothing is counted or sent. */
+    analytics?: Analytics;
+}
+
+/**
+ * Where the app reports usage, if the deployment counts it. The open build
+ * has none, so it loads no counter and sends nothing.
+ */
+export interface Analytics {
+    /**
+     * One page view, for every navigation including the first load. The app
+     * has already dropped the query string, skipped /admin, /dbg and
+     * measurement runs, and redacted its own one-time tokens (/join/<token>).
+     * Tokens in the deployment's own routes are the deployment's to redact.
+     */
+    pageview(path: string): void;
+    /** One named event (services/landingEvents.ts). */
+    event(name: string): void;
 }

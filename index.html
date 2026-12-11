@@ -126,7 +126,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta
             http-equiv="Content-Security-Policy"
-            content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com/gsi/ https://gc.zgo.at; frame-src 'self' https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/ https://*.goatcounter.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/; font-src 'self' data:; img-src 'self' data: https:; media-src 'self' blob:"
+            content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com/gsi/; frame-src 'self' https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/; font-src 'self' data:; img-src 'self' data: https:; media-src 'self' blob:"
         />
         <!--
             Fonts are self-hosted (@fontsource, imported in main.ts), not
@@ -149,31 +149,5 @@
         -->
         <div id="app"></div>
         <script type="module" src="/src/main.ts"></script>
-        <!-- web-only -->
-        <!-- GoatCounter analytics (privacy-friendly, no cookies) (web only: the Android app strips web-only blocks, scripts/vite-plugin-app-target.ts) -->
-        <script>
-            // Redact query strings and one-time-token path segments (e.g.
-            // /verify?token=..., /reset-password?token=..., /join/<token>,
-            // /gift/claim/<token>) before they reach GoatCounter's dashboard.
-            // Keep in sync with the router.afterEach redaction in
-            // src/router/index.ts.
-            window.goatcounter = {
-                path: function (p) {
-                    var path = p.split('?')[0];
-                    // Don't track admin pageloads (covers the initial load;
-                    // client-side nav within /admin is skipped separately in
-                    // src/router/index.ts).
-                    if (path.startsWith('/admin')) return false;
-                    // Nightly measurement runs of /peek (PeekView, ?perf=session).
-                    if (/[?&]perf=session(&|$)/.test(p)) return false;
-                    return path
-                        .replace(/^\/join\/.+/, '/join/[redacted]')
-                        .replace(/^\/gift\/claim\/.+/, '/gift/claim/[redacted]');
-                },
-            };
-        </script>
-        <script data-goatcounter="https://letterspractice.goatcounter.com/count"
-                async src="https://gc.zgo.at/count.js"></script>
-        <!-- /web-only -->
     </body>
 </html>

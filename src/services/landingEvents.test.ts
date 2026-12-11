@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LANDING_CTAS, LANDING_SECTIONS, VIDEO_QUARTILES, landingEvent } from './landingEvents';
 
-// GoatCounter keys its history by these names; renaming one splits the series.
+// Analytics keys its history by these names; renaming one splits the series.
 // If this test fails, you renamed or removed an event. Add a new name instead,
 // or update this list knowing the old series stops here.
 describe('landing event names', () => {

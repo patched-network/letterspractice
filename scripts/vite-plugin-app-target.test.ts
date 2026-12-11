@@ -28,10 +28,6 @@ describe("appIndexHtml", () => {
         expect(out).toContain("default-src 'self';");
     });
 
-    it("refuses a page without web-only markers", () => {
-        expect(() => appIndexHtml(csp("default-src 'self'"))).toThrow(/web-only/);
-    });
-
     it("refuses unbalanced markers", () => {
         expect(() => appIndexHtml(`${csp("x")}<!-- web-only -->a<!-- /web-only --><!-- web-only -->`)).toThrow(/unbalanced/);
     });

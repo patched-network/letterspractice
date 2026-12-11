@@ -6,8 +6,10 @@
  * server; that is what keeps it free of F-Droid's anti-feature labels.
  *
  * This plugin enforces that on index.html:
- *  - removes every `<!-- web-only -->` … `<!-- /web-only -->` block (analytics,
- *    the old Play Store marker): the web build keeps them as they are;
+ *  - removes every `<!-- web-only -->` … `<!-- /web-only -->` block (the old
+ *    Play Store marker): the web build keeps them as they are. (Analytics
+ *    isn't in index.html at all: a deployment adds it through its overlay,
+ *    and the app has none);
  *  - replaces the Content-Security-Policy with appCsp(), which allows nothing
  *    but the app's own files and the course server (connect-src; the app's
  *    requests are native via CapacitorHttp, so this is a backstop). Anything
@@ -43,10 +45,8 @@ export const APP_CSP = [
 
 const WEB_ONLY = /[ \t]*<!-- web-only -->[\s\S]*?<!-- \/web-only -->[ \t]*\n?/g;
 
-/** index.html as the app ships it. Throws if the markers or the CSP tag are missing. */
+/** index.html as the app ships it. Throws on unbalanced markers, a missing CSP tag, or anything off-device left. */
 export function appIndexHtml(html: string, courseServer?: string): string {
-    const blocks = html.match(WEB_ONLY)?.length ?? 0;
-    if (!blocks) throw new Error("app-target: index.html has no <!-- web-only --> block (the analytics must be in one)");
     let out = html.replace(WEB_ONLY, "");
     if (/<!-- \/?web-only -->/.test(out)) throw new Error("app-target: unbalanced <!-- web-only --> markers in index.html");
 

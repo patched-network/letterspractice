@@ -669,26 +669,23 @@ router.afterEach((to, _from, failure) => {
   if (!failure) applyPageMeta(resolvePageMeta(to));
 });
 
-// GoatCounter SPA tracking - track client-side navigations
+// Page views, to the deployment's analytics if it has any (src/deployment/);
+// the open build counts nothing. Every navigation, the first load included.
 router.afterEach((to, _from, failure) => {
-  if (!failure) clearStaleBuildRecovery();
+  if (failure) return;
+  clearStaleBuildRecovery();
 
-  // Skip tracking for debug and admin routes
+  const analytics = deployment.analytics;
+  if (!analytics) return;
+  // Not debug or admin pages, nor the nightly measurement runs of /peek
+  // (PeekView, ?perf=session).
   if (to.path.startsWith('/dbg') || to.path.startsWith('/admin')) return;
-
-  // GoatCounter exposes window.goatcounter when loaded
-  const gc = (window as unknown as { goatcounter?: { count: (vars: { path: string }) => void } }).goatcounter;
-  if (gc?.count) {
-    // Redact one-time tokens embedded in the path (e.g. /join/<token>,
-    // /gift/claim/<token>) so they never reach GoatCounter's dashboard. A gift
-    // token is a bearer credential — leaking it into analytics would hand the
-    // gift to anyone with dashboard access. Keep in sync with the
-    // window.goatcounter.path redaction in index.html.
-    const path = to.path
-      .replace(/^\/join\/.+/, '/join/[redacted]')
-      .replace(/^\/gift\/claim\/.+/, '/gift/claim/[redacted]');
-    gc.count({ path });
-  }
+  if (to.query.perf === 'session') return;
+  // to.path carries no query string (where /verify and /reset-password keep
+  // their tokens). Redact the token in /join/<token>: it is a credential, and
+  // anyone with dashboard access would see it. The deployment redacts its own
+  // routes' tokens (types.ts, Analytics).
+  analytics.pageview(to.path.replace(/^\/join\/.+/, '/join/[redacted]'));
 });
 
 export default router;

@@ -258,6 +258,8 @@ const showStudyButton = computed(() => {
     if (!authStore.isLoggedIn) return false;
     // Already studying — the CTA is redundant on every /study* route.
     if (route.path === "/study" || route.path.startsWith("/study/")) return false;
+    // A route that stands in for the study screen (/dbg/shot, for store screenshots).
+    if (route.meta.studyScreen) return false;
     // Just finished a session and landed on /progress — don't nag to study more.
     if (route.path === "/progress" && arrivedFromSession.value) return false;
     return true;

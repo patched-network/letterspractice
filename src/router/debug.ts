@@ -412,6 +412,15 @@ export const debugRoutes: RouteRecordRaw[] = [
     component: () => import("../dbg/AppScreensDbg.vue"),
     meta: { bare: true },
   },
+  // One exercise with fixed content in the study screen, for store
+  // screenshots (scripts/store-screenshots.ts).
+  {
+    path: "/dbg/shot/:type",
+    name: "store-shot",
+    component: () => import("../dbg/ScreenshotDbg.vue"),
+    // The header treats it as a study screen (no "Study Now")
+    meta: { studyScreen: true },
+  },
   {
     path: "/dbg/og",
     name: "og-cards",

@@ -397,6 +397,11 @@
                             >📱 Android App Screens (at phone/tablet sizes; run <code>yarn dev:app</code>)</router-link
                         >
                     </li>
+                    <li>
+                        <router-link to="/dbg/shot/missing-letters"
+                            >📸 Store screenshot: one exercise, fixed content (also <code>who-said-that</code>, <code>word-selection</code>; <code>scripts/store-screenshots.ts</code>)</router-link
+                        >
+                    </li>
                 </ul>
             </section>
 

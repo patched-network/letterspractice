@@ -7,6 +7,8 @@ node_modules/
 /dist
 /build
 /dist-lib
+/dist-app
+/dist-apk
 
 # Local env files
 .env

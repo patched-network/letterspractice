@@ -8,14 +8,14 @@
           </v-card-title>
 
           <v-card-text class="text-left">
-            <GoogleSignInOption text="signin_with" :redirect="redirectTarget" @pending="googlePending = $event" />
+            <GoogleSignInOption v-if="!IS_APP" text="signin_with" :redirect="redirectTarget" @pending="googlePending = $event" />
 
             <v-form @submit.prevent="handleLogin">
               <v-text-field
                 v-model="identifier"
                 :autofocus="!identifier"
                 name="username"
-                label="Email address"
+                :label="IS_APP ? 'Username or email' : 'Email address'"
                 hint="Older accounts can still sign in with a username."
                 persistent-hint
                 inputmode="email"
@@ -47,6 +47,16 @@
 
               <v-alert v-if="loginError" type="error" variant="tonal" class="mb-3" density="compact">
                 {{ loginError }}
+                <!-- In the app, signing in is optional: offline, the way on
+                     is to keep studying (or turn course updates back off). -->
+                <div v-if="IS_APP && loginError === UNREACHABLE" class="d-flex flex-wrap ga-2 mt-2">
+                  <v-btn size="small" variant="tonal" to="/study" prepend-icon="mdi-book-open-page-variant">
+                    Keep studying
+                  </v-btn>
+                  <v-btn size="small" variant="text" to="/sync" prepend-icon="mdi-cloud-outline">
+                    Course updates
+                  </v-btn>
+                </div>
               </v-alert>
 
               <v-btn
@@ -75,7 +85,16 @@
                 {{ phaseLabel }}
               </p>
 
-              <div class="d-flex flex-column gap-2">
+              <!-- The app has no password reset or sign-up of its own (no website
+                   backend: config/target.ts); both are on the website. -->
+              <div v-if="IS_APP" class="text-center text-body-2">
+                <a :href="APP_SIGNUP_URL" target="_blank" rel="noopener">Create an account on letterspractice.com</a>
+                <div class="mt-1">
+                  <a :href="APP_RESET_URL" target="_blank" rel="noopener" class="text-caption">Forgot password?</a>
+                </div>
+                <p class="text-caption text-medium-emphasis mt-1">Opens in your browser; then sign in here.</p>
+              </div>
+              <div v-else class="d-flex flex-column gap-2">
                 <div class="text-center">
                   <router-link to="/request-reset" class="text-caption text-decoration-none">
                     Forgot password?
@@ -107,6 +126,21 @@ import { useConfigStore } from '@vue-skuilder/common-ui';
 import { resolveLoginIdentifier } from '@vue-skuilder/common-ui';
 import { log } from '@vue-skuilder/common';
 import GoogleSignInOption from '../components/auth/GoogleSignInOption.vue';
+import { IS_APP } from '../config/target';
+import { APP_RESET_URL, APP_SIGNUP_URL } from '../config/appSync';
+import ENV from '../ENVIRONMENT_VARS';
+
+const UNREACHABLE = "Couldn't reach the server. Check your connection and try again.";
+
+/** Does the CouchDB server answer at all? Any HTTP response counts. */
+async function serverReachable(): Promise<boolean> {
+  try {
+    await fetch(`${ENV.COUCHDB_SERVER_PROTOCOL}://${ENV.COUCHDB_SERVER_URL}`, { cache: 'no-store' });
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 const router = useRouter();
 const route = useRoute();
@@ -183,8 +217,11 @@ async function handleLogin() {
     // email, resolve it to the account username first — server-side and gated
     // on the correct password, so it can't enumerate accounts. A plain username
     // passes straight through.
+    // The app can't reach the resolver (it's on the website's own origin), so
+    // it signs in with the identifier as given: a username, or the email that
+    // newer accounts use as their username.
     let loginName = identifier.value;
-    if (identifier.value.includes('@')) {
+    if (identifier.value.includes('@') && !IS_APP) {
       const resolved = await resolveLoginIdentifier(identifier.value, password.value);
       if (!resolved.ok || !resolved.username) {
         log('Email identifier did not resolve (bad credentials)');
@@ -198,6 +235,13 @@ async function handleLogin() {
     const loginResult = await user.login(loginName, password.value);
 
     if (!loginResult.ok) {
+      // The framework reports a bad password and an unreachable server alike
+      // (ok: false), so ask the server whether it answers at all.
+      if (!(await serverReachable())) {
+        log('Login failed: server unreachable');
+        loginError.value = UNREACHABLE;
+        return;
+      }
       log('Login attempt failed - incorrect credentials');
       loginError.value = 'Username or password was incorrect.';
       return;
@@ -221,7 +265,7 @@ async function handleLogin() {
     log('Login attempt failed with exception');
     log(`Login error details: ${JSON.stringify(e)}`);
     console.error('Login error:', e);
-    loginError.value = 'An error occurred. Please try again.';
+    loginError.value = (await serverReachable()) ? 'An error occurred. Please try again.' : UNREACHABLE;
   } finally {
     stopPhasePoll();
     submitting.value = false;

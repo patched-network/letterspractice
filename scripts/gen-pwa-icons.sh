@@ -55,4 +55,32 @@ for f in "$OUT/pwa-maskable-512x512.png" "$OUT/apple-touch-icon.png"; do
   convert "$f" -background "$BG" -alpha remove -alpha off "$f"
 done
 
+# Android app launcher icons (android/, Capacitor). Adaptive icon: the glyph
+# on a transparent 108dp foreground, inside the launcher's 66dp safe circle
+# (0.61 of the side; 0.58 leaves air), over ic_launcher_background (BG).
+# Legacy icons (Android 7, before adaptive icons): opaque, glyph in the
+# maskable proportions.
+RES=android/app/src/main/res
+if [ -d "$RES" ]; then
+  safe_box() {
+    awk -v s="$1" -v w="$gw" -v h="$gh" \
+      'BEGIN { d = sqrt(w*w + h*h); printf "%d", s * 0.58 * (w > h ? w : h) / d }'
+  }
+  for d in mdpi:1 hdpi:1.5 xhdpi:2 xxhdpi:3 xxxhdpi:4; do
+    dens=${d%%:*}; k=${d##*:}
+    fg=$(awk -v k="$k" 'BEGIN { printf "%d", 108 * k }')
+    legacy=$(awk -v k="$k" 'BEGIN { printf "%d", 48 * k }')
+    fit "$fg" "$(safe_box "$fg")" none "$RES/mipmap-$dens/ic_launcher_foreground.png"
+    fit "$legacy" "$(diag_box "$legacy")" "$BG" "$RES/mipmap-$dens/ic_launcher.png"
+    convert "$RES/mipmap-$dens/ic_launcher.png" -background "$BG" -alpha remove -alpha off "$RES/mipmap-$dens/ic_launcher.png"
+    cp "$RES/mipmap-$dens/ic_launcher.png" "$RES/mipmap-$dens/ic_launcher_round.png"
+  done
+  cat > "$RES/values/ic_launcher_background.xml" <<XML
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">$BG</color>
+</resources>
+XML
+fi
+
 identify "$OUT"/favicon-*.png "$OUT"/favicon.ico "$OUT"/pwa-*.png "$OUT"/apple-touch-icon.png

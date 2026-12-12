@@ -64,6 +64,8 @@ import {
   recoverFromStaleBuild,
 } from "../services/pwa";
 import { isAndroidApp } from "../services/androidApp";
+import { IS_APP } from "../config/target";
+import { onboardingCompletedLocally } from "../stores/onboarding";
 import { applyPageMeta, resolvePageMeta } from "../services/pageMeta";
 import { resolveLessonShortKey } from "../services/lessonShortLinks";
 import { ensureCourseware } from "../services/courseware";
@@ -102,11 +104,19 @@ declare module "vue-router" {
 // drawn in og/OgCardFrame.vue, registered in OgCardsDbg's PAGE_CARD_COMPONENTS;
 // then export it (scripts/export-og-cards.ts <id>) and commit the PNG.
 const routes: Array<RouteRecordRaw> = [
-  {
-    path: "/",
-    name: "home",
-    component: LandingPage,
-  },
+  // The Android app has no landing page: it opens to onboarding the first
+  // time, then straight to study (config/target.ts).
+  IS_APP
+    ? {
+        path: "/",
+        name: "home",
+        redirect: () => (onboardingCompletedLocally() ? "/study" : "/onboarding"),
+      }
+    : {
+        path: "/",
+        name: "home",
+        component: LandingPage,
+      },
   {
     path: "/roadmap",
     name: "roadmap",
@@ -469,9 +479,23 @@ const routes: Array<RouteRecordRaw> = [
   },
 ];
 
+// The Android app (config/target.ts) has no website backend: it drops every
+// route that signs up, mails or administers, and sends anything unknown (a
+// stale link, a removed route) to its start. It keeps /login (sign-in with an
+// existing account, when course updates are on: config/appSync.ts) and adds
+// /sync, its course-updates switch.
+const APP_DROPPED_ROUTES =
+  /^\/(register|goonup|newsletter|join|pei|verify|request-reset|reset-password|account|sync-error|u|admin|tech-demo|logo-export|__letter-export|__cta-export)(\/|$)/;
+
 const router = createRouter({
   history: createWebHistory(),
-  routes,
+  routes: IS_APP
+    ? [
+        ...routes.filter((r) => !APP_DROPPED_ROUTES.test(r.path)),
+        { path: "/sync", name: "app-sync", component: () => import("../views/AppSyncView.vue") },
+        { path: "/:pathMatch(.*)*", redirect: "/" },
+      ]
+    : routes,
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition;
     // Same page, new query (e.g. /curriculum's ?age): the page keeps its place

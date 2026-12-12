@@ -157,6 +157,7 @@ import PunctuationThinking from '../components/loading/PunctuationThinking.vue';
 import { ENTITLEMENT_COURSE_ID } from '../services/courseEntitlement';
 import { getReachableWordCount } from '../services/userState';
 import { entitlement, sellOffer } from '../entitlement';
+import { HAS_WEB_ACCOUNTS } from '../config/accounts';
 
 // ---------------------------------------------------------------------------
 // Dependencies
@@ -461,7 +462,9 @@ const initializeKeyboardBaseLetters = async () => {
 // Session-End CTA Tier
 // ---------------------------------------------------------------------------
 
-const isFunnelUser = computed(() => user.getUsername().startsWith('sk-guest-'));
+// Website with accounts only (config/accounts.ts): no sign-up prompt on the
+// static course or in the Android app.
+const isFunnelUser = computed(() => HAS_WEB_ACCOUNTS && user.getUsername().startsWith('sk-guest-'));
 
 const userTier = computed((): 'funnel' | 'trial' | 'paid' | 'unknown' => {
   if (isFunnelUser.value) return 'funnel';

@@ -3,11 +3,15 @@
  * Monkey-patches globalThis.Date so that Date.now() and new Date() reflect
  * a shifted time — useful for playtesting SRS scheduling without waiting real days.
  *
- * Only active on localhost. Safe to import anywhere; all functions no-op in prod.
+ * Only active on localhost, and never in the Android app, which is served from
+ * https://localhost too (Capacitor) but is a real learner's device: there the
+ * session-end increment would move the clock a day per session. Safe to
+ * import anywhere; all functions no-op in prod.
  */
 
 import { ref } from 'vue';
 import { getDataLayer } from '@vue-skuilder/db';
+import { IS_APP } from '../config/target';
 
 const STORAGE_KEY_PREFIX = '__dev_date_offset_days';
 
@@ -26,7 +30,7 @@ function storageKey(): string {
 export const devDayOffset = ref(0);
 
 export function isDevMode(): boolean {
-  return window.location.hostname === 'localhost';
+  return !IS_APP && window.location.hostname === 'localhost';
 }
 
 export function applyDevDateOffset(days: number): void {

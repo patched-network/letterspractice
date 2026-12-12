@@ -1,0 +1,22 @@
+<p><b>PLACEHOLDER: draft copy pending a human rewrite. Not for submission.</b></p>
+
+<p>Read to your child every day. When they're ready (usually somewhere between 2 and 5), add a few minutes each day of LettersPractice: short, age-appropriate phonics sessions, so they can start finding sounds and words on the page.</p>
+
+<p>The letters are characters. They speak their sounds, show how they're made, and practise things of their own (juggling, dancing) as your child practises reading. Sessions are a few minutes long and built for a child sitting with a grown-up: large touch keys, recorded speech for every word and sound, and no reading needed to take part.</p>
+
+<p><b>What's in it</b></p>
+<ul>
+<li>A full phonics curriculum, from first letter sounds to letter teams, introduced in lessons and then reviewed with spaced repetition</li>
+<li>A learning engine that adapts what comes next to what your child knows</li>
+<li>Recorded audio for every word and sound in the course</li>
+<li>Progress view for the grown-up, and a printable fridge sheet</li>
+</ul>
+
+<p><b>Private by design</b></p>
+<ul>
+<li>Works fully offline: the whole course and its audio are inside the app</li>
+<li>No account, no sign-up, no ads, no analytics. The app has no internet permission</li>
+<li>Progress stays on this device (uninstalling the app removes it)</li>
+</ul>
+
+<p>LettersPractice is free software (AGPL-3.0-or-later). The recorded audio is licensed separately under CC BY-NC 4.0. The same course runs on the web at letterspractice.com.</p>

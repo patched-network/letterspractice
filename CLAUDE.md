@@ -109,16 +109,39 @@ Key things to know app-side:
   checklist + unassigned/deferred pools against the live DB.
 
 
-# Play Store app (TWA)
+# Android app (F-Droid)
 
-A Google Play release is in progress (stalled as of 2026-11-04; not
-published, so the product is web-only for now): a Trusted Web Activity
-wrapping the live site, so once it ships every web deploy is live in the app
-with no Play review. Play's billing policy forbids selling, or pointing to web
-checkout, inside the app: **any UI that sells, shows a price, or links to
-`/checkout` / `/gift` must be hidden when `isAndroidApp()`
-(`src/services/androidApp.ts`) is true.** Keep that working even while the app
-is unpublished. The wrapper project lives with the deployment, not in this repo.
+`yarn build:app` builds the installed Android app: the **open build on the
+static course**, bundled into the APK by Capacitor (`capacitor.config.ts`,
+Gradle project in `android/`, store listing in `fastlane/`). By default it runs
+entirely on the device: no server, no accounts, nothing for sale, no analytics.
+**Course updates** are the one opt-in (`src/config/appSync.ts`, the `/sync`
+screen): from the next launch the app runs on the CouchDB layer against the
+course server (default letterspractice.com, set in `vite.config.ts`), like the
+web, with optional sign-in to an existing account. Build-time and launch-time
+flags gate what the web has and the app doesn't:
+
+- `IS_APP` (`src/config/target.ts`): web-only surfaces (landing page, sign-up,
+  admin, the service worker, the website's own backend). The app's router drops
+  account/admin routes except `/login`, adds `/sync`, and sends `/` to
+  onboarding, then /study.
+- `HAS_ACCOUNTS` (`src/config/accounts.ts`): the run is on CouchDB (web, or the
+  app with course updates on). `HAS_WEB_ACCOUNTS`: accounts on the website only,
+  for the guest cap, sign-up prompts and anything emailed.
+
+The app's requests are native (CapacitorHttp), so the course server needs no
+CORS; its session cookie is in the native store, invisible to page JS (ask
+`GET _session`). Android 7.0 lacks Let's Encrypt's root:
+`network_security_config.xml` bundles it. New UI that talks to a server, links
+off-site or sells must check one of the flags. `index.html` marks web-only
+markup with `<!-- web-only -->` blocks; the app build strips them and installs
+a CSP that allows only the app and the course server
+(`scripts/vite-plugin-app-target.ts`), and fails if anything off-device is
+still loaded. `yarn android:debug` builds a debug APK (needs the Android SDK);
+`scripts/build-test-apk.sh <label>` a labelled one for testing on a phone.
+
+The old Play Store TWA (`src/services/androidApp.ts`, `isAndroidApp()`) is
+abandoned and due for removal; don't build on it.
 
 
 # Public pages: search, link previews, AI crawlers

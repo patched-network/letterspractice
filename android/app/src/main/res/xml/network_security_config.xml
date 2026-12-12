@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 7.0 (API 24, the app's floor) predates Let's Encrypt's ISRG Root X1
+     in the system store (added in 7.1.1), so HTTPS to a Let's Encrypt server
+     (letterspractice.com included) fails there. Trust it explicitly, alongside
+     the system roots. The app's requests are native (CapacitorHttp,
+     capacitor.config.ts), so this config applies to them. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/isrg_root_x1" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

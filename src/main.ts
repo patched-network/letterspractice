@@ -3,6 +3,7 @@ import "@mdi/font/css/materialdesignicons.css";
 
 import { initPwa } from "./services/pwa";
 import { scheduleBootCourseSync } from "./services/courseSync";
+import { IS_APP } from "./config/target";
 
 // Set global runtime configuration BEFORE importing vue-skuilder packages
 // This allows library code to access runtime config values
@@ -19,7 +20,8 @@ window.__SKUILDER_CONFIG__ = {
   apiBase: import.meta.env.VITE_API_BASE_URL || '/express',
 };
 
-if (window.location.hostname === 'localhost') {
+// Not the Android app: Capacitor serves it from https://localhost too.
+if (window.location.hostname === 'localhost' && !IS_APP) {
   document.title = '[dev] ' + document.title;
 }
 

@@ -25,6 +25,7 @@
         <div v-if="devDayOffset > 0" class="dev-date-badge">
           date: +{{ devDayOffset }}d
         </div>
+        <BuildBadge />
     </v-app>
 </template>
 
@@ -34,6 +35,7 @@ import { devDayOffset, initDevDateOffset } from "./dbg/devDateOffset";
 import { useTheme } from "vuetify";
 import { useCourseConfig } from "./composables/useCourseConfig";
 import CourseHeader from "./components/CourseHeader.vue";
+import BuildBadge from "./components/BuildBadge.vue";
 import {
     SkMouseTrap,
     SkldrMouseTrap,

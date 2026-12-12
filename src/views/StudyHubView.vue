@@ -99,6 +99,7 @@ import { useRouter } from 'vue-router';
 import { getDataLayer } from '@vue-skuilder/db';
 import { toCourseElo } from '@vue-skuilder/common';
 import { getUserStatus } from '@vue-skuilder/common-ui';
+import { HAS_WEB_ACCOUNTS } from '../config/accounts';
 import { useSessionTracker } from '../stores/sessionTracker';
 import { useStudySession } from '../composables/useStudySession';
 import {
@@ -211,8 +212,11 @@ function stopVerificationPoll() {
 // "Funnel user" == GUEST preview visitor: an sk-guest-* user with no account.
 // GUEST_SESSION_LIMIT (see cap tiers above) applies only to these users; a
 // logged-in account is bounded by the word ceiling, not by sessions.
+// Only on the website with accounts (config/accounts.ts): on the static course
+// there's nothing to sign up for, and in the Android app sign-in is optional,
+// so no cap and no prompts.
 const isFunnelUser = computed(() => {
-  if (!user) return false;
+  if (!HAS_WEB_ACCOUNTS || !user) return false;
   return user.getUsername().startsWith('sk-guest-');
 });
 

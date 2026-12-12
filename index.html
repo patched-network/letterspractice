@@ -77,6 +77,7 @@
                before mount (services/androidApp.ts; Play billing policy). */
             html[data-android-app] [data-prerendered] .hero-pricing { display: none; }
         </style>
+        <!-- web-only -->
         <script>
             // The Play Store app's marker, read before first paint for the rule
             // above. Same param and key as services/androidApp.ts.
@@ -86,6 +87,7 @@
                 }
             } catch (e) {}
         </script>
+        <!-- /web-only -->
         <noscript><style>
             [data-prerendered] { display: block !important; }
             [data-prerendered] [data-prerender-off] { display: revert !important; }

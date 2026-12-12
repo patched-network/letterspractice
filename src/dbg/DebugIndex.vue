@@ -392,6 +392,11 @@
                             >📋 Lessons Catalog</router-link
                         >
                     </li>
+                    <li>
+                        <router-link to="/dbg/app-screens"
+                            >📱 Android App Screens (at phone/tablet sizes; run <code>yarn dev:app</code>)</router-link
+                        >
+                    </li>
                 </ul>
             </section>
 

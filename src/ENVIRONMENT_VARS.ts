@@ -3,6 +3,8 @@ type ProtocolString = "http" | "https";
 
 import config from "../skuilder.config.json";
 import { resolveDataLayerType } from "./config/dataLayer";
+import { IS_APP } from "./config/target";
+import { appCourseUpdatesOn } from "./config/appSync";
 
 export interface Environment {
   /**
@@ -67,7 +69,13 @@ const ENV: Environment = {
 
   STATIC_COURSE_ID: config.course,
 
-  DATALAYER_TYPE: resolveDataLayerType(import.meta.env, config.dataLayerType as "couch" | "static"),
+  // The Android app chooses at launch: CouchDB if the learner turned on course
+  // updates, else the bundled static course (config/appSync.ts).
+  DATALAYER_TYPE: IS_APP
+    ? appCourseUpdatesOn()
+      ? "couch"
+      : "static"
+    : resolveDataLayerType(import.meta.env, config.dataLayerType as "couch" | "static"),
 
   // Environment variables are always strings, so compare VITE_DEBUG to 'true'
   DEBUG: import.meta.env.VITE_DEBUG === "true",

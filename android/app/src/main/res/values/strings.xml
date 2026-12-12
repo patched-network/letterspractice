@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">LettersPractice</string>
+    <string name="title_activity_main">LettersPractice</string>
+    <string name="package_name">com.letterspractice.app</string>
+    <string name="custom_url_scheme">com.letterspractice.app</string>
+</resources>

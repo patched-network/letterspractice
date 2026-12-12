@@ -238,7 +238,7 @@ async function handleLogin() {
       // The framework reports a bad password and an unreachable server alike
       // (ok: false), so ask the server whether it answers at all.
       if (!(await serverReachable())) {
-        log(`Login failed: server unreachable (${loginResult.error})`);
+        log('Login failed: server unreachable');
         loginError.value = UNREACHABLE;
         return;
       }

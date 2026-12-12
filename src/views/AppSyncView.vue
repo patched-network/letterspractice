@@ -4,7 +4,7 @@
     <h1 class="text-h5 mb-4">Course updates</h1>
 
     <!-- Both settings side by side, so the choice reads as a choice: tap one
-         to switch (the app restarts on that data layer). -->
+         to switch (after a confirm: the app restarts on that data layer). -->
     <div class="sync-options mb-4" role="radiogroup" aria-label="Course updates">
       <v-card
         v-for="opt in options"
@@ -59,22 +59,66 @@
       </v-card-text>
     </v-card>
 
-    <p v-if="updatesOn" class="text-caption text-medium-emphasis">
-      Course copy on this device: {{ replicaReady ? "ready" : "not yet (fetched in the background while you study)" }}.
-    </p>
+    <!-- The course copy (services/courseSync.ts): its stage, and while it
+         downloads, how far (fw getCourseSyncStatus; absent in fw 0.3.12 and earlier,
+         when only ready / not yet shows). -->
+    <div v-if="updatesOn" class="text-caption text-medium-emphasis">
+      <template v-if="copy.state === 'syncing'">
+        <p>
+          Downloading the course to this device…
+          <template v-if="copy.docsTotal">{{ copyPercent }}%</template>
+          <template v-else-if="copy.docsWritten">{{ copy.docsWritten.toLocaleString() }} items</template>
+        </p>
+        <v-progress-linear
+          class="mt-1"
+          color="primary"
+          rounded
+          :model-value="copyPercent"
+          :indeterminate="!copy.docsTotal"
+        />
+      </template>
+      <template v-else-if="copy.state === 'warming-views' || copy.state === 'checking-config' || copy.state === 'seeding'">
+        <p>Preparing the course on this device…</p>
+        <v-progress-linear class="mt-1" color="primary" rounded indeterminate />
+      </template>
+      <p v-else-if="copy.state === 'error'">Course download failed: it's retried on the next start.</p>
+      <p v-else>
+        Course copy on this device:
+        {{ copy.state === "ready" || replicaReady ? "ready" : "not yet (fetched in the background while you study)" }}.
+      </p>
+    </div>
 
     <v-btn class="mt-4" variant="text" prepend-icon="mdi-arrow-left" to="/study">Back to study</v-btn>
 
-    <!-- The switch restarts the app on the other data layer (config/appSync.ts):
-         say so first, so the reload reads as intended. -->
-    <v-overlay :model-value="switchingTo !== null" persistent class="align-center justify-center">
-      <v-card class="pa-6 text-center" min-width="260">
-        <v-progress-circular indeterminate color="primary" class="mb-4" />
-        <div class="text-body-1">
-          {{ switchingTo ? "Switching to course updates…" : "Switching to on-device only…" }}
-        </div>
+    <!-- A switch restarts the app on the other data layer (config/appSync.ts),
+         so it takes a confirm: a centred dialog, all of it on screen on a small
+         phone, saying what changes before anything happens. -->
+    <v-dialog :model-value="confirming !== null" max-width="400" @update:model-value="(v) => !v && cancel()">
+      <v-card v-if="confirming !== null">
+        <v-card-title class="text-h6 text-wrap">
+          {{ confirming ? "Turn on course updates?" : "Turn off course updates?" }}
+        </v-card-title>
+        <v-card-text class="text-body-2">
+          <template v-if="confirming">
+            <p>The app will restart and fetch the latest course from {{ serverHost }}.</p>
+            <p v-if="offline" class="mt-2">
+              No connection right now: you can keep studying, and updates arrive when you're back online.
+            </p>
+          </template>
+          <p v-else>The app will restart on the course built into it. Nothing will be sent anywhere.</p>
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer />
+          <v-btn variant="text" :disabled="restarting" @click="cancel">Cancel</v-btn>
+          <v-btn color="primary" variant="flat" :loading="restarting" @click="restart">Restart</v-btn>
+        </v-card-actions>
       </v-card>
-    </v-overlay>
+    </v-dialog>
+
+    <!-- After the restart: the switch is done, and to what. -->
+    <v-snackbar v-model="switchedNote" :timeout="3500" location="top">
+      {{ updatesOn ? "Course updates are on." : "Course updates are off: on-device only." }}
+    </v-snackbar>
   </v-container>
 </template>
 
@@ -90,7 +134,7 @@
 </style>
 
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { computed, onMounted, onUnmounted, ref } from "vue";
 import { useAuthStore } from "@vue-skuilder/common-ui";
 import { getDataLayer } from "@vue-skuilder/db";
 import ENV from "../ENVIRONMENT_VARS";
@@ -104,8 +148,31 @@ const signedIn = ref(false);
 const username = ref("");
 const busy = ref(false);
 const replicaReady = ref(hasCourseReplica());
-/** The setting being switched to, while the restart notice shows. */
-const switchingTo = ref<boolean | null>(null);
+
+/** The course copy's sync status, polled while this screen is up. */
+type CopyStatus = { state: string; docsWritten?: number; docsTotal?: number };
+const copy = ref<CopyStatus>({ state: "unknown" });
+const copyPercent = computed(() =>
+  copy.value.docsTotal ? Math.min(100, Math.round((100 * (copy.value.docsWritten ?? 0)) / copy.value.docsTotal)) : 0,
+);
+let copyTimer: ReturnType<typeof setInterval> | undefined;
+function readCopyStatus() {
+  try {
+    // fw after 0.3.12; feature-detected so older builds keep the ready/not-yet line.
+    const dl = getDataLayer() as { getCourseSyncStatus?: (id: string) => CopyStatus };
+    if (dl.getCourseSyncStatus) copy.value = dl.getCourseSyncStatus(ENV.STATIC_COURSE_ID);
+  } catch {
+    // No data layer: leave it.
+  }
+  if (copy.value.state === "ready") replicaReady.value = true;
+}
+/** The setting a tapped card asks for, while its confirm shows. */
+const confirming = ref<boolean | null>(null);
+const restarting = ref(false);
+const offline = ref(false);
+/** Set across the restart, so the next launch can say the switch happened. */
+const SWITCHED_KEY = "lp.app.courseUpdates.switched";
+const switchedNote = ref(false);
 
 const options = [
   {
@@ -134,10 +201,35 @@ function readUser() {
 }
 
 function choose(on: boolean) {
-  if (on === updatesOn || switchingTo.value !== null) return;
-  switchingTo.value = on;
-  // Long enough to read; the reload itself takes a moment more.
-  setTimeout(() => setAppCourseUpdates(on), 900);
+  if (on === updatesOn || restarting.value) return;
+  offline.value = !navigator.onLine;
+  confirming.value = on;
+}
+
+function cancel() {
+  if (!restarting.value) confirming.value = null;
+}
+
+function restart() {
+  if (confirming.value === null) return;
+  restarting.value = true;
+  try {
+    sessionStorage.setItem(SWITCHED_KEY, "1");
+  } catch {
+    // No storage: no note after the restart.
+  }
+  setAppCourseUpdates(confirming.value);
+}
+
+function noteSwitch() {
+  try {
+    if (sessionStorage.getItem(SWITCHED_KEY)) {
+      sessionStorage.removeItem(SWITCHED_KEY);
+      switchedNote.value = true;
+    }
+  } catch {
+    // No storage.
+  }
 }
 
 async function signOut() {
@@ -153,5 +245,13 @@ async function signOut() {
   }
 }
 
-onMounted(readUser);
+onMounted(() => {
+  readUser();
+  noteSwitch();
+  if (updatesOn) {
+    readCopyStatus();
+    copyTimer = setInterval(readCopyStatus, 500);
+  }
+});
+onUnmounted(() => clearInterval(copyTimer));
 </script>

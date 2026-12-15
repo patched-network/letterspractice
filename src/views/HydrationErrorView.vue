@@ -39,7 +39,13 @@
             Try Again
           </v-btn>
 
-          <v-btn variant="text" block size="small" @click="router.push('/')">
+          <!-- App: the way out is turning course updates off (/sync, which no
+               guard sends back here). "Home" would land on /study and its
+               guard again. -->
+          <v-btn v-if="IS_APP" variant="text" block size="small" prepend-icon="mdi-cloud-off-outline" to="/sync">
+            Course updates settings
+          </v-btn>
+          <v-btn v-else variant="text" block size="small" @click="router.push('/')">
             Back to Home
           </v-btn>
 
@@ -74,6 +80,7 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { getDataLayer } from '@vue-skuilder/db';
+import { IS_APP } from '../config/target';
 
 const router = useRouter();
 

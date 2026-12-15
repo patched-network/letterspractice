@@ -93,7 +93,7 @@
     <!-- A switch restarts the app on the other data layer (config/appSync.ts),
          so it takes a confirm: a centred dialog, all of it on screen on a small
          phone, saying what changes before anything happens. -->
-    <v-dialog :model-value="confirming !== null" max-width="400" @update:model-value="(v) => !v && cancel()">
+    <v-dialog :model-value="confirming !== null" max-width="400" @update:model-value="(v: boolean) => !v && cancel()">
       <v-card v-if="confirming !== null">
         <v-card-title class="text-h6 text-wrap">
           {{ confirming ? "Turn on course updates?" : "Turn off course updates?" }}

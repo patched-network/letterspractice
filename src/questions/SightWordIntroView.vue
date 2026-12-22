@@ -18,9 +18,9 @@
 -->
 
 <template>
-    <div class="sight-word-intro">
+    <div ref="rootEl" class="sight-word-intro">
         <Transition name="word-section" :css="!use3d">
-            <div v-if="stageVisible" class="sight-word-stage">
+            <div v-if="stageVisible" class="sight-word-stage" :style="{ height: `${stageHeight}px` }">
                 <SightWord3D
                     v-if="use3d && question"
                     ref="word3dRef"
@@ -32,17 +32,23 @@
                     @unavailable="fallBackToSvg"
                 />
                 <div v-else-if="question" class="sight-word-card">
-                    <PhoneticWord
-                        ref="svgWordRef"
-                        :word="question.word"
-                        :phonetic-chunks="question.plan.steps"
-                        :height="wordHeight"
-                        :options="svgWordOptions"
-                        :underline-next-chunk="true"
-                        :underline-color="nextColor"
-                        :include-whole-word-step="true"
-                        :preserve-on-unmount="true"
-                    />
+                    <FitBox
+                        :max-width="wordFit.width"
+                        :max-height="wordFit.height"
+                        :max-scale="WORD_MAX_SCALE"
+                    >
+                        <PhoneticWord
+                            ref="svgWordRef"
+                            :word="question.word"
+                            :phonetic-chunks="question.plan.steps"
+                            :height="wordHeight"
+                            :options="svgWordOptions"
+                            :underline-next-chunk="true"
+                            :underline-color="nextColor"
+                            :include-whole-word-step="true"
+                            :preserve-on-unmount="true"
+                        />
+                    </FitBox>
                 </div>
             </div>
         </Transition>
@@ -69,6 +75,8 @@ import { ViewData } from '@vue-skuilder/common';
 import type { ReplanOptions } from '@vue-skuilder/db';
 import { useViewable, useQuestionView } from '@vue-skuilder/courseware';
 import { useKeyboardContextOptional } from '../composables/useKeyboardContext';
+import { useIntroArea } from '../composables/useIntroArea';
+import FitBox from '../components/FitBox.vue';
 import type { Unsubscribe } from '../composables/keyboardContext.types';
 import { useTimedWordPlayback } from '../composables/useTimedWordPlayback';
 import { SightWordIntro } from './SightWordIntro';
@@ -158,7 +166,19 @@ let submitted = false;
 
 const audioEl = ref<HTMLAudioElement | null>(null);
 const wordPlayback = useTimedWordPlayback();
+/** The SVG word's starting size, px: FitBox scales it to the space there is. */
 const wordHeight = 200;
+const WORD_MAX_SCALE = 1.6;
+
+const rootEl = ref<HTMLElement | null>(null);
+const area = useIntroArea(rootEl);
+/** The 3D stage fills this; the SVG card is centred in it. */
+const stageHeight = computed(() => Math.min(area.height, 480));
+/** Room for a word inside its card (max-width 1000, padding 24 / 16). */
+const wordFit = computed(() => ({
+    width: Math.min(area.width, 1000) - 48,
+    height: stageHeight.value - 32,
+}));
 
 /** The last press, for the whole word, is the spacebar rather than a letter. */
 const wholeWordNext = computed(() => !!question.value && stepIndex.value >= question.value.plan.steps.length);
@@ -451,8 +471,7 @@ defineExpose({
     align-items: center;
     justify-content: center;
     width: 100%;
-    max-width: 800px;
-    height: 340px;
+    max-width: 1000px;
 }
 
 /* SVG fallback: the word on a card, as the GPC intros' exemplar words */
@@ -460,7 +479,6 @@ defineExpose({
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 220px;
     width: 100%;
     padding: 16px 24px;
     background: #fbf7ee;
@@ -486,9 +504,6 @@ defineExpose({
 @media (max-width: 600px) {
     .sight-word-intro {
         padding: 16px;
-    }
-    .sight-word-stage {
-        height: 260px;
     }
 }
 </style>

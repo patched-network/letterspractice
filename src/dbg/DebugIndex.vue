@@ -120,6 +120,11 @@
                         >
                     </li>
                     <li>
+                        <router-link to="/dbg/kerning"
+                            >↔️ Kerning before / after</router-link
+                        >
+                    </li>
+                    <li>
                         <router-link to="/dbg/wordcomponent"
                             >🧩 WordDisplay Test</router-link
                         >

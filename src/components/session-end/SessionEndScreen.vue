@@ -123,19 +123,6 @@
               </v-btn>
             </div>
           </template>
-
-          <!-- Paid: share -->
-          <template v-else-if="props.userTier === 'paid'">
-            <v-btn
-              variant="tonal"
-              color="primary"
-              size="small"
-              prepend-icon="mdi-share-variant"
-              @click="handleShare"
-            >
-              Share
-            </v-btn>
-          </template>
         </div>
       </aside>
     </div>
@@ -198,19 +185,6 @@
           </v-btn>
         </template>
 
-        <!-- Paid: share -->
-        <template v-else-if="props.userTier === 'paid'">
-          <v-btn
-            variant="tonal"
-            color="primary"
-            size="small"
-            prepend-icon="mdi-share-variant"
-            @click="handleShare"
-          >
-            Share
-          </v-btn>
-        </template>
-
         <!-- Expand/collapse details -->
         <v-btn
           variant="text"
@@ -236,10 +210,6 @@
       </transition>
     </div>
   </div>
-
-  <v-snackbar v-model="showCopiedSnackbar" :timeout="2500" location="bottom">
-    Link copied!
-  </v-snackbar>
 </template>
 
 <script setup lang="ts">
@@ -255,7 +225,6 @@ import { markArrivedFromSession } from '../../composables/useSessionArrival';
 import { incrementDevDayOffset } from '../../dbg/devDateOffset';
 import FridgeSheetNudge from './FridgeSheetNudge.vue';
 import { decideFridgeSheetNudge, type FridgeSheetNudge as FridgeSheetNudgeKind } from '../../services/fridgeSheet';
-import { shareUrl } from '../../config/site';
 import { sellOffer } from '../../entitlement';
 import {
   getFridgeSheetState,
@@ -425,29 +394,8 @@ function markInfoSeen() {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Share handler
-// ---------------------------------------------------------------------------
-
 /** What can be bought here; the purchase nudges only render when showPurchaseCta, which implies one. */
 const offer = sellOffer();
-
-const showCopiedSnackbar = ref(false);
-
-async function handleShare() {
-  const url = shareUrl();
-  const text = 'Check out LettersPractice — early literacy practice for toddlers!';
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: 'LettersPractice', text, url });
-    } catch {
-      // user cancelled — ignore
-    }
-  } else {
-    await navigator.clipboard.writeText(url);
-    showCopiedSnackbar.value = true;
-  }
-}
 
 // ---------------------------------------------------------------------------
 // Lifecycle

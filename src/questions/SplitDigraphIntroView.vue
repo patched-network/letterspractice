@@ -13,7 +13,7 @@
 -->
 
 <template>
-    <div class="gpc-intro">
+    <div ref="rootEl" class="gpc-intro">
         <!-- Letter Section: show the vowel + silent 'e' pair -->
         <Transition name="letter-slide">
             <div v-if="letterSectionVisible" class="gpc-letter-section">
@@ -22,14 +22,20 @@
                     :class="{ 'gpc-letter-container--celebrating': isCelebrating }"
                     :style="{ '--card-bg': keycapBgColor }"
                 >
-                    <WordDisplay
-                        ref="letterDisplayRef"
-                        :text="displayText"
-                        :height="letterHeight"
-                        :options="letterDisplayOptions"
-                        :preserve-on-unmount="true"
-                        @word-created="onLetterWordCreated"
-                    />
+                    <FitBox
+                        :max-width="letterFit.width"
+                        :max-height="letterFit.height"
+                        :max-scale="LETTER_MAX_SCALE"
+                    >
+                        <WordDisplay
+                            ref="letterDisplayRef"
+                            :text="displayText"
+                            :height="letterHeight"
+                            :options="letterDisplayOptions"
+                            :preserve-on-unmount="true"
+                            @word-created="onLetterWordCreated"
+                        />
+                    </FitBox>
                 </div>
                 <PlaySoundButton
                     v-if="phase === 'letter-meet' && !wordPhasesStarted"
@@ -50,17 +56,23 @@
                         class="gpc-word-card"
                         :style="{ '--card-bg': card.bgColor }"
                     >
-                        <PhoneticWord
-                            :ref="(el) => { if (el) currentWordRef = el as any }"
-                            :word="card.word"
-                            :phonetic-chunks="card.chunks"
-                            :height="wordHeight"
-                            :options="card.options"
-                            :underline-next-chunk="true"
-                            :underline-color="card.color"
-                            :include-whole-word-step="false"
-                            :preserve-on-unmount="true"
-                        />
+                        <FitBox
+                            :max-width="wordFit.width"
+                            :max-height="wordFit.height"
+                            :max-scale="WORD_MAX_SCALE"
+                        >
+                            <PhoneticWord
+                                :ref="(el) => { if (el) currentWordRef = el as any }"
+                                :word="card.word"
+                                :phonetic-chunks="card.chunks"
+                                :height="wordHeight"
+                                :options="card.options"
+                                :underline-next-chunk="true"
+                                :underline-color="card.color"
+                                :include-whole-word-step="false"
+                                :preserve-on-unmount="true"
+                            />
+                        </FitBox>
                     </div>
                 </TransitionGroup>
             </div>
@@ -88,6 +100,8 @@ import { ViewData } from '@vue-skuilder/common';
 import type { ReplanOptions } from '@vue-skuilder/db';
 import { useViewable, useQuestionView } from '@vue-skuilder/courseware';
 import { useKeyboardContextOptional } from '../composables/useKeyboardContext';
+import { useIntroArea } from '../composables/useIntroArea';
+import FitBox from '../components/FitBox.vue';
 import type { Unsubscribe } from '../composables/keyboardContext.types';
 import { SplitDigraphIntro, PHASE1_PRESS_COUNT } from './SplitDigraphIntro';
 import { recordGpcIntroComplete } from '../services/userState';
@@ -182,8 +196,29 @@ const currentWordRef = ref<InstanceType<typeof PhoneticWord> | null>(null);
 let resolveWordReady: (() => void) | null = null;
 
 // Layout
+/** Starting sizes, px: FitBox scales them to the space there is. */
 const letterHeight = 380;
 const wordHeight = 200;
+const LETTER_MAX_SCALE = 1.4;
+const WORD_MAX_SCALE = 1.6;
+
+const rootEl = ref<HTMLElement | null>(null);
+const area = useIntroArea(rootEl);
+/** Below the letters while they're introduced: the sound button (60) and its gap (16). */
+const SOUND_BUTTON_ROOM = 76;
+
+/** Room for the letters: inside the final card's padding and margins, or what the sound button leaves. */
+const letterFit = computed(() =>
+    isCelebrating.value
+        ? { width: area.width - 48, height: area.height - 80 }
+        : { width: area.width, height: area.height - SOUND_BUTTON_ROOM },
+);
+
+/** Room for a word inside its card (max-width 1000, padding 24 / 16). */
+const wordFit = computed(() => ({
+    width: Math.min(area.width, 1000) - 48,
+    height: area.height - 32,
+}));
 
 // ============================================================================
 // Computed: Display text — vowel + 'e' (e.g., "ae", "ie", "oe", "ee", "ue")
@@ -792,7 +827,6 @@ defineExpose({
     justify-content: center;
     flex: 1;
     width: 100%;
-    min-height: 340px;
     position: relative;
     border-radius: 16px;
     overflow: visible;
@@ -818,7 +852,7 @@ defineExpose({
     justify-content: center;
     flex: 1;
     width: 100%;
-    max-width: 800px;
+    max-width: 1000px;
 }
 
 .gpc-word-card {
@@ -826,7 +860,6 @@ defineExpose({
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 220px;
     width: 100%;
     padding: 16px 24px;
     border-radius: 16px;
@@ -886,9 +919,6 @@ defineExpose({
 @media (max-width: 600px) {
     .gpc-intro {
         padding: 16px;
-    }
-    .gpc-letter-container {
-        min-height: 240px;
     }
 }
 </style>

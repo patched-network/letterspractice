@@ -42,3 +42,17 @@ export const EFFECTIVE_LOWERCASE_HEIGHT = 65;
 export const DEFAULT_LIMB_THICKNESS = 20;
 
 export const DEFAULT_OUTLINE_WIDTH = 4;
+
+/**
+ * Blank units createLetter adds around a letter's own viewBox so its stroke
+ * isn't clipped. A borderWidth of 0 still gets the default outline's room.
+ */
+export function strokePadding(options?: {
+  lineWidth?: number;
+  borderWidth?: number;
+}): number {
+  return (
+    (options?.borderWidth || DEFAULT_OUTLINE_WIDTH) +
+    (options?.lineWidth || DEFAULT_LIMB_THICKNESS) / 2
+  );
+}

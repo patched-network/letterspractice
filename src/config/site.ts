@@ -18,8 +18,3 @@ export const SUPPORT_EMAIL: string = import.meta.env.VITE_SUPPORT_EMAIL ?? "";
  * CSP's media-src.
  */
 export const MEDIA_BASE = (import.meta.env.VITE_MEDIA_BASE ?? "").replace(/\/+$/, "");
-
-/** The site's address for sharing: SITE_URL, else wherever the app is running. */
-export function shareUrl(): string {
-    return SITE_URL || window.location.origin;
-}

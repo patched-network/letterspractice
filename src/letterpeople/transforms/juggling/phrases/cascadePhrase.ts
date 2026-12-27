@@ -310,6 +310,7 @@ export async function cascadePhrase(
     };
 
     let currentHand: Hand = "left";
+    let dropped = false;
 
     try {
       await sleep(startDelay);
@@ -321,6 +322,12 @@ export async function cascadePhrase(
       while (!stopRequested && !gatherRequested && !finished) {
         // Check maxBeats
         if (maxBeats > 0 && beats >= maxBeats) break;
+
+        // A dropped ball ends the run: gather whatever is still in the air
+        if (ctx.balls.some((b) => b.status === "grounded")) {
+          dropped = true;
+          break;
+        }
 
         const otherHand: Hand = currentHand === "left" ? "right" : "left";
 
@@ -416,7 +423,7 @@ export async function cascadePhrase(
       }
 
       // ── Gather phase ───────────────────────────────────────────────────
-      if ((gatherRequested || (maxBeats > 0 && beats >= maxBeats)) && !stopRequested && !finished) {
+      if ((gatherRequested || dropped || (maxBeats > 0 && beats >= maxBeats)) && !stopRequested && !finished) {
         // Issue catch commands for tracked incoming balls first
         for (const [hand, ball] of Object.entries(incomingTo) as [Hand, PhysicsBall | null][]) {
           if (ball && ball.status === "in-flight") {

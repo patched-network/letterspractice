@@ -135,8 +135,9 @@ defineExpose({ replay: play });
   overflow: hidden;
 }
 
+/* !important: Stage3D sets position: relative inline, which would leave this with no height */
 .floss-stage {
-  position: absolute;
+  position: absolute !important;
   inset: 0;
 }
 

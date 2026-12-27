@@ -1,21 +1,24 @@
 <template>
-  <FlossVignette3D v-if="showFloss" :stage="at.stage" @unavailable="flossFailed = true" />
-  <JJugglingVignette v-else :stage="jugglingStage" />
+  <component :is="VIGNETTES_3D[at.id]" v-if="in3D" :key="at.id" :stage="at.stage" @unavailable="in3D = false" />
+  <JJugglingVignette v-else :stage="svgStage" />
 </template>
 
 <script lang="ts">
-import { defineAsyncComponent, h } from 'vue';
+import { defineAsyncComponent, h, type Component } from 'vue';
 import { mark3DFailed, use3DLetters } from '../services/letters3d';
-import { locateStage } from './sequence';
+import { locateStage, type VignetteId } from './sequence';
 
-const loadFloss = () => import('./floss/FlossVignette3D.vue');
+const LOADERS: Record<VignetteId, () => Promise<{ default: Component }>> = {
+  juggling: () => import('./juggling/JugglingVignette3D.vue'),
+  floss: () => import('./floss/FlossVignette3D.vue'),
+};
 
 /** Fetch what `stage` needs ahead of the end screen. */
 export function preloadVignette(stage: number): void {
-  if (locateStage(stage).id === 'floss' && use3DLetters()) loadFloss().catch(() => {});
+  if (use3DLetters()) LOADERS[locateStage(stage).id]().catch(() => {});
 }
 
-/** The chunk wouldn't load: ask for the stand-in, as a stage that can't start does. */
+/** The chunk wouldn't load: ask for the SVG stand-in, as a stage that can't start does. */
 const FailedToLoad = {
   emits: ['unavailable'],
   mounted(this: { $emit(event: string): void }) {
@@ -24,22 +27,25 @@ const FailedToLoad = {
   render: () => h('div'),
 };
 
-const FlossVignette3D = defineAsyncComponent(() =>
-  loadFloss().then(
-    (m) => m.default,
-    (err) => {
-      mark3DFailed(err);
-      return FailedToLoad as never;
-    },
-  ),
-);
+const load3D = (id: VignetteId): Component =>
+  defineAsyncComponent(() =>
+    LOADERS[id]().then(
+      (m) => m.default,
+      (err) => {
+        mark3DFailed(err);
+        return FailedToLoad as never;
+      },
+    ),
+  );
+const VIGNETTES_3D: Record<VignetteId, Component> = { juggling: load3D('juggling'), floss: load3D('floss') };
 </script>
 
 <script setup lang="ts">
 /**
  * The end screen's practice vignette: whichever one the learner is up to
- * (sequence.ts). Floss is 3D only; a device that can't run it shows juggling's
- * final stage in its place, and progress carries on underneath.
+ * (sequence.ts), in 3D. A device that can't run 3D gets the older SVG juggling,
+ * holding at its final stage once the learner is past it; progress carries on
+ * underneath.
  */
 import { computed, ref } from 'vue';
 import JJugglingVignette from './JJugglingVignette.vue';
@@ -50,10 +56,9 @@ const props = defineProps<{
   stage: number;
 }>();
 
-const flossFailed = ref(false);
+const in3D = ref(use3DLetters());
 const at = computed(() => locateStage(props.stage));
-const showFloss = computed(() => at.value.id === 'floss' && !flossFailed.value && use3DLetters());
-const jugglingStage = computed(() =>
+const svgStage = computed(() =>
   at.value.id === 'juggling' ? at.value.stage : JUGGLING_STAGE_COUNT - 1,
 );
 </script>

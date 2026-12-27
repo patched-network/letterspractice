@@ -135,6 +135,7 @@ import { ref, computed, watch, onBeforeUnmount } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import JJugglingVignette, { VIGNETTE_INFO as J_INFO } from '../../practicing/JJugglingVignette.vue';
 import FlossVignette3D from '../../practicing/floss/FlossVignette3D.vue';
+import JugglingVignette3D from '../../practicing/juggling/JugglingVignette3D.vue';
 import { STAGES_TOTAL, VIGNETTES, type VignetteId } from '../../practicing/sequence';
 import type { VignetteMetadata } from '../../practicing/types';
 import { ENVIRONMENTS, type EnvironmentName } from '../../letterpeople/three/environments';
@@ -198,8 +199,15 @@ const phaseIcon = computed(() =>
 
 onBeforeUnmount(stopIdleTimer);
 
-const vignettes: (VignetteMetadata & { id: VignetteId; is3D?: boolean })[] = [
-  { ...J_INFO, id: 'juggling', component: JJugglingVignette },
+const vignettes: (VignetteMetadata & { id: VignetteId; key?: string; is3D?: boolean })[] = [
+  {
+    name: 'JugglingVignette3D',
+    id: 'juggling',
+    maxStage: VIGNETTES.find((v) => v.id === 'juggling')!.stages.length - 1,
+    description: 'J teaches j to juggle (3D).',
+    component: JugglingVignette3D,
+    is3D: true,
+  },
   {
     name: 'FlossVignette3D',
     id: 'floss',
@@ -208,9 +216,11 @@ const vignettes: (VignetteMetadata & { id: VignetteId; is3D?: boolean })[] = [
     component: FlossVignette3D,
     is3D: true,
   },
+  { ...J_INFO, key: 'juggling-svg', id: 'juggling', component: JJugglingVignette },
 ];
+const keyOf = (v: { key?: string; id: string }) => v.key ?? v.id;
 
-const selectedVignetteName = ref((vignettes.find((v) => v.id === route.query.v) ?? vignettes[0]).name);
+const selectedVignetteName = ref((vignettes.find((v) => keyOf(v) === route.query.v) ?? vignettes[0]).name);
 
 // ── 3D knobs ─────────────────────────────────────────────────────────────
 const environment = ref<EnvironmentName | 'none'>('none');
@@ -255,7 +265,7 @@ const day = computed(() => {
 watch([selectedVignetteName, stage, skipIntro], () => {
   void router.replace({
     query: {
-      v: selectedVignetteMetadata.value?.id,
+      v: selectedVignetteMetadata.value && keyOf(selectedVignetteMetadata.value),
       stage: String(stage.value),
       ...(skipIntro.value ? { skip: '1' } : {}),
     },

@@ -1,12 +1,12 @@
 /** A 3D letter on legs that can floss (FlossDancer, script.ts). */
 
 import * as THREE from 'three';
-import { createTimer } from 'animejs';
 import { createLegs3D, type FootOffset, type Legs3D } from '../../letterpeople/three/legs';
 import type { Actor3D, Stage3D } from '../../letterpeople/three/stage3d';
 import { ARMS_UP } from '../../letterpeople/three/reactions';
 import { DanceRun, poseAt, REST, type DanceOptions, type DanceResult, type FlossPose } from './dance';
-import type { FlossDancer, Mood } from './script';
+import { ease, Player3D } from '../three/player3d';
+import type { FlossDancer } from './script';
 
 const LEG_LENGTH = 34;
 /** A little longer than usual, so the swing reads and a hand clears the body going round it. */
@@ -18,36 +18,16 @@ const STEP_HEIGHT = 7;
 /** Longest frame a dance moves on by, ms: a hidden tab picks up where it left off. */
 const MAX_FRAME = 50;
 
-const MOODS: Record<Mood, { mouth: { openness: number; mood: number }; brows: 'happy' | 'sad' | 'surprised' | null }> = {
-  calm: { mouth: { openness: 0.05, mood: 0.6 }, brows: null },
-  focus: { mouth: { openness: 0.05, mood: 0.42 }, brows: null },
-  smile: { mouth: { openness: 0.15, mood: 0.95 }, brows: null },
-  delight: { mouth: { openness: 0.4, mood: 1 }, brows: 'happy' },
-  awe: { mouth: { openness: 0.6, mood: 0.6 }, brows: 'surprised' },
-  oops: { mouth: { openness: 0.15, mood: 0.3 }, brows: 'sad' },
-};
-
-const ease = (t: number) => 0.5 - 0.5 * Math.cos(Math.PI * t);
-
-export class Dancer3D implements FlossDancer {
+export class Dancer3D extends Player3D implements FlossDancer {
   private readonly legs: Legs3D;
   private pose: FlossPose = REST;
   private rise = 0;
-  /** Ends the body move under way (a dance, a rest, a jump). Starting one ends the last. */
-  private endMove: (() => void) | null = null;
-  private readonly stopIdle: () => void;
 
-  constructor(
-    private readonly stage: Stage3D,
-    readonly actor: Actor3D,
-    private readonly home: { x: number; z: number },
-    private readonly wing: 'left' | 'right',
-  ) {
+  constructor(stage: Stage3D, actor: Actor3D, home: { x: number; z: number }, wing: 'left' | 'right') {
+    super(stage, actor, home, wing, LEG_LENGTH + 85);
     this.legs = createLegs3D(actor.letter, { length: LEG_LENGTH });
     void actor.letter.arms?.left.setLength(ARM_LENGTH);
     void actor.letter.arms?.right.setLength(ARM_LENGTH);
-    this.stopIdle = actor.startIdle();
-    this.mood('calm');
   }
 
   // --- Dancing ---
@@ -94,14 +74,6 @@ export class Dancer3D implements FlossDancer {
 
   // --- Getting about ---
 
-  private get facing() {
-    return this.stage.audienceYaw(this.home.x, this.home.z);
-  }
-
-  waitInWings(): void {
-    this.actor.moveTo(this.stage.offstageX(this.wing, this.home.z, 60), this.home.z);
-  }
-
   async walkOn(ms: number): Promise<void> {
     const { walker } = this.actor;
     const from = walker.getPosition();
@@ -134,32 +106,7 @@ export class Dancer3D implements FlossDancer {
     });
   }
 
-  async turn(degrees: number, ms = 350): Promise<void> {
-    const { walker } = this.actor;
-    const from = walker.getYaw();
-    const to = this.facing + THREE.MathUtils.degToRad(degrees);
-    const { x, z } = walker.getPosition();
-    await this.over(ms, (t) => walker.setPosition(x, z, from + (to - from) * ease(t)));
-  }
-
   // --- Reacting ---
-
-  mood(mood: Mood): void {
-    const { mouth, brows } = this.actor.letter;
-    const look = MOODS[mood];
-    void mouth?.updateShape(look.mouth, { duration: 250 });
-    if (look.brows) void brows?.express(look.brows, { duration: 250 });
-    else void brows?.relax({ duration: 250 });
-  }
-
-  watch(other: FlossDancer | null): void {
-    this.actor.lookAtPoint(other instanceof Dancer3D ? other.head() : null);
-  }
-
-  /** Eye level, at its place on stage. */
-  private head() {
-    return new THREE.Vector3(this.home.x, (LEG_LENGTH + 85) * this.actor.scale, this.home.z);
-  }
 
   async wave(): Promise<void> {
     await this.actor.letter.arms?.wave({ arm: this.wing, duration: 450, count: 2 });
@@ -167,10 +114,6 @@ export class Dancer3D implements FlossDancer {
 
   async nod(): Promise<void> {
     await this.move(700, (t) => this.strike(this.pose, -5 * Math.sin(2 * Math.PI * t) ** 2));
-  }
-
-  async shake(): Promise<void> {
-    await this.actor.letter.pose({ rotateY: [0, -16, 16, -10, 10, 0], duration: 700, ease: 'inOutSine' }, 'bottom');
   }
 
   async cheer(jumps = 2): Promise<void> {
@@ -182,41 +125,5 @@ export class Dancer3D implements FlossDancer {
       this.strike(poseAt(from, up, t * jumps * 3), jump, off, off);
     });
     await this.rest(250);
-  }
-
-  /** A body move of `ms`: takes over from whatever the body was doing. */
-  private move(ms: number, frame: (t: number) => void): Promise<void> {
-    this.endMove?.();
-    return this.over(ms, frame, (end) => (this.endMove = end));
-  }
-
-  /**
-   * Run `frame` with t going 0…1 over `ms`, on anime's clock. `onEnd` is
-   * handed a way to end it early, then null once it's over.
-   */
-  private over(ms: number, frame: (t: number) => void, onEnd?: (end: (() => void) | null) => void): Promise<void> {
-    return new Promise((resolve) => {
-      const finish = () => {
-        onEnd?.(null);
-        resolve();
-      };
-      const timer = createTimer({
-        duration: Math.max(1, ms),
-        onUpdate: (self) => frame(Math.min(1, self.progress)),
-        onComplete: () => {
-          frame(1);
-          finish();
-        },
-      });
-      onEnd?.(() => {
-        timer.pause();
-        finish();
-      });
-    });
-  }
-
-  dispose(): void {
-    this.endMove?.();
-    this.stopIdle();
   }
 }

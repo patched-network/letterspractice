@@ -5,26 +5,15 @@
  */
 
 import { EXPERT, type DanceOptions, type DanceResult, type FlossSkill } from './dance';
+import type { Director, Player } from '../three/scene';
 import { FLOSS_STAGES, type FlossStage } from './stages';
 
-export type Mood = 'calm' | 'focus' | 'smile' | 'delight' | 'awe' | 'oops';
-
-export interface FlossDancer {
+export interface FlossDancer extends Player {
   dance(options: DanceOptions): Promise<DanceResult>;
   /** Stop dancing (a running `dance` resolves) and stand easy. */
   rest(ms?: number): Promise<void>;
-  mood(mood: Mood): void;
-  /** Watch the other dancer, or (null) the audience. */
-  watch(other: FlossDancer | null): void;
-  /** Turn on the spot, degrees from facing the audience; positive to the viewer's right. */
-  turn(degrees: number, ms?: number): Promise<void>;
-  /** Out of view, ready to walk on. */
-  waitInWings(): void;
-  walkOn(ms: number): Promise<void>;
   wave(): Promise<void>;
   nod(): Promise<void>;
-  /** Shake it off after a tangle. */
-  shake(): Promise<void>;
   /** Jump for joy. */
   cheer(jumps?: number): Promise<void>;
 }
@@ -34,15 +23,6 @@ export interface Cast {
   f: FlossDancer;
   /** Big F, who's learning. */
   F: FlossDancer;
-}
-
-/** Thrown out of a scene that has been closed. */
-export class SceneClosed extends Error {}
-
-export interface Director {
-  /** Wait for `work` (or that many ms); throws SceneClosed if the scene closed meanwhile. */
-  cue<T>(work: Promise<T> | number): Promise<T | void>;
-  random(): number;
 }
 
 type Scene = (cast: Cast, d: Director, stage: FlossStage) => Promise<void>;

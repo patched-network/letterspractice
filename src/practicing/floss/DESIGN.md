@@ -5,33 +5,7 @@
 > This inverts the usual uppercase-teaches-lowercase pattern — f is the cool little
 > sibling who already knows the floss, F is the eager big sibling learning it.
 
-## Implementation Status
-
-### Architecture
-
-Unlike the juggling vignette (which uses a runner/stages/idle-runner abstraction),
-the floss vignette uses **direct inline choreography** in `FFlosingVignette.vue`.
-
-- All floss mechanics (beat execution, z-layer, hip sway) are defined as local
-  helper functions in the component, extracted from `src/dbg/FlossDebug.vue`.
-- Session progression is controlled by the `stage` prop (0-indexed).
-- Each stage has a scripted intro → open-ended idle practice loop.
-
-### Stage Status
-
-| Stage | Status | Notes |
-|-------|--------|-------|
-| 0 | ✅ Implemented | First contact — f demos, F tries arm swing only |
-| 1–11 | 🔲 TODO | See session scripts below |
-
-### Files
-
-| File | Purpose |
-|------|---------|
-| `FFlosingVignette.vue` | Main component — choreography, stage setup, floss helpers |
-| `flossing-sessions/TODO-floss-progression.md` | This document — progression design |
-
----
+> Original design notes. What was built, and where, is in `../CLAUDE.md`.
 
 ## Floss Dance Mechanics Reference
 
@@ -341,32 +315,6 @@ The deformations are applied inside a modified `flossOneBeat()` variant.
 | 9 | ✓ | ✓ | ✓ | ✓ | ✓ | ~400 |
 | 10 | ✓ | ✓ | ✓ | ✓ | ✓ | ~380 |
 | 11 | ✓ | ✓ | ✓ | ✓ | ✓ | ~350 (=expert) |
-
----
-
-## Implementation Gaps
-
-### Implemented now
-- [x] Full floss mechanics (flossOneBeat, flossLoop, applyZLayer)
-- [x] Stage setup with legs
-- [x] Session 0 intro choreography
-- [x] Session 0 idle loop (basic)
-- [x] Characterize/startIdle for both letters
-
-### Needs implementation
-- [ ] `FlossDeformations` system — modified `flossOneBeat` that applies deformations
-- [ ] Per-stage deformation configs
-- [ ] Per-stage intro choreography (sessions 1–11)
-- [ ] f's teaching behaviors in idle loop (demo, react, match pace)
-- [ ] Walking in/out animations for later sessions
-- [ ] "F starts first" behavior for session 10+
-- [ ] Sync/re-sync mechanic for session 11
-
-### Nice-to-have
-- [ ] Expression changes during practice (concentration → satisfaction)
-- [ ] f occasionally doing a faster demo then slowing back down (showing off)
-- [ ] Subtle camera/stage zoom when both are in sync
-- [ ] Sound effects (rhythmic beat cue)
 
 ---
 

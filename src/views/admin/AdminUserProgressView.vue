@@ -132,9 +132,9 @@
 
           <v-card class="pa-4 mb-4">
             <v-card-title class="d-flex align-center flex-wrap" style="gap: 6px">
-              Juggling vignette
+              Practice vignettes
               <v-chip size="small" variant="tonal" color="primary">
-                stage {{ vignetteRows.length }}/{{ STAGE_COUNT }}
+                stage {{ vignetteRows.length }}/{{ STAGES_TOTAL }}
               </v-chip>
             </v-card-title>
             <v-card-text>
@@ -187,7 +187,7 @@ import { fetchProgressSummaryForUser, fetchVignetteProgressForUser } from '@/ser
 import type { ProgressSummary } from '@/services/userDebugAPI';
 import { stagesReached } from '@/services/vignetteProgress';
 import type { VignetteProgressState } from '@/services/userState.types';
-import { STAGE_METAS, STAGE_COUNT } from '@/practicing/juggling-sessions/stages/skill-timeline';
+import { STAGES_TOTAL, VIGNETTES } from '@/practicing/sequence';
 import CurriculumCard from '@/components/progress/CurriculumCard.vue';
 import ReachableWordsCard from '@/components/progress/ReachableWordsCard.vue';
 import { LESSON_CATALOG, getAnyLessonById } from '@/services/lessons';
@@ -244,10 +244,12 @@ const passedCount = computed(
 const vignetteRows = computed(() => {
   const v = vignette.value;
   if (!v) return [];
-  const reached = stagesReached(v, STAGE_COUNT);
-  return STAGE_METAS.slice(0, reached).map((meta, i) => ({
-    id: meta.id,
-    title: meta.title,
+  const stages = VIGNETTES.flatMap((vignette) =>
+    vignette.stages.map((s) => `${vignette.title}: ${s.title}`),
+  );
+  return stages.slice(0, stagesReached(v)).map((title, i) => ({
+    id: i + 1,
+    title,
     firstShownAt: v.stageFirstShownAt?.[String(i)] ?? null,
   }));
 });

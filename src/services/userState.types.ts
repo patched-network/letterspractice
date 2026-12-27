@@ -170,6 +170,8 @@ export interface VignetteProgressState {
   vignettesShown: number;
   /** Local calendar day (YYYY-MM-DD) the latest session showed a stage. Absent on older records. */
   lastAdvancedDay?: string;
+  /** Days practised since the last stage was reached: the finales take turns. */
+  encores?: number;
   /**
    * ISO timestamp of when each stage was first shown, keyed by 0-based
    * stage index. The terminal stage repeats forever; only its first showing

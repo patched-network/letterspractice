@@ -73,7 +73,7 @@
           <input
             type="range"
             min="0"
-            max="5"
+            :max="STAGES_TOTAL - 1"
             step="1"
             v-model.number="vignetteStage"
           />
@@ -157,6 +157,7 @@
 import { ref, computed, onBeforeUnmount, watch } from 'vue';
 import type { SessionRecordEntry } from '../composables/useSessionSummary';
 import SessionEndScreen from '../components/session-end/SessionEndScreen.vue';
+import { STAGES_TOTAL } from '../practicing/sequence';
 import ProgressiveKeyboard from '../components/keyboard/ProgressiveKeyboard.vue';
 import { useTrophyCase, TROPHY_WINDOW_MS, TROPHY_DIM_MS } from '../composables/useTrophyCase';
 import TrophyWindowBar from '../components/session-end/TrophyWindowBar.vue';

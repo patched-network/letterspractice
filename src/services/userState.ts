@@ -26,12 +26,11 @@ import type {
   SessionPrefsState,
 } from './userState.types';
 import type { SessionLengthMode } from './sessionLengthPolicy';
-import { stageFor, withStageShown } from './vignetteProgress';
+import { currentStage, stageFor, withStageShown } from './vignetteProgress';
 import { withCompletedSession, withUnlock, type DailyDoseState } from './dailyDose';
 import type { LessonProgressState } from './lessons.types';
 import { USER_STATE_KEYS } from './userState.types';
 import { countReachableWords } from './reachableWords/freeSlateCount';
-import { STAGE_COUNT as VIGNETTE_STAGE_COUNT } from '../practicing/juggling-sessions/stages/skill-timeline';
 
 const COURSE_ID: string = config.course;
 
@@ -633,7 +632,7 @@ export async function getVignetteProgress(): Promise<VignetteProgressState | nul
 
 /** The 0-based stage a session finishing now would show. Doesn't record anything. */
 export async function getVignetteStage(): Promise<number> {
-  return stageFor(await getVignetteProgress(), VIGNETTE_STAGE_COUNT);
+  return stageFor(await getVignetteProgress());
 }
 
 /**
@@ -646,9 +645,9 @@ export async function advanceVignetteProgress(): Promise<number | null> {
   try {
     const crs = await getCourseDB();
     const current = await crs.getStrategyState<VignetteProgressState>(USER_STATE_KEYS.VIGNETTE_PROGRESS);
-    const next = withStageShown(current, VIGNETTE_STAGE_COUNT);
+    const next = withStageShown(current);
     await crs.putStrategyState<VignetteProgressState>(USER_STATE_KEYS.VIGNETTE_PROGRESS, next);
-    return next.vignettesShown - 1;
+    return currentStage(next);
   } catch (e) {
     console.warn('[userState] Failed to advance vignette progress:', e);
     return null;

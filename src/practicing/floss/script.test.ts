@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DanceRun, REST, type DanceOptions, type DanceResult } from './dance';
-import { open, practise, SceneClosed, type Director, type FlossDancer } from './script';
+import { SceneClosed, type Director } from '../three/scene';
+import { open, practise, type FlossDancer } from './script';
 import { FLOSS_STAGES } from './stages';
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));

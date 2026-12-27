@@ -97,10 +97,12 @@ export function createArm3D(opts: Arm3DOptions): Arm3D {
   const group = new THREE.Group();
   group.position.set(opts.shoulder.x, opts.shoulder.y, 0);
 
-  const limb = new THREE.Mesh(new THREE.BufferGeometry(), mat);
-  limb.rotation.z = -Math.PI / 2; // CapsuleGeometry runs along y
+  // One unit long, stretched to length: juggling changes it every frame
+  const limb = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 1, 12), mat);
+  limb.rotation.z = -Math.PI / 2; // CylinderGeometry runs along y
+  const shoulderCap = new THREE.Mesh(new THREE.SphereGeometry(radius, 12, 8), mat);
   const hand = new THREE.Mesh(new THREE.SphereGeometry(handRadius, 16, 12), mat);
-  group.add(limb, hand);
+  group.add(limb, shoulderCap, hand);
   const restLength = opts.length ?? 15;
   const side = opts.side ?? (Math.cos(opts.restAngle * DEG) < 0 ? "left" : "right");
 
@@ -123,10 +125,9 @@ export function createArm3D(opts: Arm3DOptions): Arm3D {
   // Bumped by every command; a multi-step wave bails when superseded.
   let generation = 0;
 
-  const buildLimb = (len: number) => {
+  const stretchLimb = (len: number) => {
     length = len;
-    limb.geometry.dispose();
-    limb.geometry = new THREE.CapsuleGeometry(radius, Math.max(0.01, len), 4, 12);
+    limb.scale.y = Math.max(0.01, len);
     limb.position.x = len / 2;
     hand.position.x = len;
     if (fist) fist.position.x = len;
@@ -157,7 +158,7 @@ export function createArm3D(opts: Arm3DOptions): Arm3D {
     angle = a;
     group.rotation.z = a * DEG;
     if (fist) fist.rotation.z = -a * DEG;
-    if (Math.abs(len - length) > 0.01) buildLimb(len);
+    if (Math.abs(len - length) > 0.01) stretchLimb(len);
     opts.onChange?.();
   };
 
@@ -193,7 +194,7 @@ export function createArm3D(opts: Arm3DOptions): Arm3D {
     opts.onChange?.();
   };
 
-  buildLimb(opts.length ?? 15);
+  stretchLimb(opts.length ?? 15);
   place(angle, length);
   applyDepth();
 

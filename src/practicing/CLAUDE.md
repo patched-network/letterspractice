@@ -31,7 +31,9 @@ The skill pool for a given stage includes the frontier skill (highest weight) pl
 - `VignetteMetadata` — `VignetteInfo` + the component reference, used by registries/debug views
 - `VIGNETTE_FRAME` — the fixed logical authoring frame (800×450)
 
-## Sizing: Fixed Frame + Contain-Fit Scale
+## Sizing: Fixed Frame + Contain-Fit Scale (SVG only)
+
+3D scenes frame themselves (`Stage3D.frame`). This is for the SVG juggling.
 
 Vignette scenes are authored against the fixed `VIGNETTE_FRAME` — all actor
 placement, heights, and walk targets are in frame units, and the `Stage` is
@@ -56,7 +58,7 @@ Consequences:
 
 `SessionEndScreen.vue` renders `PracticeVignette.vue` alongside the session summary. Its `stage` counts straight through all the vignettes in the order of `sequence.ts` (juggling's 30, then floss's 12), one new stage per day practised (`services/vignetteProgress.ts`). After the last, days alternate between the vignettes' final stages.
 
-Juggling uses the SVG `Stage` from `src/letterpeople/scene/`; floss uses `Stage3D` (`src/letterpeople/three/`). New vignettes are 3D only, like lessons: a device that can't run 3D sees juggling's last stage instead.
+Vignettes run on `Stage3D` (`src/letterpeople/three/`). New ones are 3D only, like lessons: a device that can't run 3D sees the SVG juggling, holding at its last stage once the learner is past it.
 
 ## Debug
 
@@ -64,13 +66,22 @@ Juggling uses the SVG `Stage` from `src/letterpeople/scene/`; floss uses `Stage3
 
 ## Existing Vignettes
 
-### J Juggling (`JJugglingVignette.vue`, `juggling-sessions/`)
+### J Juggling (`juggling/`, 3D)
 
-J teaches j to juggle across **30 stages** (terminal stage 30 loops forever; stage indexes clamp). Stage configs are **derived, not hand-authored**: `stages/skill-timeline.ts` is the single source of truth (milestone table + per-stage metadata), and `stages/derive.ts` computes pools/jitter/remediation from age-decay formulas. Every previously-learned skill stays in the idle pool with a small floor weight — callback play is structural.
+J teaches j to juggle across **30 stages**. What j learns when is in `juggling-sessions/stages/skill-timeline.ts` (milestones and per-stage titles): **tune the curriculum there.**
 
-Stage 1's intro uses **direct choreography** (`runSession1Intro` in the component); stages 2+ use segment templates (`stages/intro-templates.ts`) played by `runner.ts`. After the intro, `runIdleLoop()` (`idle-runner.ts`) takes over: attempt-based jitter smoothing, drop remediation, and J **guidance re-demos** (after 2 consecutive drops of a skill, J pauses, slowly re-demos it, j watches, retries).
+- `routine.ts`: a go at juggling, planned in full before it starts, as ball arcs and hand paths over time. Nothing reacts, so nothing can stall, and a ball is dropped only when the plan says so (`fumble`).
+- `skills.ts`: each skill as a list of throws.
+- `script.ts`: the opening scenes, the practice loop, and how good j is (`form`): about 1 go in 3 dropped on a brand-new skill, fading by day and within a sitting. After two drops in a row J stops and shows how. **Tune the drops there.**
+- `juggler3d.ts`: plays routines on a 3D letter. `JugglingVignette3D.vue` is the host.
 
-In-app, the stage comes from the learner's vignette progress (`services/vignetteProgress.ts`: at most one new stage per calendar day, however many sessions), recorded by `advanceVignetteProgress()` in `services/userState`, passed `StudyPracticeView` → `SessionEndScreen` → vignette. See `juggling-sessions/TODO-session-progression.md` for the full design (30-stage skeleton, formulas, skill tree).
+Older skills stay in the mix at every stage: j puts spare balls down on the floor to do a one-ball skill.
+
+**The SVG version** (`JJugglingVignette.vue`, `juggling-sessions/`, on `letterpeople/transforms/juggling/`) is legacy: the fallback for devices that can't run 3D. Keep it running, don't extend it. It shares the skill timeline, but has its own pools and jitter (`stages/derive.ts`) and runners.
+
+### Shared 3D parts (`three/`)
+
+`scene.ts` is the interface scripts are written against, `player3d.ts` the base for a 3D letter in a vignette (faces, looking, turning), `useVignette3D.ts` the running of a scene (open, practise, close), and `Vignette3DFrame.vue` its box.
 
 ### F Flossing (`floss/`, 3D only)
 
@@ -80,7 +91,7 @@ Lowercase `f` (expert) teaches uppercase `F` (learner) the floss over 12 stages.
 - `stages.ts`: what F can do each day. **Tune the learning curve here.**
 - `script.ts`: each day's opening scene, then the practice loop. Written against the `FlossDancer` interface, so it's tested without 3D.
 - `dancer3d.ts`: a 3D letter on legs that can floss, walk on, nod and jump. **Tune the look of movements here.**
-- `FlossVignette3D.vue`: the host. Emits `unavailable` if 3D can't start.
+- `FlossVignette3D.vue`: the host.
 
 `floss/DESIGN.md` is the original design; the code has moved on in places.
 
@@ -91,6 +102,6 @@ p - piano. side-by-side Ps at a shared keyboard?
 
 ## Adding a New Vignette
 
-1. Create a 3D component implementing `VignetteProps`, in its own subdirectory. Split it as floss is: the moves as numbers, the stages as data, the scenes against an interface, and the 3D last.
-2. Add its stages to `VIGNETTES` in `sequence.ts`, and the component to `PracticeVignette.vue`.
+1. Give it a subdirectory, split as floss is: the moves as numbers, the stages as data, the scenes against an interface (extending `Player`), and the 3D last (extending `Player3D`, hosted by `useVignette3D`).
+2. Add its id and stages to `VIGNETTES` in `sequence.ts`, and its loader to `PracticeVignette.vue`.
 3. Register it in `PracticeVignettesDbg.vue`.

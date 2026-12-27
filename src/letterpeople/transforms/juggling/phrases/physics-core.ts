@@ -1273,7 +1273,8 @@ export function getDebugSnapshot(ctx: PhysicsContext): {
 /**
  * Wait for a ball to reach a specific status.
  * Resolves immediately if ball is already in that status.
- * Rejects after timeout (default 5s).
+ * Rejects after timeout (default 5s), or as soon as a ball being waited on to
+ * be caught ("held") lands on the floor: nobody is going to catch it.
  */
 export function waitForBallStatus(
   ball: PhysicsBall,
@@ -1287,6 +1288,10 @@ export function waitForBallStatus(
     const check = () => {
       if (ball.status === status && (!hand || ball.heldBy === hand)) {
         resolve();
+        return;
+      }
+      if (status === "held" && ball.status === "grounded") {
+        reject(new Error(`Ball ${ball.id} was dropped`));
         return;
       }
       if (performance.now() - startTime > timeoutMs) {

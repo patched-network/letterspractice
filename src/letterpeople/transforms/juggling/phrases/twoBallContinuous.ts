@@ -113,10 +113,12 @@ export async function twoBallContinuous(
     ballRight.element.style.opacity = "1";
   }
 
-  // Map hands to their initially-held ball
+  // Map hands to their initially-held ball. Borrowed balls come in the
+  // caller's order, so go by the hand each is in.
+  const swapped = ballLeft.heldBy === "right";
   const ballInHand: Record<Hand, typeof ballLeft> = {
-    left: ballLeft,
-    right: ballRight,
+    left: swapped ? ballRight : ballLeft,
+    right: swapped ? ballLeft : ballRight,
   };
 
   let stopRequested = false;
@@ -250,22 +252,13 @@ export async function twoBallContinuous(
         catchBall(physCtx, currentTo, ballFrom, { jitter: catchJitter });
         catchBall(physCtx, currentFrom, ballTo, { jitter: catchJitter });
 
-        // ── Step 6: Wait for BOTH balls to be held (catches complete) ─
-        try {
-          await Promise.all([
-            waitForBallStatus(ballFrom, "held", currentTo, 6000),
-            waitForBallStatus(ballTo, "held", currentFrom, 6000),
-          ]);
-        } catch {
-          // Timeout — likely a drop
-          break;
-        }
-
-        // ── Check for drops ──────────────────────────────────────────
-        if (ballFrom.status === "grounded" || ballTo.status === "grounded") {
-          dropCount++;
-          break;
-        }
+        // ── Step 6: Wait for each ball to be caught or dropped ───────
+        // (settled, not all: after one drop, the other catch still finishes)
+        const catches = await Promise.allSettled([
+          waitForBallStatus(ballFrom, "held", currentTo, 6000),
+          waitForBallStatus(ballTo, "held", currentFrom, 6000),
+        ]);
+        if (catches.some((c) => c.status === "rejected")) break;
 
         if (stopRequested || finished) break;
 

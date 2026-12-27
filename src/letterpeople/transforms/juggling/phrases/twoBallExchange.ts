@@ -264,25 +264,17 @@ export async function twoBallExchange(
         catchBall(ctx, secondHand, firstBall, { jitter: catchJitter });
         catchBall(ctx, firstHand, secondBall, { jitter: catchJitter });
 
-        // ── 6. Wait for both balls to be held (both caught) ──────────
-        try {
-          await Promise.all([
-            waitForBallStatus(firstBall, "held", secondHand, 6000),
-            waitForBallStatus(secondBall, "held", firstHand, 6000),
-          ]);
-        } catch {
-          // Timeout — likely a drop or severe jitter miss
-          break;
-        }
+        // ── 6. Wait for each ball to be caught or dropped ────────────
+        // (settled, not all: after one drop, the other catch still finishes)
+        const catches = await Promise.allSettled([
+          waitForBallStatus(firstBall, "held", secondHand, 6000),
+          waitForBallStatus(secondBall, "held", firstHand, 6000),
+        ]);
+        if (catches.some((c) => c.status === "rejected")) break;
 
         if (stopRequested || finished) break;
 
-        // ── 5. Check for drops ───────────────────────────────────────
-        if (firstBall.status === "grounded") dropCount++;
-        if (secondBall.status === "grounded") dropCount++;
-        if (firstBall.status === "grounded" || secondBall.status === "grounded") break;
-
-        // ── 6. Dwell pause ───────────────────────────────────────────
+        // ── 7. Dwell pause ───────────────────────────────────────────
         const dwellMs = computeDwellWaitMs(flightTime, dwell);
         if (dwellMs > 0) {
           await sleep(dwellMs);
@@ -290,7 +282,7 @@ export async function twoBallExchange(
 
         if (stopRequested || finished) break;
 
-        // ── 7. Advance ──────────────────────────────────────────────
+        // ── 8. Advance ──────────────────────────────────────────────
         completedExchanges++;
 
         // After exchange, balls have swapped hands. Swap references so

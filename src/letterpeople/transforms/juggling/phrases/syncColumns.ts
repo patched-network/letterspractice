@@ -292,18 +292,15 @@ export async function syncColumns(
         catchBall(physCtx, "right", rightBall, { jitter: catchJit });
       }
 
-      // Wait for both balls to be caught (held by their respective hand)
-      try {
-        await Promise.all([
-          waitForBallStatus(leftBall, "held", "left", 5000),
-          waitForBallStatus(rightBall, "held", "right", 5000),
-        ]);
-      } catch {
-        break;
-      }
+      // Wait for each ball to be caught or dropped (settled, not all: after
+      // one drop, the other catch still finishes)
+      const catches = await Promise.allSettled([
+        waitForBallStatus(leftBall, "held", "left", 5000),
+        waitForBallStatus(rightBall, "held", "right", 5000),
+      ]);
+      if (catches.some((c) => c.status === "rejected")) break;
 
       if (stopRequested) break;
-      if (isGrounded(leftBall) || isGrounded(rightBall)) break;
 
       // Dwell: balls sit in hands before next toss cycle
       if (dwellMs > 0) {

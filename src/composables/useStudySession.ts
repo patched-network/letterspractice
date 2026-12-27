@@ -24,7 +24,7 @@ import { type StudySessionConfig, useConfigStore } from '@vue-skuilder/common-ui
 import ENV from '../ENVIRONMENT_VARS';
 import { useSessionTracker } from '../stores/sessionTracker';
 import { ENTITLEMENT_COURSE_ID } from '../services/courseEntitlement';
-import { conceptBackoff, introBackoff } from '../services/sessionManagement';
+import { conceptBackoff, introBackoff, loadSilentEWarmup } from '../services/sessionManagement';
 import { captureSessionStateSnapshot } from '../services/sessionSnapshot';
 import { holdUnloadFor } from '../services/sessionCloseGate';
 import { startCourseSync } from '../services/courseSync';
@@ -50,8 +50,24 @@ let initPromise: Promise<void> | null = null;
  */
 const extraObservers: OutcomeObserver[] = [];
 
+/**
+ * Drops an answered card from the pending init hints. They outlive an abandoned
+ * session (cleared only when one finishes), and the next session would require
+ * the card again: served as new, it would get a second review. The running
+ * session holds its own copy.
+ */
+const dropAnsweredRequirement: OutcomeObserver = (outcome) => {
+  const hints = sessionInitHints.value;
+  const answered = outcome.card.card_id;
+  if (!hints?.requireCards?.includes(answered)) return;
+  sessionInitHints.value = {
+    ...hints,
+    requireCards: hints.requireCards.filter((id) => id !== answered),
+  };
+};
+
 /** The always-on observers. See the block comment at the config construction below. */
-const baseObservers: OutcomeObserver[] = [conceptBackoff, introBackoff];
+const baseObservers: OutcomeObserver[] = [conceptBackoff, introBackoff, dropAnsweredRequirement];
 
 /**
  * Append a session `OutcomeObserver` for the lifetime of the calling view.
@@ -342,6 +358,19 @@ async function _doInit(opts: InitStudySessionOptions): Promise<void> {
       id: ENV.STATIC_COURSE_ID,
     },
   ];
+
+  // Silent-e warm-up, for a learner who needs it. Here because the hints must be
+  // in place before `sessionPrepared` lets a view build the session. Post-lesson
+  // hints win: that session belongs to the lesson.
+  try {
+    const warmup = await loadSilentEWarmup(dataLayer.getUserDB(), ENV.STATIC_COURSE_ID);
+    if (warmup && !sessionInitHints.value) {
+      sessionInitHints.value = warmup;
+      console.log(`[useStudySession] ${warmup._label}: pairs`, warmup.requireCards ?? []);
+    }
+  } catch (e) {
+    console.warn('[useStudySession] Silent-e warm-up skipped:', e);
+  }
 
   // Refresh defaultBatchLimit from the authoritative source (UserDB config).
   // The initial value was set from the Pinia store's synchronous snapshot,

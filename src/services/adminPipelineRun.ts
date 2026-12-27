@@ -40,6 +40,7 @@ import { batchLimitForSessionCount } from '@/composables/useStudySession';
 import { ENTITLEMENT_COURSE_ID } from './courseEntitlement';
 import { getPostLessonHints } from './lessons';
 import type { LessonProgressState } from './lessons.types';
+import { silentEWarmupHints } from './sessionManagement/silentEWarmup';
 import { USER_STATE_KEYS, type LetterProgressionState } from './userState.types';
 import { entitlement } from '../entitlement';
 
@@ -263,7 +264,7 @@ export interface SessionRunup {
   batchLimit: number;
   /** Lesson whose post-lesson practice is pending, if any. */
   postLessonFlag: string | null;
-  /** Hints the next session would start with (post-lesson boost / seeds). */
+  /** Hints the next session would start with (post-lesson boost / seeds, else the silent-e warm-up). */
   hints: ReplanHints | null;
 }
 
@@ -278,12 +279,34 @@ export function sessionRunupFor(dump: LearnerDump, dataset: LearnerDataset): Ses
   const lessons = dataset.strategyState[USER_STATE_KEYS.LESSON_PROGRESS] as LessonProgressState | undefined;
   const postLessonFlag = lessons?.postLessonPracticeFlag ?? null;
   const lessonHints = postLessonFlag ? getPostLessonHints(postLessonFlag) : {};
+  const hasLessonHints = Object.keys(lessonHints).length > 0;
+
+  // As useStudySession's _doInit.
+  const letters = dataset.strategyState[USER_STATE_KEYS.LETTER_PROGRESSION] as
+    | LetterProgressionState
+    | undefined;
+  const reg = dataset.registration?.courses.find((c) => c.courseID === dataset.courseId);
+  const now = Date.now();
+  const warmup = hasLessonHints
+    ? null
+    : silentEWarmupHints(
+        {
+          completedLessons: lessons?.completedLessons ?? [],
+          unlockedLetters: letters?.unlockedLetters ?? [],
+          tags: reg ? toCourseElo(reg.elo).tags : {},
+          seenCards: dataset.cardHistories.map((h) => h.cardID),
+          dueCards: dataset.scheduled
+            .filter((r) => Date.parse(String(r.reviewTime)) <= now)
+            .map((r) => r.cardId),
+        },
+        now,
+      );
 
   return {
     sessionCount,
     batchLimit: batchLimitForSessionCount(sessionCount),
     postLessonFlag,
-    hints: Object.keys(lessonHints).length > 0 ? lessonHints : null,
+    hints: hasLessonHints ? lessonHints : warmup,
   };
 }
 

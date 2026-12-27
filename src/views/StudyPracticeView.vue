@@ -152,6 +152,7 @@ import {
 import { prefetchPhonemeAudio } from '../services/phonetics/phonemeCache';
 import { getLetterProgression, getLessonProgress, clearPostLessonPracticeFlag, incrementSessionsSinceLastLesson, getVignetteStage, advanceVignetteProgress, getSessionLengthMode, getDailyDose, recordPracticeSessionCompleted } from '../services/userState';
 import { isRestingToday } from '../services/dailyDose';
+import { preloadVignette } from '../practicing/PracticeVignette.vue';
 import { getPostLessonHints } from '../services/lessons';
 import PunctuationThinking from '../components/loading/PunctuationThinking.vue';
 import { ENTITLEMENT_COURSE_ID } from '../services/courseEntitlement';
@@ -329,12 +330,13 @@ const {
   spaceText: trophySpaceText,
 } = useTrophyCase(sessionRecords, keyboardContext.baseLetters);
 
-// Vignette progression (post-session JJugglingVignette stage).
+// Vignette progression (the post-session PracticeVignette's stage).
 // Prefetched at setup so the end screen mounts with the right stage;
 // onSessionFinished records it (at most one new stage per calendar day).
 const vignetteStage = ref(0);
 getVignetteStage().then((stage) => {
   vignetteStage.value = stage;
+  preloadVignette(stage);
 });
 
 // ---------------------------------------------------------------------------

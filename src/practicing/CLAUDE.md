@@ -42,7 +42,7 @@ ResizeObserver computing `min(w/frameW, h/frameH)`, applied as a CSS
 
 Consequences:
 
-- **Design once, render anywhere.** A scene tuned in `/dbg/vignettes` looks
+- **Design once, render anywhere.** A scene tuned in `/dbg/practicing` looks
   identical (just bigger/smaller) on every screen — no choreography ever
   reads the live container size, and window resizes never rebuild the scene.
 - **Letterboxing, not cropping.** When the container's aspect differs from
@@ -54,13 +54,13 @@ Consequences:
 
 ## Integration
 
-`SessionEndScreen.vue` renders the vignette alongside the session summary. It passes a `stage` prop (0-based: days practised, up to the last stage) and `autoPlay`. Currently hardcoded to `JJugglingVignette` — will need a vignette selection mechanism as more vignettes are added.
+`SessionEndScreen.vue` renders `PracticeVignette.vue` alongside the session summary. Its `stage` counts straight through all the vignettes in the order of `sequence.ts` (juggling's 30, then floss's 12), one new stage per day practised (`services/vignetteProgress.ts`). After the last, days alternate between the vignettes' final stages.
 
-Vignettes use the `Stage` scene system from `src/letterpeople/scene/` to place actors and run choreography.
+Juggling uses the SVG `Stage` from `src/letterpeople/scene/`; floss uses `Stage3D` (`src/letterpeople/three/`). New vignettes are 3D only, like lessons: a device that can't run 3D sees juggling's last stage instead.
 
 ## Debug
 
-`src/dbg/practicing/PracticeVignettesDbg.vue` — stage picker + replay controls. Registered vignettes are listed in that component's `vignettes` array. Route: `/dbg/vignettes`.
+`src/dbg/practicing/PracticeVignettesDbg.vue` — stage picker + replay controls. Registered vignettes are listed in that component's `vignettes` array. Route: `/dbg/practicing`; the URL holds the selection (`?v=floss&stage=4&skip=1`). 3D vignettes get a set picker, a free camera and an intro skip.
 
 ## Existing Vignettes
 
@@ -72,13 +72,17 @@ Stage 1's intro uses **direct choreography** (`runSession1Intro` in the componen
 
 In-app, the stage comes from the learner's vignette progress (`services/vignetteProgress.ts`: at most one new stage per calendar day, however many sessions), recorded by `advanceVignetteProgress()` in `services/userState`, passed `StudyPracticeView` → `SessionEndScreen` → vignette. See `juggling-sessions/TODO-session-progression.md` for the full design (30-stage skeleton, formulas, skill tree).
 
-### F Flossing (`FFlosingVignette.vue`, `flossing-sessions/`)
+### F Flossing (`floss/`, 3D only)
 
-Lowercase `f` (expert) teaches uppercase `F` (learner) the floss dance across 12 sessions. **Inverts** the usual uppercase-teaches-lowercase pattern — f is the cool little sibling who already knows the move.
+Lowercase `f` (expert) teaches uppercase `F` (learner) the floss over 12 stages. **Inverts** the usual uppercase-teaches-lowercase pattern: f is the cool little sibling who already knows the move.
 
-Uses **direct inline choreography** throughout (no runner/stages abstraction). The floss is a single repeating motion with parametric deformations, better expressed as a while-loop with config than a segment DSL. Both letters have legs (`legKneeBend: -2`).
+- `dance.ts`: the dance as numbers. Where the arms and hips are at any moment, and the ways to get it wrong (hips going with the arms, a hand that stays in front, uneven beats, a small swing). No three.js.
+- `stages.ts`: what F can do each day. **Tune the learning curve here.**
+- `script.ts`: each day's opening scene, then the practice loop. Written against the `FlossDancer` interface, so it's tested without 3D.
+- `dancer3d.ts`: a 3D letter on legs that can floss, walk on, nod and jump. **Tune the look of movements here.**
+- `FlossVignette3D.vue`: the host. Emits `unavailable` if 3D can't start.
 
-Key mechanics: 6-beat arm swing cycle, hip counter-sway, z-layer arm-behind-body passes. Deformation hooks (skip hip, wrong z-layer, timing drift, reduced amplitude, etc.) model F's gradual improvement. See `flossing-sessions/TODO-floss-progression.md` for the full skill decomposition and session scripts.
+`floss/DESIGN.md` is the original design; the code has moved on in places.
 
 ## Planned Vignettes
 
@@ -87,10 +91,6 @@ p - piano. side-by-side Ps at a shared keyboard?
 
 ## Adding a New Vignette
 
-1. Create a Vue component implementing `VignetteProps`
-2. Export a `VIGNETTE_INFO` constant with `name`, `maxStage`, `description`
-3. Create a subdirectory for session configs and a `TODO-*-progression.md` working doc
-4. Register in `PracticeVignettesDbg.vue` for debug access
-5. Integrate with `SessionEndScreen` vignette selection (currently hardcoded — needs a selection mechanism)
-
-Prefer **direct inline choreography** for new vignettes unless the skill has complex composable phrases (like juggling's physics system). A simple while-loop with parametric configs is easier to author and debug than a segment/runner DSL.
+1. Create a 3D component implementing `VignetteProps`, in its own subdirectory. Split it as floss is: the moves as numbers, the stages as data, the scenes against an interface, and the 3D last.
+2. Add its stages to `VIGNETTES` in `sequence.ts`, and the component to `PracticeVignette.vue`.
+3. Register it in `PracticeVignettesDbg.vue`.

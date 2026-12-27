@@ -4,11 +4,7 @@
       <!-- Hero: Letters Practicing Vignette -->
       <div class="end-screen-hero">
         <div class="vignette-wrapper">
-          <JJugglingVignette
-            ref="vignetteRef"
-            :stage="vignetteStage"
-            :auto-play="true"
-          />
+          <PracticeVignette :stage="vignetteStage" />
 
           <!-- Info icon overlay -->
           <button
@@ -216,7 +212,7 @@
 import { ref, computed, onMounted, toRef } from 'vue';
 import { useRouter } from 'vue-router';
 import SessionSummary from './SessionSummary.vue';
-import JJugglingVignette from '../../practicing/JJugglingVignette.vue';
+import PracticeVignette from '../../practicing/PracticeVignette.vue';
 import {
   useSessionSummary,
   type SessionRecordEntry,
@@ -240,7 +236,7 @@ import {
 const props = defineProps<{
   /** The session record array emitted by StudySession's session-finished event */
   sessionRecords: SessionRecordEntry[];
-  /** Vignette progression stage (0-based; the stage loader clamps to the terminal stage) */
+  /** Practice vignette stage: 0-based, counted straight through them (practicing/sequence.ts) */
   vignetteStage?: number;
   /** User tier for CTA selection */
   userTier?: 'funnel' | 'trial' | 'paid' | 'unknown';
@@ -308,7 +304,6 @@ const recordsRef = toRef(props, 'sessionRecords');
 const { summary, loadComingSoon } = useSessionSummary(recordsRef);
 
 const vignetteStage = computed(() => props.vignetteStage ?? 0);
-const vignetteRef = ref<InstanceType<typeof JJugglingVignette> | null>(null);
 
 // ---------------------------------------------------------------------------
 // Fridge sheet nudge (services/fridgeSheet.ts)

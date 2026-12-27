@@ -145,6 +145,13 @@ export interface Letter3D {
    */
   pose(props: Record<string, any>, origin: "bottom" | "center"): Promise<void>;
   resetPose(): void;
+  /**
+   * Hip sway and standing height, for letters on legs (legs.ts). `hipDeg`
+   * swings the base sideways with the top held still, as the SVG
+   * `body.skewTo` (positive: the base goes right); `lift` raises the body.
+   * Set per frame by whoever is animating; composes with `pose`.
+   */
+  setStance(hipDeg: number, lift: number): void;
   /** Body colour as a CSS string. */
   readonly fillColor: string;
   /** Tween the body colour (the 3D counterpart of updateAppearance({color})). */
@@ -389,12 +396,16 @@ export function createLetter3D(char: string, opts: Letter3DOptions): Letter3D | 
   svgSpace.scale.y = -1;
   svgSpace.position.set(-vbX - vbW / 2, VIEWBOX_HEIGHT - yOff, -opts.depth / 2);
   // root → poseOuter (at pivot: translate, rotate, scale) → poseInner (back
-  // off the pivot) → svgSpace
+  // off the pivot) → stance (hip sway, lift) → svgSpace
   const poseOuter = new THREE.Group();
   const poseInner = new THREE.Group();
   root.add(poseOuter);
   poseOuter.add(poseInner);
-  poseInner.add(svgSpace);
+  // Hip sway and lift (setStance): a shear, so its matrix is written directly
+  const stance = new THREE.Group();
+  stance.matrixAutoUpdate = false;
+  poseInner.add(stance);
+  stance.add(svgSpace);
 
   const bevelOn = opts.bevel > 0;
   const bevelT = bevelOn ? opts.bevel : 0;
@@ -780,6 +791,14 @@ export function createLetter3D(char: string, opts: Letter3DOptions): Letter3D | 
     applyPose();
   };
 
+  const setStance: Letter3D["setStance"] = (hipDeg, lift) => {
+    const k = Math.tan(hipDeg * DEG);
+    // x += k · (top − y): the top stays put, the base swings
+    stance.matrix.set(1, -k, 0, k * VIEWBOX_HEIGHT, 0, 1, 0, lift, 0, 0, 1, 0, 0, 0, 0, 1);
+    stance.matrixWorldNeedsUpdate = true;
+    invalidate();
+  };
+
   const setResolution = (w: number, h: number) => {
     for (const m of lineMats) m.resolution.set(w, h);
   };
@@ -817,6 +836,7 @@ export function createLetter3D(char: string, opts: Letter3DOptions): Letter3D | 
     setEyesShut,
     pose,
     resetPose,
+    setStance,
     get fillColor() {
       return currentFill;
     },

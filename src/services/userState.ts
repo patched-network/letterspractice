@@ -26,6 +26,7 @@ import type {
   SessionPrefsState,
 } from './userState.types';
 import type { SessionLengthMode } from './sessionLengthPolicy';
+import { stageFor, withStageShown } from './vignetteProgress';
 import { withCompletedSession, withUnlock, type DailyDoseState } from './dailyDose';
 import type { LessonProgressState } from './lessons.types';
 import { USER_STATE_KEYS } from './userState.types';
@@ -630,36 +631,27 @@ export async function getVignetteProgress(): Promise<VignetteProgressState | nul
   }
 }
 
+/** The 0-based stage a session finishing now would show. Doesn't record anything. */
+export async function getVignetteStage(): Promise<number> {
+  return stageFor(await getVignetteProgress(), VIGNETTE_STAGE_COUNT);
+}
+
 /**
- * Advance vignette progress for a session-end screen about to show a vignette.
- *
- * Returns the 0-based stage index to display NOW (the pre-increment count),
- * and persists the incremented count for the next session. On any failure,
- * returns 0 — the viewer sees stage 1 rather than nothing.
- *
- * Stage clamping to the final (terminal) stage happens in the vignette's
- * stage loader, not here — the count keeps growing monotonically.
+ * Record that a finished session is showing its vignette, and return the
+ * 0-based stage to show. At most one new stage per calendar day
+ * (vignetteProgress.ts). Null if progress couldn't be read or saved: keep
+ * whatever stage is already up.
  */
-export async function advanceVignetteProgress(): Promise<number> {
+export async function advanceVignetteProgress(): Promise<number | null> {
   try {
-    const current = await getVignetteProgress();
-    const shown = current?.vignettesShown ?? 0;
-    const now = new Date().toISOString();
-    // Same clamp as loadStageConfig, so the key is the stage actually shown.
-    const stage = String(Math.min(shown, VIGNETTE_STAGE_COUNT - 1));
-    const stageFirstShownAt = { ...(current?.stageFirstShownAt ?? {}) };
-    if (!stageFirstShownAt[stage]) stageFirstShownAt[stage] = now;
-    const next: VignetteProgressState = {
-      updatedAt: now,
-      vignettesShown: shown + 1,
-      stageFirstShownAt,
-    };
     const crs = await getCourseDB();
+    const current = await crs.getStrategyState<VignetteProgressState>(USER_STATE_KEYS.VIGNETTE_PROGRESS);
+    const next = withStageShown(current, VIGNETTE_STAGE_COUNT);
     await crs.putStrategyState<VignetteProgressState>(USER_STATE_KEYS.VIGNETTE_PROGRESS, next);
-    return shown;
+    return next.vignettesShown - 1;
   } catch (e) {
     console.warn('[userState] Failed to advance vignette progress:', e);
-    return 0;
+    return null;
   }
 }
 

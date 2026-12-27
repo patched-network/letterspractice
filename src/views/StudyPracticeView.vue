@@ -150,7 +150,7 @@ import {
   type KeyboardContextProvider,
 } from '../composables/useKeyboardContext';
 import { prefetchPhonemeAudio } from '../services/phonetics/phonemeCache';
-import { getLetterProgression, getLessonProgress, clearPostLessonPracticeFlag, incrementSessionsSinceLastLesson, getVignetteProgress, advanceVignetteProgress, getSessionLengthMode, getDailyDose, recordPracticeSessionCompleted } from '../services/userState';
+import { getLetterProgression, getLessonProgress, clearPostLessonPracticeFlag, incrementSessionsSinceLastLesson, getVignetteStage, advanceVignetteProgress, getSessionLengthMode, getDailyDose, recordPracticeSessionCompleted } from '../services/userState';
 import { isRestingToday } from '../services/dailyDose';
 import { getPostLessonHints } from '../services/lessons';
 import PunctuationThinking from '../components/loading/PunctuationThinking.vue';
@@ -331,10 +331,10 @@ const {
 
 // Vignette progression (post-session JJugglingVignette stage).
 // Prefetched at setup so the end screen mounts with the right stage;
-// onSessionFinished persists the advance for next time.
+// onSessionFinished records it (at most one new stage per calendar day).
 const vignetteStage = ref(0);
-getVignetteProgress().then((progress) => {
-  vignetteStage.value = progress?.vignettesShown ?? 0;
+getVignetteStage().then((stage) => {
+  vignetteStage.value = stage;
 });
 
 // ---------------------------------------------------------------------------
@@ -522,10 +522,10 @@ const onSessionFinished = (records: StudySessionRecord[]) => {
   // Uses up today's dose; the hub rests until tomorrow (services/dailyDose.ts)
   void recordPracticeSessionCompleted();
 
-  // Advance vignette progression — returns the stage to show now and
-  // persists the incremented count for the next session
+  // Vignette progression: the stage to show now, recorded. Extra sessions on
+  // the same day repeat it. Null (storage failed) keeps the prefetched stage.
   advanceVignetteProgress().then((stage) => {
-    vignetteStage.value = stage;
+    if (stage !== null) vignetteStage.value = stage;
   });
 
   // Lazy-fetch entitlements for CTA tier computation

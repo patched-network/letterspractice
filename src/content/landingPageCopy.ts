@@ -20,16 +20,19 @@ export interface FooterLink {
 /** Icons the landing footer can draw before a link (LandingFooter.vue). */
 export type FooterIcon = "gift";
 
-/** A footer social profile (a deployment's, deployment/pitch.ts). `network`
+/** A footer social profile (a deployment's, deployment/pitch.ts, or the app's own repo). `network`
  *  picks its icon in LandingFooter, which must have one for every network
  *  listed here (enforced by its type). Twitter is deliberately "Twitter" with
  *  the classic bird, not "X". */
 export interface SocialLink {
-  network: "bluesky" | "twitter";
+  network: "bluesky" | "twitter" | "github";
   label: string;
   handle: string;
   url: string;
 }
+
+const LP_REPO = "https://github.com/patched-network/letterspractice";
+const SKUILDER_REPO = "https://github.com/patched-network/vue-skuilder";
 
 export const landingPageCopy = {
   hero: {
@@ -166,12 +169,12 @@ export const landingPageCopy = {
         "Our commitments:",
       ],
 
+      // `detail` is rendered via renderInline (links, emphasis).
       trustMarkers: [
         {
           icon: "🤝",
           label: "Straightforward Business Model",
           detail: "No ads, no upsells, no forgotten subscriptions.",
-          link: undefined,
         },
         {
           icon: "🔒",
@@ -190,16 +193,11 @@ export const landingPageCopy = {
           //     under GDPR. "Incidental or irrelevant" is the precise and
           //     true line — data outside the purpose.
           detail: "No cookie banners here. Your child's learning data stays with us, and we'll never harvest incidental or irrelevant data (eg, location).",
-          link: undefined,
         },
         {
           icon: "🌱",
-          label: "Open Foundations",
-          detail: "Built on open source with proactive sunset plans. You retain access to the course even after we're \"out of business\".",
-          link: {
-            text: "open source",
-            url: "https://patched.network/vue-skuilder",
-          },
+          label: "Open Source",
+          detail: `LettersPractice is [open source](${LP_REPO}) software, built on top of our broader open source [framework](${SKUILDER_REPO}) for educational software. Host it yourself, or poke around and take new directions.`,
         },
       ],
     },
@@ -214,7 +212,14 @@ export const landingPageCopy = {
     tagline:
       "Built by our family for yours.",
     // Contact address and social profiles are the deployment's
-    // (deployment/pitch.ts): none in the open build.
+    // (deployment/pitch.ts): none in the open build. The source repo is the
+    // app's own, so its icon shows in every build, after those.
+    repo: {
+      network: "github",
+      label: "GitHub",
+      handle: "patched-network/letterspractice",
+      url: LP_REPO,
+    } as SocialLink,
     // Only destinations that actually exist get a link — no `#` stubs. The
     // deployment's own pages (e.g. its Privacy and Terms) follow these
     // (PublicPage.footer, src/deployment/).

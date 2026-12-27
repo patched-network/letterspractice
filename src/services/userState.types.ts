@@ -163,11 +163,13 @@ export interface PrescribedProgressState {
 export interface VignetteProgressState {
   updatedAt: string;
   /**
-   * Number of post-session vignettes shown so far. The next vignette renders
-   * stage `min(vignettesShown, maxStage)` — indexes past the end clamp to the
-   * terminal (graduation) stage.
+   * Stages reached so far: the latest one shown is `vignettesShown - 1`. At
+   * most one new stage per calendar day (vignetteProgress.ts), stopping at the
+   * last. Before that rule it counted every session, and could run past the end.
    */
   vignettesShown: number;
+  /** Local calendar day (YYYY-MM-DD) the latest session showed a stage. Absent on older records. */
+  lastAdvancedDay?: string;
   /**
    * ISO timestamp of when each stage was first shown, keyed by 0-based
    * stage index. The terminal stage repeats forever; only its first showing

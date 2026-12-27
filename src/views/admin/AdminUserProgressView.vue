@@ -143,8 +143,8 @@
               </div>
               <template v-else>
                 <div class="text-body-2 text-medium-emphasis mb-3">
-                  Shown {{ vignette.vignettesShown }}×
-                  · last {{ formatDate(vignette.updatedAt) }}
+                  At most one new stage per day
+                  · last shown {{ formatDate(vignette.updatedAt) }}
                 </div>
                 <v-table density="compact">
                   <tbody>
@@ -185,6 +185,7 @@ import { useRoute, useRouter } from 'vue-router';
 import LearnerDbPanel from '@/components/admin/LearnerDbPanel.vue';
 import { fetchProgressSummaryForUser, fetchVignetteProgressForUser } from '@/services/adminUsersService';
 import type { ProgressSummary } from '@/services/userDebugAPI';
+import { stagesReached } from '@/services/vignetteProgress';
 import type { VignetteProgressState } from '@/services/userState.types';
 import { STAGE_METAS, STAGE_COUNT } from '@/practicing/juggling-sessions/stages/skill-timeline';
 import CurriculumCard from '@/components/progress/CurriculumCard.vue';
@@ -243,7 +244,7 @@ const passedCount = computed(
 const vignetteRows = computed(() => {
   const v = vignette.value;
   if (!v) return [];
-  const reached = Math.min(v.vignettesShown, STAGE_COUNT);
+  const reached = stagesReached(v, STAGE_COUNT);
   return STAGE_METAS.slice(0, reached).map((meta, i) => ({
     id: meta.id,
     title: meta.title,

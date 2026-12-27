@@ -54,7 +54,7 @@ Consequences:
 
 ## Integration
 
-`SessionEndScreen.vue` renders the vignette alongside the session summary. It passes a `stage` prop (0-based, representing the learner's cumulative session count mapped to vignette progression) and `autoPlay`. Currently hardcoded to `JJugglingVignette` — will need a vignette selection mechanism as more vignettes are added.
+`SessionEndScreen.vue` renders the vignette alongside the session summary. It passes a `stage` prop (0-based: days practised, up to the last stage) and `autoPlay`. Currently hardcoded to `JJugglingVignette` — will need a vignette selection mechanism as more vignettes are added.
 
 Vignettes use the `Stage` scene system from `src/letterpeople/scene/` to place actors and run choreography.
 
@@ -70,7 +70,7 @@ J teaches j to juggle across **30 stages** (terminal stage 30 loops forever; sta
 
 Stage 1's intro uses **direct choreography** (`runSession1Intro` in the component); stages 2+ use segment templates (`stages/intro-templates.ts`) played by `runner.ts`. After the intro, `runIdleLoop()` (`idle-runner.ts`) takes over: attempt-based jitter smoothing, drop remediation, and J **guidance re-demos** (after 2 consecutive drops of a skill, J pauses, slowly re-demos it, j watches, retries).
 
-In-app, the stage is driven by a vignette-progress counter in `services/userState` (`advanceVignetteProgress()`), passed `StudyPracticeView` → `SessionEndScreen` → vignette. See `juggling-sessions/TODO-session-progression.md` for the full design (30-stage skeleton, formulas, skill tree).
+In-app, the stage comes from the learner's vignette progress (`services/vignetteProgress.ts`: at most one new stage per calendar day, however many sessions), recorded by `advanceVignetteProgress()` in `services/userState`, passed `StudyPracticeView` → `SessionEndScreen` → vignette. See `juggling-sessions/TODO-session-progression.md` for the full design (30-stage skeleton, formulas, skill tree).
 
 ### F Flossing (`FFlosingVignette.vue`, `flossing-sessions/`)
 

@@ -559,6 +559,8 @@ export function useLessonRunner<TActorId extends string>(
   }
 
   function recomputeAudioButton(instant = false): void {
+    // Letters mid-walk (e.g. a resize lands during one): the step measures once they've settled
+    if (choreographies.size) return;
     const target = computeAudioButtonTarget();
     if (!target) return;
     measureRail();
@@ -883,6 +885,25 @@ export function useLessonRunner<TActorId extends string>(
     }
   }
 
+  /**
+   * Choreography still running, from any step. A dialogue's letters walk while
+   * it speaks, and a press can move on before they arrive; the sound step it
+   * lands on must not measure them on the way.
+   */
+  const choreographies = new Set<Promise<unknown>>();
+
+  /** Run a step's onEnter, keeping track of its choreography until it's done. */
+  function enter(step: LessonStep<TActorId>): void | Promise<void> {
+    const result = step.kind === 'complete' ? undefined : step.onEnter?.();
+    if (result instanceof Promise) {
+      const tracked: Promise<unknown> = result
+        .catch(() => {}) // the step awaiting it reports it
+        .finally(() => choreographies.delete(tracked));
+      choreographies.add(tracked);
+    }
+    return result;
+  }
+
   async function runCurrentStepInner(): Promise<void> {
     const step = currentStep.value;
     if (!step) return;
@@ -896,34 +917,35 @@ export function useLessonRunner<TActorId extends string>(
       if (!raw) return;
       const actor = asLessonActor(raw);
 
-      const enterResult = step.onEnter?.();
-      const enterPromise =
-        enterResult instanceof Promise ? enterResult : Promise.resolve();
+      const entered = enter(step);
 
       startDialogueSpeak(actor, step.text);
-      await Promise.all([actor.say(step.text), enterPromise]);
+      await Promise.all([actor.say(step.text), entered]);
       startIdleForVisibleActors();
       return;
     }
 
     if (step.kind === 'beat') {
-      await step.onEnter?.();
+      await enter(step);
       startIdleForVisibleActors();
       return;
     }
 
     if (step.kind === 'phoneme' || step.kind === 'word') {
-      const enterResult = step.onEnter?.();
-      if (enterResult instanceof Promise) {
-        // Awaited choreography moves letters (e.g. walking them together to
-        // form the word). Hide the button for the duration: leaving it visible
+      const entered = enter(step);
+      if (choreographies.size) {
+        // Choreography moves letters (e.g. walking them together to form the
+        // word): this step's own, or an earlier one's that a quick press left
+        // unfinished. Hide the button for the duration: leaving it visible
         // parks it at its now-stale prior measurement for the whole animation
         // before it glides over. Clearing ready makes the post-walk recompute
         // an instant snap onto the settled group instead. (Sync onEnter — e.g.
         // a lesson that only re-tints the accent — keeps the linger-then-glide,
         // which reads fine when there's no movement to wait on.)
         audioButtonReady.value = false;
-        await enterResult;
+        await entered;
+        while (choreographies.size) await Promise.all(choreographies);
+        if (currentStep.value !== step) return; // pressed on meanwhile: that step measures its own
       }
       // Choreography may have walked new letters into the audio-button group
       // (e.g. phoneme → word transition adds the rest of the spelling). The

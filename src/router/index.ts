@@ -482,10 +482,12 @@ const routes: Array<RouteRecordRaw> = [
 // The Android app (config/target.ts) has no website backend: it drops every
 // route that signs up, mails or administers, and sends anything unknown (a
 // stale link, a removed route) to its start. It keeps /login (sign-in with an
-// existing account, when course updates are on: config/appSync.ts) and adds
-// /sync, its course-updates switch.
+// existing account, when course updates are on: config/appSync.ts) and
+// /sync-error (the hydration guard's target below: without it that redirect
+// fell through to the catch-all, back to /study and its guard, in a loop that
+// froze the app), and adds /sync, its course-updates switch.
 const APP_DROPPED_ROUTES =
-  /^\/(register|goonup|newsletter|join|pei|verify|request-reset|reset-password|account|sync-error|u|admin|tech-demo|logo-export|__letter-export|__cta-export)(\/|$)/;
+  /^\/(register|goonup|newsletter|join|pei|verify|request-reset|reset-password|account|u|admin|tech-demo|logo-export|__letter-export|__cta-export)(\/|$)/;
 
 const router = createRouter({
   history: createWebHistory(),

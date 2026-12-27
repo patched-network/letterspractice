@@ -51,21 +51,7 @@
                                         <div class="trust-label">
                                             {{ marker.label }}
                                         </div>
-                                        <div class="trust-detail">
-                                            <template v-if="marker.link">
-                                                {{ marker.detail.split(marker.link.text)[0] }}
-                                                <a
-                                                    :href="marker.link.url"
-                                                    target="_blank"
-                                                    rel="noopener"
-                                                    class="foundation-link"
-                                                >{{ marker.link.text }}</a>
-                                                {{ marker.detail.split(marker.link.text)[1] }}
-                                            </template>
-                                            <template v-else>
-                                                {{ marker.detail }}
-                                            </template>
-                                        </div>
+                                        <div class="trust-detail" v-html="renderInline(marker.detail)"></div>
                                     </div>
                                 </div>
                             </div>
@@ -89,7 +75,7 @@ const copy = landingPageCopy.mission;
 const TRUST_ICONS: Record<string, string> = {
     "Straightforward Business Model": "mdi-handshake-outline",
     "No Data Brokering": "mdi-lock-outline",
-    "Open Foundations": "mdi-sprout-outline",
+    "Open Source": "mdi-sprout-outline",
 };
 const iconFor = (label: string) => TRUST_ICONS[label] ?? "mdi-check-circle-outline";
 </script>
@@ -171,18 +157,6 @@ const iconFor = (label: string) => TRUST_ICONS[label] ?? "mdi-check-circle-outli
     font-size: 0.875rem;
     color: rgba(var(--v-theme-on-surface), 0.7);
     line-height: 1.4;
-}
-
-.foundation-link {
-    color: rgb(var(--v-theme-primary));
-    text-decoration: none;
-    font-weight: 500;
-    border-bottom: 1px solid rgba(var(--v-theme-primary), 0.3);
-    transition: border-color 0.2s ease;
-}
-
-.foundation-link:hover {
-    border-bottom-color: rgb(var(--v-theme-primary));
 }
 
 /* On small screens the portrait stacks above the text */

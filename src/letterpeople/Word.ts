@@ -1,5 +1,7 @@
 import { createLetter } from "./index";
 import type { LetterInstance, LetterOptions } from "./types";
+import { strokePadding } from "./letters/CONSTS";
+import { kernUnits, type KerningOptions } from "./util/kerning";
 import {
   celebrate as celebrateLetter,
   RANDOM_CELEBRATIONS,
@@ -9,6 +11,8 @@ import {
 export interface WordOptions {
   spacing?: number; // Fixed spacing between letters (pixels)
   letterOptions?: LetterOptions; // Default options applied to all letters
+  /** Even out the gaps between letter pairs (default: true), or tune how (letter units) */
+  kerning?: boolean | Pick<KerningOptions, "targetGap" | "maxKern">;
   skipInvalidChars?: boolean; // Skip unsupported characters instead of throwing
 }
 
@@ -65,12 +69,16 @@ export class Word {
     options?: WordOptions,
     containerHeight?: string,
   ): void {
+    // The letter to kern the next one against; null at the start of each word
+    let previous: { char: string; wrapper: HTMLElement } | null = null;
+
     for (let i = 0; i < text.length; i++) {
       const char = text[i];
 
       // Skip spaces
       if (char === " ") {
         this._createSpacer();
+        previous = null;
         continue;
       }
 
@@ -107,7 +115,33 @@ export class Word {
             // Keep container tight to letter size
             letterWrapper.style.width = `${svg.clientWidth}px`;
             svg.style.overflow = "visible";
+
+            if (options?.kerning !== false) {
+              // The wrapper is the letter's hitbox. Its svg can overhang a
+              // kerned neighbour, so it mustn't catch that neighbour's clicks.
+              svg.style.pointerEvents = "none";
+            }
+            if (options?.kerning !== false && previous) {
+              const { lineWidth } = options?.letterOptions ?? {};
+              const padding = strokePadding(options?.letterOptions);
+              const pxPerUnit =
+                svg.clientWidth / (letterInstance.geometry.viewBox[2] + 2 * padding);
+              const tuning =
+                typeof options?.kerning === "object" ? options.kerning : {};
+              const kern = kernUnits(previous.char, char, {
+                ...tuning,
+                lineWidth,
+                boxGap: 2 * padding,
+              });
+              // Take half off each wrapper instead of overlapping them, so
+              // hitboxes and underlines stay side by side
+              const half = (kern * pxPerUnit) / 2;
+              previous.wrapper.style.width = `${parseFloat(previous.wrapper.style.width) + half}px`;
+              letterWrapper.style.width = `${svg.clientWidth + half}px`;
+              svg.style.marginLeft = `${half}px`;
+            }
           }
+          previous = { char, wrapper: letterWrapper };
           this.letters.push(letterInstance);
         }
       } catch (error) {

@@ -198,9 +198,6 @@ defineExpose({ speak, celebrate });
 .gpc-letter-3d {
   width: 100%;
   height: 100%;
-  /* Without heightPx, the intro frame's container sizes by min-height only;
-     match the SVG letter's display height so the canvas has room. */
-  min-height: 340px;
   position: relative;
 }
 </style>

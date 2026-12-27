@@ -16,7 +16,7 @@
 -->
 
 <template>
-    <div class="gpc-intro">
+    <div ref="rootEl" class="gpc-intro">
         <!-- Main character — slides in on mount, out during word phases, back in to celebrate -->
         <Transition name="letter-slide">
             <div v-if="letterSectionVisible" class="gpc-letter-section">
@@ -26,7 +26,7 @@
                         'gpc-letter-container--keycap': isCelebrating,
                         'gpc-letter-container--keycap-pressed': isKeycapPressed,
                     }"
-                    :style="isCelebrating ? { '--keycap-bg': keycapBgColor } : {}"
+                    :style="letterContainerStyle"
                 >
                     <!-- 3D letter (letters3d): sways and greets on the intro
                          frame; stands still on the final keycap. The section
@@ -40,15 +40,21 @@
                         :greet="!isCelebrating"
                         @unavailable="use3d = false"
                     />
-                    <WordDisplay
+                    <FitBox
                         v-else
-                        ref="letterDisplayRef"
-                        :text="question?.letter ?? ''"
-                        :height="letterHeight"
-                        :options="letterDisplayOptions"
-                        :preserve-on-unmount="true"
-                        @word-created="onLetterWordCreated"
-                    />
+                        :max-width="letterFit.width"
+                        :max-height="letterFit.height"
+                        :max-scale="LETTER_MAX_SCALE"
+                    >
+                        <WordDisplay
+                            ref="letterDisplayRef"
+                            :text="question?.letter ?? ''"
+                            :height="letterHeight"
+                            :options="letterDisplayOptions"
+                            :preserve-on-unmount="true"
+                            @word-created="onLetterWordCreated"
+                        />
+                    </FitBox>
                 </div>
 
                 <PlaySoundButton
@@ -70,17 +76,23 @@
                         class="gpc-word-card"
                         :style="{ '--card-bg': card.bgColor }"
                     >
-                        <PhoneticWord
-                            :ref="(el) => { if (el) currentWordRef = el as any }"
-                            :word="card.word"
-                            :phonetic-chunks="card.chunks"
-                            :height="wordHeight"
-                            :options="card.options"
-                            :underline-next-chunk="true"
-                            :underline-color="card.color"
-                            :include-whole-word-step="false"
-                            :preserve-on-unmount="true"
-                        />
+                        <FitBox
+                            :max-width="wordFit.width"
+                            :max-height="wordFit.height"
+                            :max-scale="WORD_MAX_SCALE"
+                        >
+                            <PhoneticWord
+                                :ref="(el) => { if (el) currentWordRef = el as any }"
+                                :word="card.word"
+                                :phonetic-chunks="card.chunks"
+                                :height="wordHeight"
+                                :options="card.options"
+                                :underline-next-chunk="true"
+                                :underline-color="card.color"
+                                :include-whole-word-step="false"
+                                :preserve-on-unmount="true"
+                            />
+                        </FitBox>
                     </div>
                 </TransitionGroup>
             </div>
@@ -109,6 +121,8 @@ import { ViewData } from '@vue-skuilder/common';
 import type { ReplanOptions } from '@vue-skuilder/db';
 import { useViewable, useQuestionView } from '@vue-skuilder/courseware';
 import { useKeyboardContextOptional } from '../composables/useKeyboardContext';
+import { useIntroArea } from '../composables/useIntroArea';
+import FitBox from '../components/FitBox.vue';
 import type { Unsubscribe } from '../composables/keyboardContext.types';
 import { GpcIntro, PHASE1_PRESS_COUNT } from './GpcIntro';
 import { recordGpcIntroComplete } from '../services/userState';
@@ -223,8 +237,44 @@ const currentWordRef = ref<InstanceType<typeof PhoneticWord> | null>(null);
 let resolveWordReady: (() => void) | null = null;
 
 // Layout
+/** Starting sizes, px: FitBox scales them to the space there is. */
 const letterHeight = 380;
 const wordHeight = 200;
+const LETTER_MAX_SCALE = 1.4;
+const WORD_MAX_SCALE = 1.6;
+
+const rootEl = ref<HTMLElement | null>(null);
+const area = useIntroArea(rootEl);
+/** Below the letter while it's introduced: the sound button (60) and its gap (16). */
+const SOUND_BUTTON_ROOM = 76;
+
+/**
+ * The final keycap's size relative to its 400 × 420 design. It takes 468 of
+ * height with its margins, and is drawn at 0.82, plus a shadow, across.
+ */
+const keycapScale = computed(() =>
+    Math.min(LETTER_MAX_SCALE, area.height / 468, area.width / 348),
+);
+
+/** Room for the letter: the keycap's face, or what the sound button leaves. */
+const letterFit = computed(() =>
+    isCelebrating.value
+        ? { width: 400 * keycapScale.value, height: 420 * keycapScale.value }
+        : { width: area.width, height: area.height - SOUND_BUTTON_ROOM },
+);
+
+/** Sizes the letter's container: the 3D stage fills it. */
+const letterContainerStyle = computed(() =>
+    isCelebrating.value
+        ? { '--keycap-bg': keycapBgColor.value, '--keycap-scale': keycapScale.value }
+        : { height: `${Math.min(letterFit.value.height, 420 * LETTER_MAX_SCALE)}px` },
+);
+
+/** Room for a word inside its card (max-width 1000, padding 24 / 16). */
+const wordFit = computed(() => ({
+    width: Math.min(area.width, 1000) - 48,
+    height: area.height - 32,
+}));
 
 // ============================================================================
 // Computed: Question data
@@ -848,9 +898,8 @@ defineExpose({
     display: flex;
     align-items: center;
     justify-content: center;
-    flex: 1;
+    flex: none;
     width: 100%;
-    min-height: 340px;
     border-radius: 0px;
     box-shadow: none;
     border-bottom: 0px solid rgba(0, 0, 0, 0.22);
@@ -869,12 +918,10 @@ defineExpose({
     border-bottom-width: 8px;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
     /* Scale down to fit with shadow room, margin keeps shadow inside parent */
-    flex: 0 0 auto;
     align-self: center;
-    width: 400px;
-    height: 420px;
-    min-height: unset;
-    margin: 24px 0;
+    width: calc(400px * var(--keycap-scale, 1));
+    height: calc(420px * var(--keycap-scale, 1));
+    margin: calc(24px * var(--keycap-scale, 1)) 0;
     transform: scale(0.82);
     transform-origin: center center;
 }
@@ -901,7 +948,7 @@ defineExpose({
     justify-content: center;
     flex: 1;
     width: 100%;
-    max-width: 800px;
+    max-width: 1000px;
 }
 
 .gpc-word-card {
@@ -909,7 +956,6 @@ defineExpose({
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 220px;
     width: 100%;
     padding: 16px 24px;
     background: var(--card-bg, transparent);
@@ -985,10 +1031,6 @@ defineExpose({
 @media (max-width: 600px) {
     .gpc-intro {
         padding: 16px;
-    }
-
-    .gpc-letter-container {
-        min-height: 240px;
     }
 }
 </style>

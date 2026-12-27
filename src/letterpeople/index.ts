@@ -56,7 +56,7 @@ import {
   DESCENDER_DEPTH,
   DESCENDER_LETTERS,
 } from "./letters/registry";
-import { VIEWBOX_HEIGHT } from "./letters/CONSTS";
+import { VIEWBOX_HEIGHT, strokePadding } from "./letters/CONSTS";
 
 export {
   getLetterGeometry,
@@ -101,15 +101,14 @@ export function createLetter(
 
     // 3. Create a new SVG element with extended height for consistent vertical space
     // Add padding to prevent stroke clipping (strokes extend beyond path bounds)
-    const strokePadding =
-      (options?.borderWidth || 4) + (options?.lineWidth || 20) / 2;
-    const paddedWidth = originalWidth + strokePadding * 2;
-    const paddedHeight = EXTENDED_VIEWBOX_HEIGHT + strokePadding * 2;
+    const padding = strokePadding(options);
+    const paddedWidth = originalWidth + padding * 2;
+    const paddedHeight = EXTENDED_VIEWBOX_HEIGHT + padding * 2;
 
     const svg = document.createElementNS(SVG_NS, "svg");
     svg.setAttribute(
       "viewBox",
-      `-${strokePadding} -${strokePadding} ${paddedWidth} ${paddedHeight}`,
+      `-${padding} -${padding} ${paddedWidth} ${paddedHeight}`,
     );
     svg.setAttribute(
       "class",

@@ -11,6 +11,7 @@ const ThemeView = () => import("../views/ThemeView.vue");
 const LetterPeopleDebug = () => import("../dbg/LetterPeopleDebug.vue");
 const WordsDebug = () => import("../dbg/WordsDebug.vue");
 const WordPlayground = () => import("../dbg/WordPlayground.vue");
+const KerningDbg = () => import("../dbg/KerningDbg.vue");
 const WordDisplayTest = () => import("../dbg/WordDisplayTest.vue");
 const TransformTest = () => import("../dbg/TransformTest.vue");
 const TransformPlayground = () => import("../dbg/TransformPlayground.vue");
@@ -123,6 +124,11 @@ export const debugRoutes: RouteRecordRaw[] = [
         path: "playground",
         name: "word-playground",
         component: WordPlayground,
+      },
+      {
+        path: "kerning",
+        name: "kerning-debug",
+        component: KerningDbg,
       },
       {
         path: "wordcomponent",

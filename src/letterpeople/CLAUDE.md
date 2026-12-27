@@ -69,6 +69,7 @@ src/
 ├── util/                    # Utility functions
 │   ├── geometry.ts          # Geometric calculations and primitives
 │   ├── drawing.ts           # SVG drawing helpers
+│   ├── kerning.ts           # Pair kerning computed from letter geometry
 │   ├── circle-letter-utils.ts # Specialized utilities for circular letters
 │   └── color.ts             # Color generation and manipulation
 └── vue/                     # Vue.js integration
@@ -318,6 +319,7 @@ const word = new Word(text, container, options);
 interface WordOptions {
   spacing?: number;                    // Fixed spacing between letters (default: 10px)
   letterOptions?: LetterOptions;       // Default options applied to all letters
+  kerning?: boolean | { targetGap?, maxKern? }; // Even out the gaps between pairs (default: true; util/kerning.ts)
   skipInvalidChars?: boolean;          // Skip unsupported characters (default: true)
 }
 ```

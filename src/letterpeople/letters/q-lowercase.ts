@@ -24,7 +24,7 @@ const BASELINE_Y = 100; // Standard baseline height
  * @internal
  * Renders the base shape and calculates attachment points for the lowercase letter 'q'.
  * This function uses a circle on the left and a vertical stem on the right that extends
- * below the baseline.
+ * below the baseline, ending in a small uptick.
  *
  * @param options - Configuration options for the letter's appearance.
  * @returns The letter's geometry (body path data, viewBox) and attachment coordinates.
@@ -81,6 +81,20 @@ function renderQ_lowercase(
     y: H,
   };
 
+  // Uptick: from the end of the tail the stroke reverses back up the stem and
+  // peels off to the right, a quarter circle from 9 o'clock (stem bottom) to 12.
+  // It overhangs the viewBox rather than widening it, so the letter's advance is
+  // unchanged; the reach has to stay within createLetter's stroke padding
+  // (borderWidth + lineWidth / 2), where it can't be clipped.
+  const tickReach = limbThickness * 0.55;
+  const tickThickness = limbThickness * 0.6;
+  const tickInnerRadius = tickReach;
+  const tickOuterRadius = tickInnerRadius + tickThickness;
+  const tickCenter: Point = { x: stemRightEdgeX + tickReach, y: H };
+  // Where the tick's upper edge leaves the stem
+  const tickStemY =
+    tickCenter.y - Math.sqrt(tickOuterRadius ** 2 - tickReach ** 2);
+
   // Calculate connection between stem and circle
   // The stem connects to the circle along the line x = stemLeftEdgeX
   const connections = getVerticalLineCircleIntersections(
@@ -105,7 +119,10 @@ function renderQ_lowercase(
     `M ${upperConnection.x} ${upperConnection.y}`, // Start at the upper connection point
     `L ${stemUpperLeft.x} ${stemUpperLeft.y}`, // Line to top left of stem
     `L ${stemUpperRight.x} ${stemUpperRight.y}`, // Line to top right of stem
-    `L ${stemBottomRight.x} ${stemBottomRight.y}`, // Line to bottom right of stem
+    `L ${stemRightEdgeX} ${tickStemY}`, // Down the stem's right side to the uptick
+    `A ${tickOuterRadius} ${tickOuterRadius} 0 0 1 ${tickCenter.x} ${tickCenter.y - tickOuterRadius}`, // Uptick's upper edge, out to its tip
+    `L ${tickCenter.x} ${tickCenter.y - tickInnerRadius}`, // Across the tip
+    `A ${tickInnerRadius} ${tickInnerRadius} 0 0 0 ${stemBottomRight.x} ${stemBottomRight.y}`, // Lower edge, back to bottom right of stem
     `L ${stemBottomLeft.x} ${stemBottomLeft.y}`, // Line to bottom left of stem
     `L ${lowerConnection.x} ${lowerConnection.y}`, // Line to the lower connection point
     // Arc from lower connection to upper connection, forming the left side of the 'q'

@@ -18,6 +18,9 @@
  * - {@link introBackoff} — success side: relax the durable `gpc:intro:*` discourage
  *   as the learner practises the current target, so the next intro can surface.
  *
+ * {@link silentEWarmupHints} is not an observer: it is the opening hints for a
+ * learner stuck on silent e (pairs first, less silent-e spelling).
+ *
  * Alongside the observers, {@link buildIntroReplanRequest} is the shared *seed*
  * for the completion replan every `gpc:intro:*` view emits (single source of truth
  * for that payload, so the views don't drift). It also seeds the durable intro
@@ -33,3 +36,5 @@ export {
   INTRO_DISCOURAGE_FACTOR,
   type IntroReplanParams,
 } from './introReplan';
+export { silentEWarmupHints, type SilentELearner } from './silentEWarmup';
+export { loadSilentEWarmup } from './loadSilentEWarmup';

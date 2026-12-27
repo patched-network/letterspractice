@@ -71,7 +71,7 @@
               :disabled="!runup.hints"
               density="compact"
               hide-details
-              :label="runup.hints ? `Post-lesson hints (${runup.postLessonFlag})` : 'No post-lesson hints pending'"
+              :label="runup.hints ? `Opening hints (${runup.postLessonFlag ?? runup.hints._label})` : 'No opening hints pending'"
             />
             <v-spacer />
             <v-btn color="primary" variant="flat" prepend-icon="mdi-play" :loading="running" @click="run">Run</v-btn>

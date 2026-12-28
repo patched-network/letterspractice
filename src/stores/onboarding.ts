@@ -2,6 +2,7 @@ import { defineStore } from "pinia";
 import { ref, computed, readonly } from "vue";
 import { getUserProfile, putUserProfile } from "../services/userState";
 import type { UserProfileData } from "../services/userState.types";
+import { ONBOARDING_STORAGE_KEY } from "../services/onboardingLocal";
 
 export interface OnboardingData {
   // Required - Screen Zero
@@ -116,8 +117,6 @@ export const ONBOARDING_SCREENS = getEnabledScreens().map(
 
 export type OnboardingScreen = string;
 
-const STORAGE_KEY = "letterspractice-onboarding";
-
 function getInitialData(): OnboardingData {
   return {
     childAge: "",
@@ -143,7 +142,7 @@ function getInitialData(): OnboardingData {
 
 function loadFromStorage(): OnboardingData {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = localStorage.getItem(ONBOARDING_STORAGE_KEY);
     if (stored) {
       const parsed = JSON.parse(stored);
       // Validate structure and merge with defaults
@@ -156,15 +155,6 @@ function loadFromStorage(): OnboardingData {
     console.warn("Failed to load onboarding data from localStorage:", error);
   }
   return getInitialData();
-}
-
-/**
- * This device has finished onboarding (localStorage only, so it's synchronous).
- * The Android app opens to /study once it has, /onboarding until then
- * (router/index.ts).
- */
-export function onboardingCompletedLocally(): boolean {
-  return loadFromStorage().completed === true;
 }
 
 /**
@@ -201,7 +191,7 @@ async function loadFromUserDB(): Promise<OnboardingData | null> {
 
 function saveToStorage(data: OnboardingData): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    localStorage.setItem(ONBOARDING_STORAGE_KEY, JSON.stringify(data));
   } catch (error) {
     console.warn("Failed to save onboarding data to localStorage:", error);
   }
@@ -362,7 +352,7 @@ export const useOnboardingStore = defineStore("onboarding", () => {
 
   function clearStorage() {
     try {
-      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(ONBOARDING_STORAGE_KEY);
     } catch (error) {
       console.warn("Failed to clear onboarding storage:", error);
     }

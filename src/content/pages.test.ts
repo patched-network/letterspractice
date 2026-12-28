@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { lessonShortPaths } from "../services/lessonShortLinks";
-import { changelogEntryMeta, HOME_META, LESSON_PAGES, plainCopy, PUBLIC_PAGES, SITE_IMAGE } from "./pages";
+import { LESSON_PAGES } from "./lessonPages";
+import { changelogEntryMeta, HOME_META, plainCopy, PUBLIC_PAGES, SITE_IMAGE } from "./pages";
 
 // The router source, read as text (as publicCollision.test.ts does), so the
 // test needs no Vue or router runtime.

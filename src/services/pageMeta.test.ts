@@ -1,9 +1,15 @@
-import { describe, expect, it } from "vitest";
-import { HOME_META, LESSON_PAGES, SITE_IMAGE, publicPageByName } from "../content/pages";
+import { beforeAll, describe, expect, it } from "vitest";
+import { HOME_META, SITE_IMAGE, publicPageByName } from "../content/pages";
+import { LESSON_PAGES } from "../content/lessonPages";
 import { roadmapUpdates } from "../content/roadmap/updates";
-import { resolvePageMeta } from "./pageMeta";
+import { preparePageMeta, resolvePageMeta } from "./pageMeta";
 
 describe("resolvePageMeta", () => {
+    beforeAll(async () => {
+        await preparePageMeta({ name: "changelog-entry" });
+        await preparePageMeta({ name: "curriculum-lesson" });
+    });
+
     it("gives a public page its own copy and canonical path", () => {
         const roadmap = publicPageByName.get("roadmap")!;
         expect(resolvePageMeta({ name: "roadmap", params: {} })).toEqual({

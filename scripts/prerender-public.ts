@@ -75,7 +75,6 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium, type BrowserContext } from "playwright";
 import { loadEnv } from "vite";
 import {
-    LESSON_PAGES,
     PUBLIC_PAGES,
     SITE_IMAGE,
     changelogEntryMeta,
@@ -83,6 +82,7 @@ import {
     type PageMeta,
     type PublicPage,
 } from "../src/content/pages";
+import { LESSON_PAGES } from "../src/content/lessonPages";
 import { parseUpdates, updatePath } from "../src/content/roadmap/updatesCore";
 import { renderUpdateMarkdown } from "../src/content/roadmap/updatesMarkdown";
 import { buildAtomFeed, buildLlmsTxt, buildRobots, buildSitemap, CONTENT_SIGNAL, FEED_PATH, LLMS_PATH, SITEMAP_PATH } from "../src/seo/feeds";

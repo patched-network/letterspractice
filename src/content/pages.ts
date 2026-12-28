@@ -13,7 +13,7 @@
  * (changelogEntryMeta). pages.test.ts checks every name/path/alias here
  * against the router.
  *
- * Lesson previews (/curriculum/lesson/<id>, LESSON_PAGES) are shared rather
+ * Lesson previews (/curriculum/lesson/<id>, lessonPages.ts) are shared rather
  * than searched for: they get their own head and preview card, but stay out
  * of the index and the sitemap.
  *
@@ -25,16 +25,12 @@
  * Pure (no import.meta.glob), so build scripts can import it under Node.
  */
 import type { FooterIcon } from "./landingPageCopy";
-import { DEFAULT_AGE, lessonsForAge } from "../components/curriculum/curriculumData";
 import {
     OG_CARD_HEIGHT,
     OG_CARD_WIDTH,
     PAGE_OG_CARDS,
-    lessonOgAlt,
-    lessonOgImagePath,
     type PageOgCardId,
 } from "../components/curriculum/ogCard";
-import { lessonShortPaths } from "../services/lessonShortLinks";
 import { formatUpdateDate, truncate, updateSummary, type RoadmapUpdate } from "./roadmap/updatesCore";
 
 export const SITE_NAME = "LettersPractice";
@@ -174,23 +170,6 @@ export const PUBLIC_PAGES: readonly PublicPage[] = [
 
 export const publicPageByName: ReadonlyMap<string, PublicPage> = new Map(PUBLIC_PAGES.map((p) => [p.name, p]));
 
-/**
- * A live lesson's reader preview, /curriculum/lesson/<id>. People share these
- * (often as /c/l/<id or number> short links), so each gets its own title,
- * description and preview card (components/curriculum/ogCard.ts). Not indexed:
- * the page is the interactive lesson, with little text for a search engine to
- * read; /curriculum is the page to find.
- */
-export interface LessonPage extends PageMeta {
-    lessonId: string;
-    path: string;
-    /** Its short links: same page, so preview bots get it without the router's redirect */
-    aliases: string[];
-    /** "Lesson 2: Letter Teammates", the heading of the page's static copy */
-    heading: string;
-    image: PageImage;
-}
-
 /** Copy markup (components/landing/inlineMarkup.ts) as plain text: labels kept, marks dropped. */
 export function plainCopy(text: string): string {
     return text
@@ -201,26 +180,6 @@ export function plainCopy(text: string): string {
         .replace(/_([^_]+)_/g, "$1")
         .replace(/`([^`]+)`/g, "$1");
 }
-
-export const LESSON_PAGES: readonly LessonPage[] = lessonsForAge(DEFAULT_AGE).map((lesson) => {
-    const heading = `Lesson ${lesson.number}: ${lesson.title}`;
-    return {
-        lessonId: lesson.id,
-        path: `/curriculum/lesson/${lesson.id}`,
-        aliases: lessonShortPaths(lesson.id),
-        heading,
-        title: titled(heading),
-        description: truncate(`${plainCopy(lesson.description)} A short read-aloud phonics lesson from ${SITE_NAME}.`, 160),
-        image: {
-            path: lessonOgImagePath(lesson.id),
-            width: OG_CARD_WIDTH,
-            height: OG_CARD_HEIGHT,
-            alt: lessonOgAlt(lesson),
-        },
-    };
-});
-
-export const lessonPageById: ReadonlyMap<string, LessonPage> = new Map(LESSON_PAGES.map((p) => [p.lessonId, p]));
 
 /** A changelog entry's page: its lead sentence as the title, the rest as the description. */
 export function changelogEntryMeta(u: RoadmapUpdate): PageMeta {

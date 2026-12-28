@@ -6,7 +6,7 @@
  * Public pages (content/pages.ts, plus each /changelog/<date>) get their own
  * title and description and a canonical URL. Lesson previews
  * (/curriculum/lesson/<id>) get the same, plus their own preview card, but are
- * noindex (see LESSON_PAGES). Every other route keeps the site-wide home copy
+ * noindex (see content/lessonPages.ts). Every other route keeps the site-wide home copy
  * and is marked noindex: app screens (study, account, admin), not-found
  * addresses, and a /changelog/<date> or lesson that doesn't exist.
  *
@@ -31,12 +31,12 @@ import {
     HOME_META,
     SITE_IMAGE,
     changelogEntryMeta,
-    lessonPageById,
     publicPageByName,
     type PageImage,
     type PageMeta,
 } from "../content/pages";
-import { roadmapUpdates, updatePath } from "../content/roadmap/updates";
+import type { LessonPage } from "../content/lessonPages";
+import { updatePath, type RoadmapUpdate } from "../content/roadmap/updatesCore";
 import { SITE_URL } from "../config/site";
 import { deploymentPages, pitch } from "../deployment";
 import { socialUrls, withPitch } from "../deployment/pitch";
@@ -57,6 +57,21 @@ export { SITE_URL };
 
 const deploymentPageByName = new Map(deploymentPages.map((p) => [p.name, p]));
 
+// Loaded by preparePageMeta: big, and only these pages need them.
+let roadmapUpdates: readonly RoadmapUpdate[] | null = null;
+let lessonPageById: ReadonlyMap<string, LessonPage> | null = null;
+
+/**
+ * Load what resolvePageMeta needs for a changelog entry (the updates) or a
+ * lesson preview (the curriculum). Every other page needs nothing. The router
+ * awaits it before the navigation completes.
+ */
+export async function preparePageMeta(to: Pick<RouteLocationNormalized, "name">): Promise<void> {
+    if (to.name === "changelog-entry") ({ roadmapUpdates } = await import("../content/roadmap/updates"));
+    if (to.name === "curriculum-lesson") ({ lessonPageById } = await import("../content/lessonPages"));
+}
+
+/** A changelog entry or lesson preview needs preparePageMeta first. */
 export function resolvePageMeta(
     to: Pick<RouteLocationNormalized, "name" | "params">,
     siteUrl = SITE_URL,
@@ -76,7 +91,7 @@ export function resolvePageMeta(
         };
     }
     if (to.name === "changelog-entry") {
-        const update = roadmapUpdates.find((u) => u.date === to.params.date);
+        const update = roadmapUpdates?.find((u) => u.date === to.params.date);
         if (update) {
             const jsonLd = siteUrl ? changelogEntryJsonLd(update, siteUrl) : null;
             const { title, description } = changelogEntryMeta(update);
@@ -84,7 +99,7 @@ export function resolvePageMeta(
         }
     }
     if (to.name === "curriculum-lesson") {
-        const lesson = lessonPageById.get(String(to.params.lessonId));
+        const lesson = lessonPageById?.get(String(to.params.lessonId));
         if (lesson) {
             const { title, description, path, image } = lesson;
             return { title, description, canonicalPath: path, noindex: true, image, jsonLd: null };

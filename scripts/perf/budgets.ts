@@ -3,7 +3,10 @@
  * build (`build:webapp`, which writes a brotli `.br` beside each file). Fails
  * (exit 1) if a file is over budget; prints every file with its headroom.
  *
- *   npx tsx scripts/perf/budgets.ts [--dist dist] [--csv history.csv]
+ *   npx tsx scripts/perf/budgets.ts [--dist dist] [--csv history.csv] [--no-html]
+ *
+ * --no-html skips the landing HTML, for a plain `vite build` with no prerender
+ * (the PR check, ci-letterspractice.yml, which so needs no browser).
  *
  * --csv appends tonight's sizes to a CSV (one row per UTC day: a rerun replaces
  * that day's row), written even when over budget. Under GitHub Actions the job
@@ -11,9 +14,10 @@
  *
  * Sizes are brotli, what a browser that accepts it is sent. Unlike timings,
  * they don't care how fast the machine is, so they can gate. Run nightly
- * (.github/workflows/nightly-landing.yml). When a change shrinks a file for
- * good, lower its budget here to keep the gain; raise one only on purpose,
- * saying why in the commit.
+ * (.github/workflows/nightly-landing.yml) and on every PR. When a change
+ * shrinks a file for good, lower its budget here to keep the gain. Over
+ * budget? First look for what the entry script shouldn't be importing; raise
+ * a budget only on purpose, saying why in the commit.
  */
 import { appendFileSync, existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -22,11 +26,12 @@ import { brotliCompressSync } from "node:zlib";
 /**
  * Brotli bytes. Set 2026-11-04 (entry JS 418 KB, CSS 34 KB, HTML 10 KB) plus a few % headroom.
  * Entry script lowered 2026-11-06 with @vue-skuilder 0.2.36 (per-module builds) and the lazy
- * userDebugAPI: 178 KB measured.
+ * userDebugAPI: 178 KB measured. Entry script and stylesheet lowered 2026-12-27, with the
+ * curriculum, userState and the sign-up form's components out of the entry: 165 KB and 28.2 KB.
  */
 const BUDGETS = {
-  "entry script": 186_000,
-  "entry stylesheet": 36_000,
+  "entry script": 168_000,
+  "entry stylesheet": 30_000,
   "landing page HTML": 12_000,
 };
 
@@ -55,7 +60,9 @@ const brotliSize = (file: string) =>
   existsSync(`${file}.br`) ? statSync(`${file}.br`).size : brotliCompressSync(readFileSync(file)).length;
 
 const kb = (n: number) => `${(n / 1000).toFixed(1)} KB`;
-const names = Object.keys(BUDGETS) as (keyof typeof BUDGETS)[];
+const noHtml = argv.includes("--no-html");
+if (noHtml && csv) throw new Error("[budgets] --csv records every file; not with --no-html");
+const names = (Object.keys(BUDGETS) as (keyof typeof BUDGETS)[]).filter((n) => !(noHtml && n === "landing page HTML"));
 const sizes = {} as Record<keyof typeof BUDGETS, number>;
 let over = false;
 for (const name of names) {

@@ -131,7 +131,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, type Component } from "vue";
+import { computed, ref, type Component } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import LessonOgCard from "../components/curriculum/LessonOgCard.vue";
 import { DEFAULT_AGE, lessonsForAge, type CurriculumLesson } from "../components/curriculum/curriculumData";
@@ -141,10 +141,11 @@ import CurriculumOgCard from "../components/og/CurriculumOgCard.vue";
 import ExercisesOgCard from "../components/og/ExercisesOgCard.vue";
 import LearningEngineOgCard from "../components/og/LearningEngineOgCard.vue";
 import SiteOgCard from "../components/og/SiteOgCard.vue";
-import { LESSON_PAGES, PUBLIC_PAGES, SITE_IMAGE, type PageImage } from "../content/pages";
+import { LESSON_PAGES } from "../content/lessonPages";
+import { PUBLIC_PAGES, SITE_IMAGE, type PageImage } from "../content/pages";
 import { roadmapUpdates, updatePath } from "../content/roadmap/updates";
 import { changelogEntryJsonLd, homeJsonLd, type JsonLd } from "../seo/structuredData";
-import { resolvePageMeta, SITE_URL } from "../services/pageMeta";
+import { preparePageMeta, resolvePageMeta, SITE_URL } from "../services/pageMeta";
 
 declare global {
   interface Window {
@@ -227,7 +228,13 @@ function appRoutes(): PageUse[] {
     .sort((a, b) => a.path.localeCompare(b.path));
 }
 
-const pageUses = computed<PageUse[]>(() => [
+// resolvePageMeta's lesson and changelog data, which the router loads per page
+const metaReady = ref(false);
+void Promise.all([preparePageMeta({ name: "changelog-entry" }), preparePageMeta({ name: "curriculum-lesson" })]).then(
+  () => (metaReady.value = true),
+);
+
+const pageUses = computed<PageUse[]>(() => !metaReady.value ? [] : [
   ...PUBLIC_PAGES.map((p) => {
     const meta = resolvePageMeta({ name: p.name, params: {} });
     return { kind: "public" as const, path: p.path, aliases: p.aliases ?? [], title: meta.title, noindex: meta.noindex, image: meta.image };

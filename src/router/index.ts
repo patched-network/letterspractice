@@ -65,9 +65,8 @@ import {
 } from "../services/pwa";
 import { isAndroidApp } from "../services/androidApp";
 import { IS_APP } from "../config/target";
-import { onboardingCompletedLocally } from "../stores/onboarding";
-import { applyPageMeta, resolvePageMeta } from "../services/pageMeta";
-import { resolveLessonShortKey } from "../services/lessonShortLinks";
+import { onboardingCompletedLocally } from "../services/onboardingLocal";
+import { applyPageMeta, preparePageMeta, resolvePageMeta } from "../services/pageMeta";
 import { ensureCourseware } from "../services/courseware";
 // Static, not `await import(...)` in the guards below: see main.ts.
 import { useAuthStore } from "@vue-skuilder/common-ui";
@@ -157,11 +156,16 @@ const routes: Array<RouteRecordRaw> = [
     // lesson's preview; unknown keys → /curriculum. Ids are durable, display
     // numbers aren't (see services/lessonShortLinks.ts).
     path: "/c/l/:key",
-    redirect: (to) => {
+    // A guard, not `redirect`, which can't wait for the lesson catalogue (kept
+    // out of the entry script). It always redirects: the component never renders.
+    component: CurriculumView,
+    beforeEnter: async (to) => {
+      const { resolveLessonShortKey } = await import("../services/lessonShortLinks");
       const lessonId = resolveLessonShortKey(String(to.params.key));
+      const { query, hash } = to;
       return lessonId
-        ? { name: "curriculum-lesson", params: { lessonId } }
-        : { name: "curriculum" };
+        ? { name: "curriculum-lesson", params: { lessonId }, query, hash }
+        : { name: "curriculum", query, hash };
     },
   },
   {
@@ -666,7 +670,9 @@ router.onError((error, to) => {
 });
 
 // Per-route <head>: title, description, preview tags, canonical, noindex for
-// non-public routes. See services/pageMeta.ts.
+// non-public routes. See services/pageMeta.ts. What it needs is loaded before
+// the navigation completes, so the title is right by the page view below.
+router.beforeResolve((to) => preparePageMeta(to));
 router.afterEach((to, _from, failure) => {
   if (!failure) applyPageMeta(resolvePageMeta(to));
 });

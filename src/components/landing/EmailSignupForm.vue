@@ -77,6 +77,9 @@
 
 <script setup lang="ts">
 import { ref, computed } from "vue";
+// Imported here, not registered at boot: no other part of the landing page
+// uses them (services/vuetifyDeferredComponents.ts).
+import { VAlert, VForm, VTextField } from "vuetify/components";
 import { useEmailSignup } from "../../composables/useEmailSignup";
 
 interface Props {

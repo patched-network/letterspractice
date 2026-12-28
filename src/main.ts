@@ -51,7 +51,6 @@ import { createPinia } from "pinia";
 import App from "./App.vue";
 import router from "./router";
 import { detectAndroidAppLaunch, isAndroidApp } from "./services/androidApp";
-import { recordAndroidAppUse } from "./services/userState";
 import { installInlineMarkup } from "./components/landing/inlineMarkup";
 
 // Configure anime.js v4 to use milliseconds (aligns with CSS and native JS timers)
@@ -121,9 +120,9 @@ const firstScreenFonts: Promise<unknown> =
     : Promise.resolve();
 import { createVuetify } from "vuetify";
 import {
-  VAlert, VApp, VAppBar, VAvatar, VBtn, VCard, VCardText, VCol, VContainer,
-  VDivider, VForm, VIcon, VList, VListItem, VListItemTitle, VMain, VMenu, VRow,
-  VSnackbar, VSpacer, VTextField, VToolbarTitle,
+  VApp, VAppBar, VAvatar, VBtn, VCard, VCardText, VCol, VContainer,
+  VDivider, VIcon, VList, VListItem, VListItemTitle, VMain, VMenu, VRow,
+  VSnackbar, VSpacer, VToolbarTitle,
 } from "vuetify/components";
 import { bindDeferredVuetify } from "./services/vuetifyDeferred";
 import { aliases, mdi } from "vuetify/iconsets/mdi";
@@ -393,9 +392,9 @@ function deferredBootSplash(delayMs = 600): () => void {
   const vuetify = createVuetify({
     // The landing page's components; the rest: services/vuetifyDeferred.ts
     components: {
-      VAlert, VApp, VAppBar, VAvatar, VBtn, VCard, VCardText, VCol, VContainer,
-      VDivider, VForm, VIcon, VList, VListItem, VListItemTitle, VMain, VMenu,
-      VRow, VSnackbar, VSpacer, VTextField, VToolbarTitle,
+      VApp, VAppBar, VAvatar, VBtn, VCard, VCardText, VCol, VContainer,
+      VDivider, VIcon, VList, VListItem, VListItemTitle, VMain, VMenu,
+      VRow, VSnackbar, VSpacer, VToolbarTitle,
     },
     theme: themeConfig,
     // Inverse, high-contrast tooltips everywhere (theme/tooltip.css).
@@ -493,7 +492,9 @@ function deferredBootSplash(delayMs = 600): () => void {
   scheduleBootCourseSync();
 
   // Play Store app: note it on the account, for the /admin wall alarm.
-  if (isAndroidApp()) void recordAndroidAppUse();
+  // Lazy: userState.ts brings the curriculum and the practice vignettes' stage
+  // lists with it.
+  if (isAndroidApp()) void import("./services/userState").then((m) => m.recordAndroidAppUse());
 
   // Mount user debug API on window.letterspractice.user. Lazy: it imports
   // db's makeScheduledCardId, which would keep moment in the entry chunk.

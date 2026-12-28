@@ -27,7 +27,6 @@
 import { shallowRef } from "vue";
 import type { Router } from "vue-router";
 import { splitInlineFacts, type CopySegment, type FactResolver } from "../curriculum/inlineFacts";
-import { playFact } from "../curriculum/playFact";
 
 // Resolving a fact span needs the phonetic index (~180 KB) and the
 // curriculum (curriculum/inlineFactResolver.ts), so that loads on first need:
@@ -227,7 +226,9 @@ export function installInlineMarkup(router: Router): void {
     const badge = el?.closest<HTMLElement>("button.inline-fact");
     if (badge?.dataset.fact) {
       e.preventDefault();
-      void playFact(JSON.parse(badge.dataset.fact));
+      const fact = JSON.parse(badge.dataset.fact);
+      // Already loaded, with the resolver that drew the badge
+      void import("../curriculum/playFact").then((m) => m.playFact(fact));
       return;
     }
 

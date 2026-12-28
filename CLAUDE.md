@@ -192,7 +192,8 @@ link-preview bot) would see only the site-wide title. So:
   a card's look or copy changes, or what it draws does (a lesson's still or
   facts, `FridgeSheetMini`, the exercise views); `ogCard.test.ts` fails while
   a live lesson has no card.
-- **Lesson previews** (`/curriculum/lesson/<id>`, `LESSON_PAGES` in `pages.ts`)
+- **Lesson previews** (`/curriculum/lesson/<id>`, `LESSON_PAGES` in
+  `lessonPages.ts`, apart from `pages.ts` to keep the curriculum out of the entry script)
   are for sharing, not search: own title, description and preview card, but
   `noindex` and out of the sitemap. The prerender writes them head-only, at the
   lesson's path and at each `/c/l/` short link (the router's redirect runs in

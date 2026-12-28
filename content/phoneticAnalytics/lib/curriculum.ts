@@ -491,17 +491,8 @@ export function introGraphemesForLesson(
  */
 export const FREE_TIER_LESSONS: readonly LessonId[] = ['hello-world', 'bed', 'digraphs'];
 
-/**
- * Reachable-word count at which the drip freezes for unpaid accounts.
- *
- * A decided product number, not a tuned one. It lands the wall around the
- * 22nd of the 34 free-slate graphemes, leaving p/k/j/y/z/q/x and the ch/qu/
- * ph/nk digraphs visibly unmet — legibly incomplete without being punitive.
- *
- * Landing-page copy and the live gate MUST both read this constant; a typed
- * number in copy is how the two silently diverge on the next retag.
- */
-export const FREE_TIER_WORD_THRESHOLD = 1000;
+// Its own module, so page copy can name the number without the curriculum.
+export { FREE_TIER_WORD_THRESHOLD } from './freeTier';
 
 /**
  * Free-slate graphemes → the released GPC ids each one carries.

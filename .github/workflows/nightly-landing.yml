@@ -70,6 +70,7 @@ jobs:
       # As scripts/perf/audit-local.sh builds: the data layer pointed at the
       # local server's /couch, which answers as "no session".
       - name: Build
+        id: build
         env:
           VITE_COUCH_BASE_URL: localhost:4173/couch/
           VITE_COUCHDB_PROTOCOL: http
@@ -100,7 +101,9 @@ jobs:
             commit -q -m "landing budgets $(date -u +%F)"
           git push origin perf-history
 
+      # These run on a night over budget too: they check other things.
       - name: Serve the build
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
           nohup node scripts/perf/serve-dist.mjs --port 4173 > serve-dist.log 2>&1 &
           for _ in $(seq 1 30); do
@@ -111,13 +114,17 @@ jobs:
           exit 1
 
       - name: App starts after the first paint
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: npx tsx scripts/perf/paint-before-boot.ts http://localhost:4173/
 
       - name: Hero hand-over, Chromium phone
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: npx tsx scripts/perf/hero-swap-check.ts http://localhost:4173/ --engine chromium
 
       - name: Hero hand-over, Chromium desktop
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: npx tsx scripts/perf/hero-swap-check.ts http://localhost:4173/ --engine chromium --viewport desktop
 
       - name: Hero hand-over, Firefox phone
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: npx tsx scripts/perf/hero-swap-check.ts http://localhost:4173/ --engine firefox

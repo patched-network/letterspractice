@@ -104,6 +104,8 @@
       />
     </div>
 
+    <StudyPauseScrim />
+
     <!-- Timer display (hidden on end screen).
          Deliberately a sibling of the keyboard area, not a child: it's adult-
          facing status, and the keyboard is the child's interaction surface.
@@ -127,7 +129,7 @@
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { getDataLayer } from '@vue-skuilder/db';
-import { StudySession, StudySessionTimer, useEntitlements } from '@vue-skuilder/common-ui';
+import { StudyPauseScrim, StudySession, StudySessionTimer, useEntitlements } from '@vue-skuilder/common-ui';
 import { useOnboardingStore } from '../stores/onboarding';
 import {
   resolveSessionMinutes,
@@ -687,6 +689,11 @@ onMounted(async () => {
   z-index: 1;
 }
 
+/* Above the pause scrim, which covers everything else. */
+.study-pause-scrim ~ .session-timer {
+  z-index: 51;
+}
+
 .study-session-wrapper {
   flex: 1;
   display: flex;
@@ -708,7 +715,7 @@ onMounted(async () => {
      the top-right of the study area instead: away from the child's hands,
      under the app bar's own right-aligned chrome (AuthStatus), and out of the
      left-to-right reading path of the word being spelled. Scaled down since
-     it's peripheral status, not a control (it has no add-time affordance). */
+     it's peripheral status; at 45px it's still big enough to tap for pause. */
   .session-timer {
     top: 8px;
     right: 8px;

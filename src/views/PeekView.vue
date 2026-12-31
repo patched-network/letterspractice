@@ -161,6 +161,8 @@
       />
     </div>
 
+    <StudyPauseScrim />
+
     <!-- Adult-facing status, so it sits outside the keyboard (the child's
          interaction surface) and anchors to the layout — lower-left beside the
          keyboard on roomy screens, top-right on phones where the full-bleed
@@ -169,7 +171,7 @@
       <StudySessionTimer
         :time-remaining="currentTimeRemaining"
         :session-time-limit="sessionTimeLimit"
-        @add-time="incrementSessionTime"
+        :allow-add-time="false"
       />
     </div>
   </div>
@@ -179,7 +181,7 @@
 import { ref, computed, onMounted, watch, type Component } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { getDataLayer } from '@vue-skuilder/db';
-import { StudySession, StudySessionTimer } from '@vue-skuilder/common-ui';
+import { StudyPauseScrim, StudySession, StudySessionTimer } from '@vue-skuilder/common-ui';
 import { allCourseWare } from '@vue-skuilder/courseware';
 import { useSessionTracker } from '../stores/sessionTracker';
 import { useStudySession } from '../composables/useStudySession';
@@ -218,7 +220,6 @@ const {
   initStudySession,
   handleTimeChanged,
   handleSessionFinished,
-  incrementSessionTime,
 } = useStudySession();
 
 // A first-time visitor's peek session runs against the server: no course
@@ -656,6 +657,11 @@ onMounted(async () => {
   z-index: 1;
 }
 
+/* Above the pause scrim, which covers everything else. */
+.study-pause-scrim ~ .session-timer {
+  z-index: 51;
+}
+
 @media (max-width: 600px) {
   .keyboard-area {
     /* Near-zero horizontal padding: the keyboard sizes its keycaps from the
@@ -667,8 +673,8 @@ onMounted(async () => {
   /* Phones: the keyboard is full-bleed, so its bottom-left corner is now the
      Z keycap — the timer's old home clipped straight through it. Move it to
      the top-right, clear of the child's hands and of the keys. Scaled down
-     since it reads as peripheral status here (the hover-gated add-time button
-     and tooltip are both unreachable on touch anyway). */
+     since it's peripheral status; at 45px it's still big enough to tap for
+     pause. */
   .session-timer {
     top: 8px;
     right: 8px;

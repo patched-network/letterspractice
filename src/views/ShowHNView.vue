@@ -115,6 +115,8 @@
           </div>
         </section>
 
+        <StudyPauseScrim />
+
         <div v-if="sessionPrepared && !sessionFinished" class="showhn-keyboard">
           <ProgressiveKeyboard
             ref="keyboardRef"
@@ -471,7 +473,7 @@
  */
 import { ref, computed, nextTick, onMounted, onUnmounted, watch } from 'vue';
 import { getDataLayer } from '@vue-skuilder/db';
-import { StudySession, StudySessionTimer } from '@vue-skuilder/common-ui';
+import { StudyPauseScrim, StudySession, StudySessionTimer } from '@vue-skuilder/common-ui';
 import { allCourseWare } from '@vue-skuilder/courseware';
 import ENV from '../ENVIRONMENT_VARS';
 import { useStudySession, registerOutcomeObserver } from '../composables/useStudySession';
@@ -1611,6 +1613,11 @@ onMounted(() => {
   position: absolute;
   left: 16px;
   bottom: 16px;
+}
+
+/* Above the pause scrim, which covers everything else. */
+.study-pause-scrim ~ .showhn-keyboard .showhn-timer {
+  z-index: 51;
 }
 
 /* Desktop-first, per SPEC — but HN readership is heavily mobile, so the bar

@@ -2254,6 +2254,106 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@mapbox/jsonlint-lines-primitives@npm:^2.0.2, @mapbox/jsonlint-lines-primitives@npm:~2.0.2":
+  version: 2.0.3
+  resolution: "@mapbox/jsonlint-lines-primitives@npm:2.0.3"
+  checksum: 10c0/e114b27757a21ccbf20e3c99761e8b48d2527cb321f47e5a4d9aa4b5781b16f15b1f6f4ab678a4329f93668956281a05b56387331dc0260981a2ef695414fc1d
+  languageName: node
+  linkType: hard
+
+"@mapbox/point-geometry@npm:^1.1.0, @mapbox/point-geometry@npm:~1.1.0":
+  version: 1.1.0
+  resolution: "@mapbox/point-geometry@npm:1.1.0"
+  checksum: 10c0/fe43d00a92592a28835090722df771be50182ff5fc40705cbd571534e2397beef884a97f701869b4a99a61289700cf709f588883f4b085c034bbe722cf17155d
+  languageName: node
+  linkType: hard
+
+"@mapbox/tiny-sdf@npm:^2.1.0":
+  version: 2.3.0
+  resolution: "@mapbox/tiny-sdf@npm:2.3.0"
+  checksum: 10c0/999e2e94d97804346fe8c3a01d97263c43dfe65210bef6d1e20698c9d52e28e13e9093d0526e0dcd503ab2dde37f60d6158a2bb766d6bbe82b823430e3dc5515
+  languageName: node
+  linkType: hard
+
+"@mapbox/unitbezier@npm:^0.0.1":
+  version: 0.0.1
+  resolution: "@mapbox/unitbezier@npm:0.0.1"
+  checksum: 10c0/97f39d4fbdf9579d0a1a8be0d536eb113a805d36459e774014f488a7ca6cc9dcfc77ab7a2ebe5af395ad50da6efb4dbf2566de0db3f62b6b8675cddbace8f86a
+  languageName: node
+  linkType: hard
+
+"@mapbox/unitbezier@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "@mapbox/unitbezier@npm:1.0.0"
+  checksum: 10c0/40749dd7f4fa2a3e6e3a881faf0cdfb14d47fefdea028e0191c750fca8e2203f976d8ef07ab7f704a59b9e7a4354d088fc92b86316d5479e0c49b5d3263dfc60
+  languageName: node
+  linkType: hard
+
+"@mapbox/vector-tile@npm:^2.0.4":
+  version: 2.0.5
+  resolution: "@mapbox/vector-tile@npm:2.0.5"
+  dependencies:
+    "@mapbox/point-geometry": "npm:~1.1.0"
+    "@types/geojson": "npm:^7946.0.16"
+    pbf: "npm:^4.0.2"
+  checksum: 10c0/e8e856551c37e0e13ae73ed96c7b4547e9dbf4aa4ba757d5d9027a6b702e7b0b732f30b2af163818f092d52a799299e0fefa040997ce84fd35e08b35e7794a05
+  languageName: node
+  linkType: hard
+
+"@mapbox/whoots-js@npm:^3.1.0":
+  version: 3.1.0
+  resolution: "@mapbox/whoots-js@npm:3.1.0"
+  checksum: 10c0/fe9e959a9049bcbc2c05d9d1156e050191ad697a1bd95e41cdfa069051ff1d6f2930ced234a8d68d5a0bf78091feab30d76497418ec800d90f0aac8691fe4fd4
+  languageName: node
+  linkType: hard
+
+"@maplibre/geojson-vt@npm:^6.1.0":
+  version: 6.3.3
+  resolution: "@maplibre/geojson-vt@npm:6.3.3"
+  dependencies:
+    kdbush: "npm:^4.1.0"
+  checksum: 10c0/84fa9ae08e402ea199a046a471a60607f521e382de8b3d810058fcf5f1db0d9dd807c0fbd2525fb55035d939afa182497f2b29ada900d2e6904c92f465c1e060
+  languageName: node
+  linkType: hard
+
+"@maplibre/maplibre-gl-style-spec@npm:^24.8.1":
+  version: 24.10.0
+  resolution: "@maplibre/maplibre-gl-style-spec@npm:24.10.0"
+  dependencies:
+    "@mapbox/jsonlint-lines-primitives": "npm:~2.0.2"
+    "@mapbox/unitbezier": "npm:^1.0.0"
+    json-stringify-pretty-compact: "npm:^4.0.0"
+    minimist: "npm:^1.2.8"
+    quickselect: "npm:^3.0.0"
+    tinyqueue: "npm:^3.0.0"
+  bin:
+    gl-style-format: dist/gl-style-format.mjs
+    gl-style-migrate: dist/gl-style-migrate.mjs
+    gl-style-validate: dist/gl-style-validate.mjs
+  checksum: 10c0/43ababa29ca151b274c5faea8a3cfe6c84c4b5ae47430fb92ea3711c733ea05db159eb56b3430febd2a11a0416ae01617ffa63f1951a4d8a44d0671299fd7bce
+  languageName: node
+  linkType: hard
+
+"@maplibre/mlt@npm:^1.1.8":
+  version: 1.6.1
+  resolution: "@maplibre/mlt@npm:1.6.1"
+  dependencies:
+    "@mapbox/point-geometry": "npm:^1.1.0"
+  checksum: 10c0/ce69faef694e7a23876f6b2ad4f982ac9c382975fd30d1c3732426b24f2a0dd7a5b8d8bd6ba651d152f54963072afff545d95e53b75e977f1e2c0bca5b520335
+  languageName: node
+  linkType: hard
+
+"@maplibre/vt-pbf@npm:^4.3.0":
+  version: 4.3.5
+  resolution: "@maplibre/vt-pbf@npm:4.3.5"
+  dependencies:
+    "@mapbox/point-geometry": "npm:^1.1.0"
+    "@types/geojson": "npm:^7946.0.16"
+    pbf: "npm:^5.2.1"
+  checksum: 10c0/1e84f793a0ab26a00eb2c4e9a86b27a4e81e2e40112dfeaefc4d484c73b08e6b532dae76263036d9a365d2a9e068a4e92da37f6dfc54cb9c52a006170a50d16b
+  languageName: node
+  linkType: hard
+
 "@mdi/font@npm:^7.3.67":
   version: 7.4.47
   resolution: "@mdi/font@npm:7.4.47"
@@ -3192,6 +3292,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/geojson@npm:^7946.0.16":
+  version: 7946.0.16
+  resolution: "@types/geojson@npm:7946.0.16"
+  checksum: 10c0/1ff24a288bd5860b766b073ead337d31d73bdc715e5b50a2cee5cb0af57a1ed02cc04ef295f5fa68dc40fe3e4f104dd31282b2b818a5ba3231bc1001ba084e3c
+  languageName: node
+  linkType: hard
+
 "@types/node@npm:*":
   version: 24.9.0
   resolution: "@types/node@npm:24.9.0"
@@ -3492,18 +3599,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vue-skuilder/cli@npm:0.3.15":
-  version: 0.3.15
-  resolution: "@vue-skuilder/cli@npm:0.3.15"
+"@vue-skuilder/cli@npm:0.3.16":
+  version: 0.3.16
+  resolution: "@vue-skuilder/cli@npm:0.3.16"
   dependencies:
     "@mdi/font": "npm:^7.3.67"
-    "@vue-skuilder/common": "npm:0.3.15"
-    "@vue-skuilder/common-ui": "npm:0.3.15"
-    "@vue-skuilder/courseware": "npm:0.3.15"
-    "@vue-skuilder/db": "npm:0.3.15"
-    "@vue-skuilder/edit-ui": "npm:0.3.15"
-    "@vue-skuilder/express": "npm:0.3.15"
-    "@vue-skuilder/mcp": "npm:0.3.15"
+    "@vue-skuilder/common": "npm:0.3.16"
+    "@vue-skuilder/common-ui": "npm:0.3.16"
+    "@vue-skuilder/courseware": "npm:0.3.16"
+    "@vue-skuilder/db": "npm:0.3.16"
+    "@vue-skuilder/edit-ui": "npm:0.3.16"
+    "@vue-skuilder/express": "npm:0.3.16"
+    "@vue-skuilder/mcp": "npm:0.3.16"
     chalk: "npm:^5.3.0"
     commander: "npm:^11.0.0"
     fs-extra: "npm:^11.2.0"
@@ -3517,19 +3624,19 @@ __metadata:
     vuetify: "npm:^3.7.0"
   bin:
     skuilder: ./dist/cli.js
-  checksum: 10c0/faf4c3cd6d62bea452170a841157d90ff457a731b521e585b0eb56ff728176531d05ab9184b2d8f008e57e5509ea57b904f79e4fdd7f6a4a52f2e7e061c9d8d4
+  checksum: 10c0/3922d91b3bc3ad2cf6c7e04da6eb05aacfbb039a9d97d12ce6aaad9a1572b833bc5583e2fcc2917371154fe38b39a81c3ff91986a117ef79e35514f5944c61f6
   languageName: node
   linkType: hard
 
-"@vue-skuilder/common-ui@npm:0.3.15":
-  version: 0.3.15
-  resolution: "@vue-skuilder/common-ui@npm:0.3.15"
+"@vue-skuilder/common-ui@npm:0.3.16":
+  version: 0.3.16
+  resolution: "@vue-skuilder/common-ui@npm:0.3.16"
   dependencies:
     "@highlightjs/vue-plugin": "npm:^2.1.2"
     "@mdi/font": "npm:^7.3.67"
     "@vojtechlanka/vue-tags-input": "npm:^3"
-    "@vue-skuilder/common": "npm:0.3.15"
-    "@vue-skuilder/db": "npm:0.3.15"
+    "@vue-skuilder/common": "npm:0.3.16"
+    "@vue-skuilder/db": "npm:0.3.16"
     canvas-confetti: "npm:^1.9.3"
     echarts: "npm:6.1.0"
     highlight.js: "npm:^11.0.1"
@@ -3543,61 +3650,62 @@ __metadata:
     vue: ^3.2.0
     vue-router: ^4.0.0
     vuetify: ^3.0.0
-  checksum: 10c0/28301526f5c6fd99333b13071fd4c13c79412d1b95cda0f8c7c40369fa3b62c76956d296eb6e853a719a08b42a5c85a134ce8a2e1922ef13586725661d3faecf
+  checksum: 10c0/4de0abc7d92862bdf85d1e8f748729d5586585e6dc917466cc59f576c1e0dcd5b4e0c63e8f18d090cfcbc0a72fc5aba8e46b43eb5cceb8a7a3da850a8b74da39
   languageName: node
   linkType: hard
 
-"@vue-skuilder/common@npm:0.3.15, @vue-skuilder/common@npm:^0.3.15":
-  version: 0.3.15
-  resolution: "@vue-skuilder/common@npm:0.3.15"
+"@vue-skuilder/common@npm:0.3.16, @vue-skuilder/common@npm:^0.3.16":
+  version: 0.3.16
+  resolution: "@vue-skuilder/common@npm:0.3.16"
   dependencies:
     moment: "npm:^2.30.1"
     zod: "npm:^3.23.8"
     zod-to-json-schema: "npm:^3.23.5"
-  checksum: 10c0/5a551914698af7688ff2a27671f7ef168cc8fb1cb02dff67c40c6151b1d1cdf30b0f2fabb8dbc661007db7dcf99012504ca6e3dfe6af41b2f66c89272715086c
+  checksum: 10c0/0de9f074c2d70c116c1520df920422b676ff396de08e516f923badd251bc24867e0243ee86c1b4959bd21624a31ee316b5c95e66ed78d6fe795c5c6e7de79e65
   languageName: node
   linkType: hard
 
-"@vue-skuilder/courseware@npm:0.3.15":
-  version: 0.3.15
-  resolution: "@vue-skuilder/courseware@npm:0.3.15"
+"@vue-skuilder/courseware@npm:0.3.16":
+  version: 0.3.16
+  resolution: "@vue-skuilder/courseware@npm:0.3.16"
   dependencies:
-    "@vue-skuilder/common": "npm:0.3.15"
-    "@vue-skuilder/common-ui": "npm:0.3.15"
-    "@vue-skuilder/db": "npm:0.3.15"
+    "@vue-skuilder/common": "npm:0.3.16"
+    "@vue-skuilder/common-ui": "npm:0.3.16"
+    "@vue-skuilder/db": "npm:0.3.16"
+    maplibre-gl: "npm:^5.24.2"
     moment: "npm:^2.29.4"
     paper: "npm:^0.12.3"
     vue: "npm:^3.5.13"
   peerDependencies:
     vue: ^3.2.0
-  checksum: 10c0/1890680e93ed15afd938e3d310d112073572a62034cf1d42f6ac6a16534f2906618dfcc24aeb995db992b2bd457ad424328b9bd6d048cb77fab53f4596d92817
+  checksum: 10c0/1a87057f6309ff433d6d68110902587935319fd1777a6511e5d7d755748c81cb97a0fa6fd80d8b6d3b499cf2bd5bd7d599f0248a39a244eaa2742c2d16a89ce0
   languageName: node
   linkType: hard
 
-"@vue-skuilder/db@npm:0.3.15, @vue-skuilder/db@npm:^0.3.15":
-  version: 0.3.15
-  resolution: "@vue-skuilder/db@npm:0.3.15"
+"@vue-skuilder/db@npm:0.3.16, @vue-skuilder/db@npm:^0.3.16":
+  version: 0.3.16
+  resolution: "@vue-skuilder/db@npm:0.3.16"
   dependencies:
     "@nilock2/pouchdb-authentication": "npm:^1.0.2"
-    "@vue-skuilder/common": "npm:0.3.15"
+    "@vue-skuilder/common": "npm:0.3.16"
     cross-fetch: "npm:^4.1.0"
     moment: "npm:^2.29.4"
     pouchdb: "npm:^9.0.0"
     pouchdb-find: "npm:^9.0.0"
     process: "npm:^0.11.10"
     uuid: "npm:^11.1.0"
-  checksum: 10c0/70ac7366429fa5f405248c6483540e726eb1ffe30e45a52d7f4508655a2c66b8e940dad07c36485bacf3f8e05e536f7dc7871983d6d34c25c8272864ce679e0c
+  checksum: 10c0/67a23d1bc90af021e7ec0972c9b8a7c36160d64a60d2ea8bc810cc8a9cfa22491dfa970dff8c35554a3b13b4b3fffb8c2d52ce510e91a336efcae46eff5c3368
   languageName: node
   linkType: hard
 
-"@vue-skuilder/edit-ui@npm:0.3.15":
-  version: 0.3.15
-  resolution: "@vue-skuilder/edit-ui@npm:0.3.15"
+"@vue-skuilder/edit-ui@npm:0.3.16":
+  version: 0.3.16
+  resolution: "@vue-skuilder/edit-ui@npm:0.3.16"
   dependencies:
-    "@vue-skuilder/common": "npm:0.3.15"
-    "@vue-skuilder/common-ui": "npm:0.3.15"
-    "@vue-skuilder/courseware": "npm:0.3.15"
-    "@vue-skuilder/db": "npm:0.3.15"
+    "@vue-skuilder/common": "npm:0.3.16"
+    "@vue-skuilder/common-ui": "npm:0.3.16"
+    "@vue-skuilder/courseware": "npm:0.3.16"
+    "@vue-skuilder/db": "npm:0.3.16"
     pinia: "npm:^2.3.0"
     vue: "npm:^3.5.13"
     vuetify: "npm:^3.7.0"
@@ -3605,16 +3713,16 @@ __metadata:
     vue: ^3.2.0
     vue-router: ^4.0.0
     vuetify: ^3.0.0
-  checksum: 10c0/1fc87bf30c1c28d1ba2cb32674665b615ee37ecf86f67b53cf4f7a218a5dbc812168b9ec51944f97c68bd2f2a211d34262c96470b2990d489f34049ccf440762
+  checksum: 10c0/185bd3cacd798c20a0dbf14f9b0092ae8333106f17eef00b3226714c4f32dc9dc227293fddd0e1813f4e10b812761fe46916db1c09734ee04b87e7a9b38176b6
   languageName: node
   linkType: hard
 
-"@vue-skuilder/express@npm:0.3.15":
-  version: 0.3.15
-  resolution: "@vue-skuilder/express@npm:0.3.15"
+"@vue-skuilder/express@npm:0.3.16":
+  version: 0.3.16
+  resolution: "@vue-skuilder/express@npm:0.3.16"
   dependencies:
-    "@vue-skuilder/common": "npm:^0.3.15"
-    "@vue-skuilder/db": "npm:^0.3.15"
+    "@vue-skuilder/common": "npm:^0.3.16"
+    "@vue-skuilder/db": "npm:^0.3.16"
     axios: "npm:^1.12.0"
     cookie-parser: "npm:^1.4.7"
     cors: "npm:^2.8.5"
@@ -3629,20 +3737,20 @@ __metadata:
     pouchdb: "npm:9.0.0"
     winston: "npm:^3.17.0"
     winston-daily-rotate-file: "npm:^5.0.0"
-  checksum: 10c0/4dedf99691db83344cdc25bc6bf1869de7f7acb5710ea7b739fa36269bcfc9bd8256eabb399aa49061818ff40e346c5fb3196f14f29fb11823587e01c3022e72
+  checksum: 10c0/b486ee46d26c52054c1cde1517e9f02b97afb63147b44a3aa658ea6b7f11eab59f79600524e5eb3ca78f316a1d55aaf8b7e15b212cdbc6717db62b1dd436e438
   languageName: node
   linkType: hard
 
-"@vue-skuilder/mcp@npm:0.3.15":
-  version: 0.3.15
-  resolution: "@vue-skuilder/mcp@npm:0.3.15"
+"@vue-skuilder/mcp@npm:0.3.16":
+  version: 0.3.16
+  resolution: "@vue-skuilder/mcp@npm:0.3.16"
   dependencies:
     "@modelcontextprotocol/sdk": "npm:^1.25.2"
-    "@vue-skuilder/common": "npm:0.3.15"
-    "@vue-skuilder/courseware": "npm:0.3.15"
-    "@vue-skuilder/db": "npm:0.3.15"
+    "@vue-skuilder/common": "npm:0.3.16"
+    "@vue-skuilder/courseware": "npm:0.3.16"
+    "@vue-skuilder/db": "npm:0.3.16"
     zod: "npm:^3.23.8"
-  checksum: 10c0/754c978b3de998e189c65f86e2b1d1e35159c957f67c4e3ce4b40fb62d2542cd6a419c28d5c4d2d4325b925df7de85d78f193fbf36f82e0595a8d0d390bbb825
+  checksum: 10c0/595b260c92e06c96821e4f86b366d0ebdc83f7e64dc8a170e10d6f2f11e9adc68ec6ce11c66aad4f9622d7e8913965efea2beb20573ecb24bd405120bb023a8f
   languageName: node
   linkType: hard
 
@@ -5556,6 +5664,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"earcut@npm:^3.0.2":
+  version: 3.3.0
+  resolution: "earcut@npm:3.3.0"
+  checksum: 10c0/051e359d78c764881629fe147b06fc559e3f25c598c7b37f3271b243dcbbd8b6a306689e1da6085e3fc8e45f94e154f1a3e062b594f4f19678dc5c013815af52
+  languageName: node
+  linkType: hard
+
 "eastasianwidth@npm:^0.2.0":
   version: 0.2.0
   resolution: "eastasianwidth@npm:0.2.0"
@@ -6791,6 +6906,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"gl-matrix@npm:^3.4.4":
+  version: 3.4.4
+  resolution: "gl-matrix@npm:3.4.4"
+  checksum: 10c0/9aa022ffac0d158212ad0cd29939864ad919ac31cd5dc5a5d35e9d66bb62679ddf152ff7b2173ded20131045e40572b87f31b26a920be2a7583a1516b13b5b4b
+  languageName: node
+  linkType: hard
+
 "glob@npm:^10.2.2":
   version: 10.4.5
   resolution: "glob@npm:10.4.5"
@@ -7680,6 +7802,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"json-stringify-pretty-compact@npm:^4.0.0":
+  version: 4.0.0
+  resolution: "json-stringify-pretty-compact@npm:4.0.0"
+  checksum: 10c0/505781b4be7c72047ae8dfa667b520d20461ceac451b6516cb8ac5e12a758fbd7491d99d5e3f7e60423ce9d26ed4e4bcaccab3420bf651298901635c849017cf
+  languageName: node
+  linkType: hard
+
 "json-stringify-safe@npm:~5.0.1":
   version: 5.0.1
   resolution: "json-stringify-safe@npm:5.0.1"
@@ -7725,6 +7854,13 @@ __metadata:
     json-schema: "npm:0.4.0"
     verror: "npm:1.10.0"
   checksum: 10c0/677be2d41df536c92c6d0114a492ef197084018cfbb1a3e10b1fa1aad889564b2e3a7baa6af7949cc2d73678f42368b0be165a26bd4e4de6883a30dd6a24e98d
+  languageName: node
+  linkType: hard
+
+"kdbush@npm:^4.0.2, kdbush@npm:^4.1.0":
+  version: 4.1.0
+  resolution: "kdbush@npm:4.1.0"
+  checksum: 10c0/b47c8a27de438df1e60080f73e3793217b4542a62bed7f07c8c29b0bf53359bbdba1e97305e396f7f4d28f98e31ce3fd21500dc3de03a44d8cda71a3d70ff7bb
   languageName: node
   linkType: hard
 
@@ -7780,11 +7916,11 @@ __metadata:
     "@types/subset-font": "npm:^2"
     "@types/three": "npm:^0.186.0"
     "@vitejs/plugin-vue": "npm:^5.2.1"
-    "@vue-skuilder/cli": "npm:0.3.15"
-    "@vue-skuilder/common": "npm:0.3.15"
-    "@vue-skuilder/common-ui": "npm:0.3.15"
-    "@vue-skuilder/courseware": "npm:0.3.15"
-    "@vue-skuilder/db": "npm:0.3.15"
+    "@vue-skuilder/cli": "npm:0.3.16"
+    "@vue-skuilder/common": "npm:0.3.16"
+    "@vue-skuilder/common-ui": "npm:0.3.16"
+    "@vue-skuilder/courseware": "npm:0.3.16"
+    "@vue-skuilder/db": "npm:0.3.16"
     animejs: "npm:4.2.0"
     button-sounds: "npm:1.0.0"
     cypress: "npm:14.1.0"
@@ -8134,6 +8270,33 @@ __metadata:
   languageName: node
   linkType: hard
 
+"maplibre-gl@npm:^5.24.2":
+  version: 5.24.2
+  resolution: "maplibre-gl@npm:5.24.2"
+  dependencies:
+    "@mapbox/jsonlint-lines-primitives": "npm:^2.0.2"
+    "@mapbox/point-geometry": "npm:^1.1.0"
+    "@mapbox/tiny-sdf": "npm:^2.1.0"
+    "@mapbox/unitbezier": "npm:^0.0.1"
+    "@mapbox/vector-tile": "npm:^2.0.4"
+    "@mapbox/whoots-js": "npm:^3.1.0"
+    "@maplibre/geojson-vt": "npm:^6.1.0"
+    "@maplibre/maplibre-gl-style-spec": "npm:^24.8.1"
+    "@maplibre/mlt": "npm:^1.1.8"
+    "@maplibre/vt-pbf": "npm:^4.3.0"
+    "@types/geojson": "npm:^7946.0.16"
+    earcut: "npm:^3.0.2"
+    gl-matrix: "npm:^3.4.4"
+    kdbush: "npm:^4.0.2"
+    murmurhash-js: "npm:^1.0.0"
+    pbf: "npm:^4.0.1"
+    potpack: "npm:^2.1.0"
+    quickselect: "npm:^3.0.0"
+    tinyqueue: "npm:^3.0.0"
+  checksum: 10c0/336d57f95e26067774e901b12f53b770c5df6b6a0613ee412dca0dfe1e1f15bd42e93dbd0341e012b95acf28de43c96a15eeabfc427cad2016917f5900e34a4a
+  languageName: node
+  linkType: hard
+
 "marked@npm:^15.0.6":
   version: 15.0.12
   resolution: "marked@npm:15.0.12"
@@ -8454,6 +8617,13 @@ __metadata:
   version: 0.4.1
   resolution: "muggle-string@npm:0.4.1"
   checksum: 10c0/e914b63e24cd23f97e18376ec47e4ba3aa24365e4776212b666add2e47bb158003212980d732c49abf3719568900af7861873844a6e2d3a7ca7e86952c0e99e9
+  languageName: node
+  linkType: hard
+
+"murmurhash-js@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "murmurhash-js@npm:1.0.0"
+  checksum: 10c0/f8569e16db0ba6f953bf88286e97cf737f1efe97b224e537c9308566ab963a067c7eca5b636fb473d6413c4cc3b79690b78ff7ab0f290e75db91c6fde0df92b4
   languageName: node
   linkType: hard
 
@@ -8951,6 +9121,28 @@ __metadata:
   languageName: node
   linkType: hard
 
+"pbf@npm:^4.0.1, pbf@npm:^4.0.2":
+  version: 4.0.2
+  resolution: "pbf@npm:4.0.2"
+  dependencies:
+    resolve-protobuf-schema: "npm:^2.1.0"
+  bin:
+    pbf: bin/pbf
+  checksum: 10c0/c59674bf6fdc0c0194de40372ee0a65ba22d9bce49b4dc2c1accfcbad227756984972220a3f97a213dee0b32807f33ffb1bf8ccedba5987d791a24e6f396aa6a
+  languageName: node
+  linkType: hard
+
+"pbf@npm:^5.2.1":
+  version: 5.2.1
+  resolution: "pbf@npm:5.2.1"
+  dependencies:
+    protocol-buffers-schema: "npm:^3.6.1"
+  bin:
+    pbf: bin/pbf
+  checksum: 10c0/a7e2c96f04ec96bbc9aba5ca1f3a3e07963ad660663ac071f51bf0481ecf15502c967df1ad7656ab1990df1a7143769cc30c2de6250e9c3015b559b6d5cc43ba
+  languageName: node
+  linkType: hard
+
 "pend@npm:~1.2.0":
   version: 1.2.0
   resolution: "pend@npm:1.2.0"
@@ -9106,6 +9298,13 @@ __metadata:
     picocolors: "npm:^1.1.1"
     source-map-js: "npm:^1.2.4"
   checksum: 10c0/8345019777ceeda8c4a9b8c3155840b591ebb63e1b659762f9ea88f897b3d29dd1d0915fca9359704a515b6d49c3a0761ec77a13d469090979c3b405699960d0
+  languageName: node
+  linkType: hard
+
+"potpack@npm:^2.1.0":
+  version: 2.1.0
+  resolution: "potpack@npm:2.1.0"
+  checksum: 10c0/25fb86728e2eba7d67928ba770cecf76d1d09e82ca2fe090a20ad573fee20ed67e727b353aeef99d03dbc32c7bf76bdcdf0f6466f25d0cd66a40b9776e607e56
   languageName: node
   linkType: hard
 
@@ -9287,6 +9486,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"protocol-buffers-schema@npm:^3.3.1, protocol-buffers-schema@npm:^3.6.1":
+  version: 3.6.1
+  resolution: "protocol-buffers-schema@npm:3.6.1"
+  checksum: 10c0/e0a6858d085aa1a6719c924c0be52000dafc24bf3b0d0b1a6e1e68c8b95f8efe3d4069902e14270a2101f2144374eeefc11381dff07ad9909386a4fbc70c7ebd
+  languageName: node
+  linkType: hard
+
 "proxy-addr@npm:^2.0.8, proxy-addr@npm:~2.0.7":
   version: 2.0.8
   resolution: "proxy-addr@npm:2.0.8"
@@ -9404,6 +9610,13 @@ __metadata:
   version: 1.2.3
   resolution: "queue-microtask@npm:1.2.3"
   checksum: 10c0/900a93d3cdae3acd7d16f642c29a642aea32c2026446151f0778c62ac089d4b8e6c986811076e1ae180a694cedf077d453a11b58ff0a865629a4f82ab558e102
+  languageName: node
+  linkType: hard
+
+"quickselect@npm:^3.0.0":
+  version: 3.0.0
+  resolution: "quickselect@npm:3.0.0"
+  checksum: 10c0/3a0d33b0ec06841d953accdfd735aa3d8b7922cddd12970544a2c4b0278871280d8f5ba496803600693c1e7b7b2fb57c31d2b14d99132f478888006a1be6e6b7
   languageName: node
   linkType: hard
 
@@ -9594,6 +9807,15 @@ __metadata:
   version: 1.0.0
   resolution: "resolve-pkg-maps@npm:1.0.0"
   checksum: 10c0/fb8f7bbe2ca281a73b7ef423a1cbc786fb244bd7a95cbe5c3fba25b27d327150beca8ba02f622baea65919a57e061eb5005204daa5f93ed590d9b77463a567ab
+  languageName: node
+  linkType: hard
+
+"resolve-protobuf-schema@npm:^2.1.0":
+  version: 2.1.0
+  resolution: "resolve-protobuf-schema@npm:2.1.0"
+  dependencies:
+    protocol-buffers-schema: "npm:^3.3.1"
+  checksum: 10c0/8e656b9072b1c001952f851251413bc79d8c771c3015f607b75e1ca3b8bd7c4396068dd19cdbb3019affa03f6457d2c0fd38d981ffd714215cd2e7c2b67221a7
   languageName: node
   linkType: hard
 
@@ -11023,6 +11245,13 @@ __metadata:
     fdir: "npm:^6.5.0"
     picomatch: "npm:^4.0.3"
   checksum: 10c0/869c31490d0d88eedb8305d178d4c75e7463e820df5a9b9d388291daf93e8b1eb5de1dad1c1e139767e4269fe75f3b10d5009b2cc14db96ff98986920a186844
+  languageName: node
+  linkType: hard
+
+"tinyqueue@npm:^3.0.0":
+  version: 3.0.0
+  resolution: "tinyqueue@npm:3.0.0"
+  checksum: 10c0/edd6f1a6146aa3aa7bc85b44b3aacf44cddfa805b0901019272d7e9235894b4f28b2f9d09c1bce500ae48883b03708b6b871aa33920e895d2943720f7a9ad3ba
   languageName: node
   linkType: hard
 

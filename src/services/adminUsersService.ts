@@ -197,7 +197,43 @@ async function probeUserDb(username: string): Promise<UserDbHealth> {
  */
 interface CardHistoryDoc {
   _id: string;
-  records?: Array<{ timeStamp?: string | number }>;
+  records?: Array<{ timeStamp?: string | number; sessionId?: string }>;
+}
+
+export interface BeforeSignup {
+  /** Practice sessions opened, finished or not. */
+  sessions: number;
+  /** Distinct UTC days with an answer in one of those sessions. */
+  days: number;
+  /** Answers given in those sessions. */
+  reviews: number;
+}
+
+/**
+ * The session id in a `SESSION::{courseId}::{userId}::{sessionId}` doc id, if a
+ * guest ran it; else null. Signing up copies the guest's docs into the account
+ * as they are, so these ids keep the guest's name, and mark what was done
+ * before signup. (Registration dates don't: some were set later.) Session
+ * records began 2026-09-10; practice before that isn't marked.
+ */
+export function guestSessionId(docId: string): string | null {
+  const [type, , userId, sessionId] = docId.split('::');
+  return type === 'SESSION' && userId?.startsWith('sk-guest-') && sessionId ? sessionId : null;
+}
+
+export function summarizeBeforeSignup(sessionDocIds: string[], cards: CardHistoryDoc[]): BeforeSignup {
+  const guestSessions = new Set(sessionDocIds.map(guestSessionId).filter((id) => id !== null));
+  const days = new Set<string>();
+  let reviews = 0;
+  for (const card of cards) {
+    for (const r of Array.isArray(card.records) ? card.records : []) {
+      if (!r?.sessionId || !guestSessions.has(r.sessionId)) continue;
+      reviews++;
+      const at = new Date(r.timeStamp ?? NaN);
+      if (!Number.isNaN(at.getTime())) days.add(at.toISOString().slice(0, 10));
+    }
+  }
+  return { sessions: guestSessions.size, days: days.size, reviews };
 }
 
 export interface UserActivity {
@@ -217,6 +253,12 @@ export interface UserActivity {
    * the map (use 0 as the fallback).
    */
   dailyBuckets: Record<string, number>;
+  /**
+   * Practice done as a guest in this browser before signing up, which the
+   * account took over (see {@link guestSessionId}). Null if it couldn't be
+   * read. Excludes /peek, whose guest is separate and isn't taken over.
+   */
+  beforeSignup: BeforeSignup | null;
   /** Free-form error if the fetch failed. */
   error: string | null;
 }
@@ -242,6 +284,7 @@ export async function fetchUserActivityOne(username: string): Promise<UserActivi
     lastActive: null,
     daysSinceActive: null,
     dailyBuckets: {},
+    beforeSignup: null,
     error: null,
   };
 
@@ -273,6 +316,12 @@ export async function fetchUserActivityOne(username: string): Promise<UserActivi
   }
 
   result.cardsSeen = docs.length;
+
+  try {
+    result.beforeSignup = summarizeBeforeSignup(await fetchDocIds(dbUrl, 'SESSION::'), docs);
+  } catch (err) {
+    console.warn(`[adminUsersService] session ids for ${username}:`, err);
+  }
 
   // Bucket reviews by day. Only keep last 90 days to bound memory.
   const now = Date.now();
@@ -978,7 +1027,10 @@ function summarizeSession(doc: StudySessionDoc): SessionSummary {
   return { ...base, flags: flagSession(base) };
 }
 
-/** All study sessions for a user, newest first. */
+/**
+ * All study sessions for a user, newest first. By course, not username: those
+ * from before signup keep the guest's name (see {@link guestSessionId}).
+ */
 export async function fetchStudySessionsForUser(
   username: string,
 ): Promise<SessionSummary[]> {
@@ -988,7 +1040,7 @@ export async function fetchStudySessionsForUser(
 
   const docs = await fetchDocRange<StudySessionDoc>(
     userDbUrl,
-    `SESSION::${courseId}::${username}::`,
+    `SESSION::${courseId}::`,
   );
 
   return docs
@@ -1267,7 +1319,14 @@ export async function fetchSessionDetail(
   const courseDbUrl = `${getCouchBaseUrl().replace(/\/+$/, '')}/coursedb-${courseId}`;
 
   const sessionDocId = `SESSION::${courseId}::${username}::${sessionId}`;
-  const [sessionDoc] = await fetchDocsByKeys<StudySessionDoc>(userDbUrl, [sessionDocId]);
+  let [sessionDoc] = await fetchDocsByKeys<StudySessionDoc>(userDbUrl, [sessionDocId]);
+  if (!sessionDoc) {
+    // From before signup? Then its id has the guest's name.
+    const guestDocId = (await fetchDocIds(userDbUrl, `SESSION::${courseId}::`)).find(
+      (id) => guestSessionId(id) === sessionId,
+    );
+    if (guestDocId) [sessionDoc] = await fetchDocsByKeys<StudySessionDoc>(userDbUrl, [guestDocId]);
+  }
   if (!sessionDoc) return null;
 
   const summary = summarizeSession(sessionDoc);
@@ -1419,6 +1478,21 @@ async function fetchDocRange<T>(dbUrl: string, prefix: string): Promise<T[]> {
   if (!res.ok) throw new Error(`_all_docs ${prefix} → ${res.status}`);
   const json = (await res.json()) as { rows: Array<{ doc?: T }> };
   return json.rows.map((r) => r.doc).filter((d): d is T => !!d);
+}
+
+/** The ids alone of every doc under a prefix. */
+async function fetchDocIds(dbUrl: string, prefix: string): Promise<string[]> {
+  const url =
+    `${dbUrl}/_all_docs` +
+    `?startkey=${encodeURIComponent(JSON.stringify(prefix))}` +
+    `&endkey=${encodeURIComponent(JSON.stringify(prefix + '\uffff'))}`;
+  const res = await fetch(url, {
+    credentials: 'include',
+    headers: { Accept: 'application/json' },
+  });
+  if (!res.ok) throw new Error(`_all_docs ids ${prefix} → ${res.status}`);
+  const json = (await res.json()) as { rows: Array<{ id: string }> };
+  return json.rows.map((r) => r.id);
 }
 
 /** `_all_docs` POST fetch for a specific set of doc IDs. */

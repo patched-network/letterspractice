@@ -26,7 +26,7 @@
                 :disabled="submitting"
                 :error-messages="emailError ? [emailError] : []"
                 autocomplete="email"
-                @update:model-value="emailError = ''; accountExists = false"
+                @update:model-value="emailError = ''; accountExists = false; onFormStarted()"
                 @blur="validateEmail"
                 required
               ></v-text-field>
@@ -120,6 +120,8 @@ import { useRouter } from 'vue-router';
 import { useAuthStore, getCurrentUser, validatePassword } from '@vue-skuilder/common-ui';
 import { Status, log } from '@vue-skuilder/common';
 import { runPostSignup } from '../services/postSignup';
+import { signupEvent, trackSignupCreated } from '../services/guestEvents';
+import { track } from '../services/landingEvents';
 import GoogleSignInOption from '../components/auth/GoogleSignInOption.vue';
 
 /**
@@ -147,6 +149,13 @@ const emailError = ref('');
 const signupError = ref('');
 const accountExists = ref(false);
 const googlePending = ref(false);
+
+let formStarted = false;
+function onFormStarted() {
+  if (formStarted) return;
+  formStarted = true;
+  track(signupEvent.start);
+}
 
 /** A Google sign-in that creates an account gets this page's tokens + opt-in. */
 const googlePostSignup = () => ({
@@ -209,6 +218,7 @@ async function handleSignUp() {
   signupError.value = '';
   accountExists.value = false;
 
+  let created = false;
   try {
     log(`User creation - Name: ${username.value}`);
 
@@ -216,9 +226,11 @@ async function handleSignUp() {
     // Shown to the learner by the catch below.
     if (!user) throw new Error('Sign-up is not ready yet. Please reload the page and try again.');
     const resp = await user.createAccount(username.value, password.value);
+    created = resp.status === Status.ok;
 
     if (resp.status === Status.ok) {
       // Account created successfully
+      trackSignupCreated();
       authStore.loginAndRegistration.loggedIn = true;
       authStore.loginAndRegistration.init = false;
       authStore.loginAndRegistration.init = true;
@@ -249,12 +261,16 @@ async function handleSignUp() {
         // (someone else registered their address), password reset goes to
         // their inbox and recovers it.
         accountExists.value = true;
+        track(signupEvent.fail('exists'));
       } else {
         signupError.value = resp.error || 'Account creation failed';
+        track(signupEvent.fail('error'));
       }
     }
   } catch (e: any) {
     console.error('createAccount error:', e);
+    // Past this point the account exists; the steps after it are what failed.
+    if (!created) track(signupEvent.fail('error'));
     const errorText = e?.message || e?.error || e?.toString() || 'Account creation failed';
     signupError.value = errorText;
   } finally {

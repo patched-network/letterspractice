@@ -14,7 +14,7 @@
           color="primary"
           variant="elevated"
           prepend-icon="mdi-account-child"
-          @click="router.push('/study')"
+          @click="leave('/study', guestEvent.peekToStudy)"
         >
           Start learning together
         </v-btn>
@@ -22,7 +22,7 @@
           variant="text"
           size="small"
           prepend-icon="mdi-account-plus"
-          @click="router.push('/signup')"
+          @click="leave('/signup', guestEvent.peekToSignup)"
         >
           Create account
         </v-btn>
@@ -45,7 +45,9 @@
 <script setup lang="ts">
 import { toRef, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
+import { getDataLayer } from '@vue-skuilder/db';
 import SessionSummary from './SessionSummary.vue';
+import { guestEvent, trackGuest } from '../../services/guestEvents';
 import {
   useSessionSummary,
   type SessionRecordEntry,
@@ -57,6 +59,11 @@ const props = defineProps<{
 }>();
 
 const router = useRouter();
+
+const leave = (to: string, event: string) => {
+  trackGuest(getDataLayer().getUserDB().getUsername(), event);
+  router.push(to);
+};
 
 const { summary, loadComingSoon } = useSessionSummary(
   toRef(props, 'sessionRecords'),

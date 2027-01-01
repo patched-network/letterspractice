@@ -133,6 +133,15 @@
                   >
                     {{ s.doc.status }}
                   </v-chip>
+                  <v-chip
+                    v-if="guestSessionId(s.doc._id)"
+                    size="x-small"
+                    variant="tonal"
+                    class="ml-1"
+                    title="Done as a guest in this browser, before signing up"
+                  >
+                    guest
+                  </v-chip>
                 </td>
                 <td class="text-right">{{ s.doc.tally?.cardsPresented ?? '—' }}</td>
                 <td class="text-right">
@@ -189,6 +198,7 @@ import { ref, computed, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import {
   fetchStudySessionsForUser,
+  guestSessionId,
   SESSION_FLAG_META,
   type SessionSummary,
   type SessionFlag,

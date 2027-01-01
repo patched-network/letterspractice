@@ -60,7 +60,7 @@
              `back-to-menu`. -->
         <component
           :is="lessonComponent"
-          @practice-now="advanceToSession"
+          @practice-now="onLessonDone"
           @back-to-menu="advanceToSession"
         />
       </template>
@@ -115,6 +115,7 @@
             @session-finished="onSessionFinished"
             @time-changed="handleTimeChanged"
             @card-loaded="onCardLoaded"
+            @card-response.once="onFirstAnswer"
           >
             <!-- Replaces the framework's default "Study session finished!"
                  card with the on-product summary + peek funnel CTAs. -->
@@ -184,6 +185,7 @@ import { getDataLayer } from '@vue-skuilder/db';
 import { StudyPauseScrim, StudySession, StudySessionTimer } from '@vue-skuilder/common-ui';
 import { allCourseWare } from '@vue-skuilder/courseware';
 import { useSessionTracker } from '../stores/sessionTracker';
+import { guestEvent, trackGuest } from '../services/guestEvents';
 import { useStudySession } from '../composables/useStudySession';
 import ProgressiveKeyboard from '../components/keyboard/ProgressiveKeyboard.vue';
 import PeekEndScreen from '../components/session-end/PeekEndScreen.vue';
@@ -210,6 +212,8 @@ const route = useRoute();
 const user = getDataLayer().getUserDB();
 const dataLayer = getDataLayer();
 const sessionTracker = useSessionTracker();
+/** A page-load measurement (see the phase resolution in onMounted), not a visitor. */
+const isPerfRun = route.query.perf === 'session';
 
 const {
   sessionPrepared,
@@ -349,7 +353,17 @@ const advanceToSession = async () => {
   }
 };
 
+const onLessonDone = () => {
+  trackGuest(user?.getUsername(), guestEvent.peekLessonDone);
+  return advanceToSession();
+};
+
+const onFirstAnswer = () => {
+  if (!isPerfRun) trackGuest(user?.getUsername(), guestEvent.peekFirstAnswer);
+};
+
 const goToStudy = () => {
+  trackGuest(user?.getUsername(), guestEvent.peekToStudy);
   // /peek <-> /study crosses the namespace boundary; the router guard
   // (see router/index.ts) intercepts and does a hard reload so the
   // singleton guest user re-resolves against sk-study-uuid.
@@ -450,8 +464,10 @@ const initializeKeyboardBaseLetters = async () => {
 
 const getViewComponent = (view_id: string) => allCourseWare.getView(view_id);
 
-const onSessionFinished = () => {
+const onSessionFinished = (records: unknown[]) => {
   handleSessionFinished();
+  // An empty session (nothing to serve) isn't a finish.
+  if (records.length > 0 && !isPerfRun) trackGuest(user?.getUsername(), guestEvent.peekFinish);
   keyboardContext.clearQuestionConfig();
   keyboardContext.updateConfig({
     disabled: false,
@@ -462,6 +478,7 @@ const onSessionFinished = () => {
 };
 
 onMounted(async () => {
+  if (!isPerfRun) trackGuest(user?.getUsername(), guestEvent.peekStart);
   prefetchPhonemeAudio(50);
 
   // Kick off session prep (incl. background course-DB replication) now, NOT
@@ -492,7 +509,7 @@ onMounted(async () => {
   // peek visitor does, so a page-load measurement (the PageSpeed nightly)
   // covers session preparation and the first card. Records nothing; the
   // lesson still shows on a later visit without the flag.
-  let lessonCompleted = route.query.perf === 'session';
+  let lessonCompleted = isPerfRun;
   if (!lessonCompleted) {
     try {
       const progress = await getLessonProgress();

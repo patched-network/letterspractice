@@ -138,6 +138,7 @@ import {
 import { allCourseWare } from '@vue-skuilder/courseware';
 import { StudySessionRecord } from '@vue-skuilder/db';
 import { useSessionTracker } from '../stores/sessionTracker';
+import { trackGuestStudyFinish, trackGuestStudyStart } from '../services/guestEvents';
 import { useStudySession } from '../composables/useStudySession';
 import ProgressiveKeyboard from '../components/keyboard/ProgressiveKeyboard.vue';
 import SessionEndScreen from '../components/session-end/SessionEndScreen.vue';
@@ -519,6 +520,8 @@ const onSessionFinished = (records: StudySessionRecord[]) => {
   sessionRecords.value = records as unknown as SessionRecordEntry[];
   handleSessionFinished();
   introModeState.clearAll();
+  // An empty session (nothing to serve) isn't a finish.
+  if (records.length > 0) trackGuestStudyFinish(user.getUsername());
 
   // Increment session counter for lesson spacing constraints
   incrementSessionsSinceLastLesson();
@@ -569,6 +572,7 @@ onMounted(async () => {
     return;
   }
 
+  trackGuestStudyStart(user.getUsername());
   startLoadWatchdog();
   void resolveSessionLength();
 

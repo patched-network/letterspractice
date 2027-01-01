@@ -101,6 +101,7 @@ import { toCourseElo } from '@vue-skuilder/common';
 import { getUserStatus } from '@vue-skuilder/common-ui';
 import { HAS_WEB_ACCOUNTS } from '../config/accounts';
 import { useSessionTracker } from '../stores/sessionTracker';
+import { guestEvent, trackGuest, trackGuestStudyHub } from '../services/guestEvents';
 import { useStudySession } from '../composables/useStudySession';
 import {
   getLessonProgress,
@@ -251,6 +252,10 @@ const isBlocked = computed(() => {
   return sessionTracker.studySessionCount > GUEST_SESSION_LIMIT;
 });
 
+watch(isBlocked, (blocked) => {
+  if (blocked) trackGuest(user?.getUsername(), guestEvent.capHit);
+}, { immediate: true });
+
 const showPreSessionCTA = computed(() => {
   if (!isFunnelUser.value) return false;
   if (preSessionCTADismissed.value) return false;
@@ -397,6 +402,7 @@ onMounted(async () => {
   if (user) {
     const username = user.getUsername();
     sessionTracker.incrementStudySession();
+    trackGuestStudyHub(username);
     if (username.startsWith('sk-guest-')) {
       verificationStatusLoading.value = false;
     } else {

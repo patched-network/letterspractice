@@ -207,6 +207,11 @@ This project contains /src/dbg which houses components for manual inspection and
 
 The dbg components are hosted at a /dbg/{component} routes in the vite webserver - see src/router/index.ts for usage and aim to keep /src/dbg/DebugIndex.vue current with new debug views.
 
+Question views take an example in the route: `/dbg/questions/ml/box_2` is missing-letters
+"box" with letter 2 (0-based) blank. Also spelling (`sp/box_0`, word and level), word-selection
+(`ws/box_fox_fix`, target and distractors) and sight-word-intro (`sw/was`); see
+`src/dbg/questions/exampleRoute.ts`.
+
 
 # Keyboard Context System
 

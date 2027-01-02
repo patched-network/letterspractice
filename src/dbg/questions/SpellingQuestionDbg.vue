@@ -10,7 +10,7 @@
 -->
 
 <template>
-    <QuestionTypeLayout title="Spelling Question">
+    <QuestionTypeLayout title="Spelling Question" :example-error="exampleError">
         <template #config>
             <div class="spelling-config">
                 <!-- Word picker -->
@@ -249,6 +249,7 @@
 import { ref, computed, onMounted } from "vue";
 import type { Performance } from "@vue-skuilder/common";
 import QuestionTypeLayout from "./QuestionTypeLayout.vue";
+import { parseSpelling, useExampleRoute } from "./exampleRoute";
 import SpellingQuestionView from "../../questions/SpellingQuestionView.vue";
 import { getPhonetics } from "../../services/phonetics";
 import { gradeSpelling } from "../../questions/spelling/grade";
@@ -380,6 +381,18 @@ function handleResponse(response: any): void {
 function handleReadyToAdvance(): void {
     if (responses.value[0]) responses.value[0].advanced = true;
 }
+
+const exampleError = useExampleRoute(
+    (example) => {
+        const parsed = parseSpelling(example);
+        if (!parsed) return false;
+        targetWord.value = parsed.word;
+        if (parsed.level !== undefined) scaffoldLevel.value = parsed.level;
+        return true;
+    },
+    () => `${targetWord.value}_${scaffoldLevel.value}`,
+    "word or word_level, e.g. box or box_0",
+);
 
 // ============================================================================
 // Lifecycle

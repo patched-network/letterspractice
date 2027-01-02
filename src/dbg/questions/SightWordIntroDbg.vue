@@ -7,7 +7,7 @@
 -->
 
 <template>
-    <QuestionTypeLayout title="Sight Word Introduction" :initial-base-letters="[]">
+    <QuestionTypeLayout title="Sight Word Introduction" :example-error="exampleError" :initial-base-letters="[]">
         <template #config>
             <div class="sw-config">
                 <div class="config-section">
@@ -161,6 +161,7 @@
 import { getAudioTiming } from '../../audio/voiceTiming';
 import { ref, computed, watch } from "vue";
 import QuestionTypeLayout from "./QuestionTypeLayout.vue";
+import { useExampleRoute } from "./exampleRoute";
 import SightWordIntroView from "../../questions/SightWordIntroView.vue";
 import {
     planSightWordIntro,
@@ -238,6 +239,17 @@ function applyWord(w: string): void {
 function resetQuestion(): void {
     questionKey.value++;
 }
+
+const exampleError = useExampleRoute(
+    (example) => {
+        const w = example.toLowerCase();
+        if (!sightWords.includes(w)) return false;
+        word.value = w;
+        return true;
+    },
+    () => word.value,
+    "a recorded sight word, e.g. was",
+);
 
 interface ReplanEntry {
     label: string;

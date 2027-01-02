@@ -127,7 +127,7 @@ import PlaySoundButton from '../components/PlaySoundButton.vue';
 import SpellingBlanks from './spelling/SpellingBlanks.vue';
 import SubmitAnswerButton, { SUBMIT_KEY_COLOR } from '../components/SubmitAnswerButton.vue';
 import PhoneticWord from '../letterpeople/vue/PhoneticWord.vue';
-import { getPhonemeAudioUrl, toPhonemeAudioKey } from '../services/phonetics/phonemeCache';
+import { chunkAudioKey, getPhonemeAudioUrl, toPhonemeAudioKey } from '../services/phonetics/phonemeCache';
 import { celebrate as celebrateLetter, headShakeNo, speakPhoneme } from '../letterpeople/animations';
 import { animate } from 'animejs';
 import { resolveAudioUrl, useCardVoice } from '../audio/voice';
@@ -425,7 +425,7 @@ function checkChunkCompletion(pos: number): void {
 
         if (allFilled) {
             playedChunks.value.add(ci);
-            const url = getPhonemeAudioUrl(chunk.phoneme);
+            const url = getPhonemeAudioUrl(chunkAudioKey(chunk, chunks));
             if (url) {
                 phonemeAudio.value.src = resolveAudioUrl(url);
                 phonemeAudio.value.play().catch(() => {});

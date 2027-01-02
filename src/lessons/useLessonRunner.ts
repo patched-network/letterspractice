@@ -42,7 +42,7 @@ import { slideAt, useSoundRail } from './useSoundRail';
 import { createGestureInterpreter } from './touchGesture';
 import { colorToOklch, oklch } from '../letterpeople/util/color';
 import { createAudioPrefetch } from '../services/audioPrefetch';
-import { getPhonemeAudioUrl, getPhonetics } from '../services/phonetics';
+import { chunkAudioKey, getPhonemeAudioUrl, getPhonetics } from '../services/phonetics';
 import { computeSpeakerTimingsForWord } from '../services/phonetics/speakerTimings';
 import { getAudioTiming } from '../audio/voiceTiming';
 
@@ -170,8 +170,9 @@ export function collectLessonAudioUrls<TActorId extends string>(
       if (url) urls.add(url);
     }
     if (opts.replaySounds && step.word) {
-      for (const chunk of getPhonetics(step.word)?.chunks ?? []) {
-        urls.add(getPhonemeAudioUrl(chunk.phoneme));
+      const chunks = getPhonetics(step.word)?.chunks ?? [];
+      for (const chunk of chunks) {
+        urls.add(getPhonemeAudioUrl(chunkAudioKey(chunk, chunks)));
       }
     }
   }
@@ -1047,7 +1048,7 @@ export function useLessonRunner<TActorId extends string>(
         const id = order[Number(k)];
         if (id !== undefined && typeof effect === 'string') effects.set(id, effect as LetterEffect);
       }
-      const sound = { audioUrl: getPhonemeAudioUrl(chunk.phoneme), actorIds: ids, effects };
+      const sound = { audioUrl: getPhonemeAudioUrl(chunkAudioKey(chunk, chunks)), actorIds: ids, effects };
       for (const id of ids) soundByActor.set(id, sound);
     }
   }
@@ -1137,9 +1138,10 @@ export function useLessonRunner<TActorId extends string>(
       else continue;
       if (wordReplays.has(word) || !formedOnStage(ids)) return new Set();
       let changes = !!hintWord && hintWord.word !== word && hintWord.ids.every((id) => ids.includes(id));
-      for (const chunk of getPhonetics(word)?.chunks ?? []) {
+      const chunks = getPhonetics(word)?.chunks ?? [];
+      for (const chunk of chunks) {
         const team = Object.keys(chunk.letters).map((k) => ids[Number(k)]);
-        const url = getPhonemeAudioUrl(chunk.phoneme);
+        const url = getPhonemeAudioUrl(chunkAudioKey(chunk, chunks));
         for (const id of team) {
           const bound = soundByActor.get(id);
           if (bound && (bound.audioUrl !== url || bound.actorIds.length !== team.length)) changes = true;

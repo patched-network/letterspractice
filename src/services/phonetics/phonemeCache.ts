@@ -7,6 +7,7 @@
  */
 
 import { VOWELS, CONSONANTS, phonemeSeqToId, toArpabet, type ArpabetPhoneme } from "./arpabet";
+import type { PhoneticChunk } from "../phonetics.generated";
 import { VOICES, currentVoice, resolveAudioUrl } from "../../audio/voice";
 
 const PHONEMES_BASE = "/audio/arpa";
@@ -58,6 +59,26 @@ export function toPhonemeAudioKey(s: string): PhonemeAudioKey {
   }
   // Not a compound — must be a single ARPAbet phoneme (toArpabet validates/throws).
   return toArpabet(id);
+}
+
+/**
+ * The recording that voices a chunk's letters, given the word's chunks.
+ *
+ * The phonetic index splits x and qu into one chunk per phoneme over the same
+ * letters ("box": x → K, x → S). Played alone, either chunk gives half the
+ * sound, so those resolve to the compound recording (`K_S`, `K_W`). Any other
+ * chunk, including splits with no compound recording, keeps its own phoneme.
+ */
+export function chunkAudioKey(
+  chunk: PhoneticChunk,
+  chunks: readonly PhoneticChunk[],
+): PhonemeAudioKey {
+  const letters = Object.keys(chunk.letters).join();
+  const joined = chunks
+    .filter((c) => Object.keys(c.letters).join() === letters)
+    .map((c) => c.phoneme)
+    .join("_");
+  return COMPOUND_PHONEMES.find((c) => c === joined) ?? chunk.phoneme;
 }
 
 /**

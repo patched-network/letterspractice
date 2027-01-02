@@ -13,6 +13,7 @@
     <QuestionTypeLayout
         :key="layoutKey"
         title="Missing Letters"
+        :example-error="exampleError"
         :initial-base-letters="initialBaseLetters"
         :supports-modify-difficulty="true"
         :modify-difficulty-used="null"
@@ -331,6 +332,7 @@
 import { ref, computed, onMounted } from "vue";
 import type { Performance } from "@vue-skuilder/common";
 import QuestionTypeLayout from "./QuestionTypeLayout.vue";
+import { parseMissingLetters, useExampleRoute } from "./exampleRoute";
 import MissingLettersView from "../../questions/MissingLettersView.vue";
 import { soundCueStyle } from "../../lessons/soundRail";
 import { getPhonetics } from "../../services/phonetics";
@@ -564,6 +566,18 @@ function handleResponse(response: any): void {
     });
     if (responses.value.length > 20) responses.value.pop();
 }
+
+const exampleError = useExampleRoute(
+    (example) => {
+        const parsed = parseMissingLetters(example);
+        if (!parsed) return false;
+        targetWord.value = parsed.word;
+        blanksInput.value = parsed.blanks.join(",");
+        return true;
+    },
+    () => [targetWord.value, ...parsedBlanks.value].join("_"),
+    "word_blank, e.g. box_2 or cat_0_2",
+);
 
 // ============================================================================
 // Lifecycle

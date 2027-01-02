@@ -115,7 +115,7 @@ import {
     oklchToRgbString,
     generateVibrancyRainbow,
 } from "../letterpeople/util/color";
-import { findPhoneticDifference, getPhonetics, getPhonemeAudioUrl } from "../services/phonetics";
+import { chunkAudioKey, findPhoneticDifference, getPhonetics, getPhonemeAudioUrl } from "../services/phonetics";
 import { introModeState } from "../services/introModeState";
 import { useScaleToFit, measureAvailableHeight } from "../composables/useScaleToFit";
 import { resolveAudioUrl, useCardVoice } from "../audio/voice";
@@ -655,7 +655,7 @@ async function handleWrongAnswer(
         ? wrongPhonetics.chunks[diffIndex]
         : null;
 
-    if (diffChunk && wordInstance && phoneticWord) {
+    if (diffChunk && wrongPhonetics && wordInstance && phoneticWord) {
         const diffLetterIndices = Object.keys(diffChunk.letters).map(Number);
 
         // 1. Characterize differing letters — draw attention to the problem spot
@@ -682,7 +682,7 @@ async function handleWrongAnswer(
             letter?.mouth.updateShape({ openness: 0.5, mood: 0.4 }, { duration: 150 });
         }
 
-        const phonemeAudioUrl = getPhonemeAudioUrl(diffChunk.phoneme);
+        const phonemeAudioUrl = getPhonemeAudioUrl(chunkAudioKey(diffChunk, wrongPhonetics.chunks));
         if (phonemeAudioUrl) {
             await new Promise<void>((resolve) => {
                 const audio = new Audio(resolveAudioUrl(phonemeAudioUrl));

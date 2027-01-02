@@ -9,6 +9,7 @@
 <template>
     <QuestionTypeLayout
         title="Word Selection"
+        :example-error="exampleError"
         :supports-modify-difficulty="true"
         :modify-difficulty-used="true"
     >
@@ -251,6 +252,7 @@ import { resolveAudioUrl } from '../../audio/voice';
 import { ref, computed, onMounted } from "vue";
 import type { Performance } from "@vue-skuilder/common";
 import QuestionTypeLayout from "./QuestionTypeLayout.vue";
+import { parseWordSelection, useExampleRoute } from "./exampleRoute";
 import WordSelectionView from "../../questions/WordSelectionView.vue";
 
 // ============================================================================
@@ -359,6 +361,22 @@ function testAudio(): void {
         };
     });
 }
+
+const exampleError = useExampleRoute(
+    (example) => {
+        const parsed = parseWordSelection(example);
+        if (!parsed) return false;
+        targetWord.value = parsed.target;
+        distractors.value = parsed.distractors.join(", ");
+        return true;
+    },
+    () =>
+        [targetWord.value, ...distractors.value.split(",")]
+            .map((w) => w.trim().toLowerCase())
+            .filter(Boolean)
+            .join("_"),
+    "target_distractor…, e.g. box_fox_fix",
+);
 
 // ============================================================================
 // Lifecycle

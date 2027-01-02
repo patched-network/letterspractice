@@ -43,6 +43,8 @@
             />
         </div>
 
+        <v-alert v-if="exampleError" type="error" density="compact" class="flex-grow-0">{{ exampleError }}</v-alert>
+
         <!-- Main content area: two columns -->
         <div class="layout-content">
             <!-- Left column: Configuration & Debug -->
@@ -315,6 +317,8 @@ const props = defineProps<{
     supportsModifyDifficulty?: boolean;
     /** Whether the current question type is known to currently use modifyDifficulty for content shaping. */
     modifyDifficultyUsed?: boolean | null;
+    /** Why the route's example couldn't be shown (useExampleRoute). */
+    exampleError?: string;
 }>();
 
 // ============================================================================
@@ -337,8 +341,8 @@ const questionOptions = [
 
 const selectedQuestion = computed({
     get: () => {
-        const path = route.path;
-        const match = path.match(/\/dbg\/questions\/(.+)/);
+        // By name, as a path may be a short alias or carry an example
+        const match = String(route.name ?? "").match(/^questions-(.+)-debug$/);
         return match ? match[1] : "spelling";
     },
     set: () => {

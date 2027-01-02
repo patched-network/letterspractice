@@ -325,9 +325,11 @@ export const debugRoutes: RouteRecordRaw[] = [
       },
     ],
   },
-  // Question type debug routes - these have their own layout with keyboard context
+  // Question type debug routes - these have their own layout with keyboard context.
+  // `:example` names the card to show, e.g. /dbg/questions/ml/box_2 (dbg/questions/exampleRoute.ts).
   {
-    path: "/dbg/questions/spelling",
+    path: "/dbg/questions/spelling/:example?",
+    alias: "/dbg/questions/sp/:example?",
     name: "questions-spelling-debug",
     component: SpellingQuestionDbg,
   },
@@ -337,12 +339,14 @@ export const debugRoutes: RouteRecordRaw[] = [
     component: WhoSaidThatDbg,
   },
   {
-    path: "/dbg/questions/word-selection",
+    path: "/dbg/questions/word-selection/:example?",
+    alias: "/dbg/questions/ws/:example?",
     name: "questions-word-selection-debug",
     component: WordSelectionDbg,
   },
   {
-    path: "/dbg/questions/missing-letters",
+    path: "/dbg/questions/missing-letters/:example?",
+    alias: "/dbg/questions/ml/:example?",
     name: "questions-missing-letters-debug",
     component: MissingLettersDbg,
   },
@@ -362,7 +366,8 @@ export const debugRoutes: RouteRecordRaw[] = [
     component: SplitDigraphIntroDbg,
   },
   {
-    path: "/dbg/questions/sight-word-intro",
+    path: "/dbg/questions/sight-word-intro/:example?",
+    alias: "/dbg/questions/sw/:example?",
     name: "questions-sight-word-intro-debug",
     component: SightWordIntroDbg,
   },

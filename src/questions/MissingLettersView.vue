@@ -161,7 +161,7 @@ import { generateVibrancyRainbow, oklchToRgb } from '../letterpeople/util/color'
 import { getKeyDefinition } from '../components/keyboard/keyboardLayout';
 import { celebrate as celebrateLetter, sayNo, speakPhoneme } from '../letterpeople/animations';
 import { animate } from 'animejs';
-import { getPhonemeAudioUrl } from '../services/phonetics/phonemeCache';
+import { chunkAudioKey, getPhonemeAudioUrl } from '../services/phonetics/phonemeCache';
 import { analyzeAttempt } from '../services/phonetics/contextualPhoneme';
 import SoundRail from '../lessons/SoundRail.vue';
 import { soundCueStyle } from '../lessons/soundRail';
@@ -561,7 +561,7 @@ function phonemeOfTeam(team: RailTeam<number>): string | null {
     const q = question.value;
     if (!q) return null;
     const chunk = q.chunks.find((c) => Object.keys(c.letters).map(Number).includes(team.ids[0]));
-    return chunk ? getPhonemeAudioUrl(chunk.phoneme) : null;
+    return chunk ? getPhonemeAudioUrl(chunkAudioKey(chunk, q.chunks)) : null;
 }
 
 /** Play a sound by its team: a given one freely; the cursor's blank as the spacebar would. */
@@ -905,7 +905,7 @@ function playCurrentBlankPhoneme(): void {
     );
 
     if (chunk && phonemeAudio.value) {
-        const url = getPhonemeAudioUrl(chunk.phoneme);
+        const url = getPhonemeAudioUrl(chunkAudioKey(chunk, question.value.chunks));
         if (url) {
             isPlayingPhoneme.value = true;
             phonemeAudio.value.src = resolveAudioUrl(url);

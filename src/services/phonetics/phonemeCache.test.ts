@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PHONETIC_INDEX } from '../phonetics.generated';
+import { PHONETIC_INDEX, type PhoneticChunk } from '../phonetics.generated';
 import { chunkAudioKey } from './phonemeCache';
 
 /** The recording each of the word's chunks resolves to. */
@@ -13,9 +13,9 @@ describe('chunkAudioKey', () => {
   it('voices qu whole, from either half', () =>
     expect(keys('queen')).toEqual(['K_W', 'K_W', 'IY', 'N']));
   it('leaves k and s on separate letters alone', () => {
-    const chunks = [
-      { letters: { 0: 'speak' }, phoneme: 'K' as const, label: 'k' },
-      { letters: { 1: 'speak' }, phoneme: 'S' as const, label: 's' },
+    const chunks: PhoneticChunk[] = [
+      { letters: { 0: 'speak' }, phoneme: 'K', label: 'k' },
+      { letters: { 1: 'speak' }, phoneme: 'S', label: 's' },
     ];
     expect(chunks.map((c) => chunkAudioKey(c, chunks))).toEqual(['K', 'S']);
   });
